@@ -2,15 +2,15 @@
 
 Computer Science student building with Python, web and AI
 My team built Shill or Chill for two Junction tracks at Junction 2026 and won IBM's Best Use of IBM Bob prize at the AaltoAI hackathon.
-Computer Science student at Aalto building with Python, web and AI; Junction 2026: 1st and 3rd in two tracks; IBM Bob prize winner; available until 6 Sep 2027.
-Availability: Available until Aalto's period I starts on 6 September 2027 · open to discussing part time
+Computer Science student at Aalto building with Python and AI; Junction 2026: two tracks; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.
+Availability: Available 26 Apr – 5 Sep 2027 · open to part time
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
 Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
 Tiimini rakensi Shill or Chill -projektin kahdelle Junction 2026 -tapahtuman kilpailuraidalle ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.
-Tietojenkäsittelytieteen opiskelija rakentaa Pythonilla, webillä ja tekoälyllä; Junction 2026:n 1. ja 3. sija, IBM Bob -voitto; käytettävissä 6.9.2027 asti.
-Saatavuus: Vapaana 6.9.2027 asti, jolloin Aalto-yliopiston periodi I alkaa · avoin osa-aikatyölle
+Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi rataa; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.
+Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle
 - [FI CV](https://cv.valtteri-pertila.workers.dev/fi/)
 - [Sivuston rakenne](https://cv.valtteri-pertila.workers.dev/fi/sivuston-rakenne/)
 - [Muutosloki](https://cv.valtteri-pertila.workers.dev/fi/muutosloki/)
