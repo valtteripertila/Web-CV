@@ -135,6 +135,7 @@ html.timeline-filters-ready .filters { display: flex; }
 .result-proof { display: block; width: fit-content; margin-top: .35rem; font-size: var(--font-small); }
 .media-gallery figcaption { margin-top: .25rem; color: var(--muted); font-size: var(--font-small); }
 .media-gallery figure { margin: 0; }
+.media-fullsize span { display: block; margin-top: .15rem; font-size: var(--font-small); }
 .media-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .2rem; }
 /* Timeline filters are applied by the scoped native-radio handler in theme.js. */
 @media (max-width: 719px) { .timeline { margin-left: .6rem; } .timeline-entry { grid-template-columns: 1fr; margin-left: 0; gap: .15rem; } .entry-date { text-align: left; padding: 0 0 0 .75rem; } }

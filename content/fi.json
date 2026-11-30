@@ -185,7 +185,8 @@
       "education": "Koulutus",
       "certifications": "Sertifikaatit",
       "spoken": "Kielet"
-    }
+    },
+    "fullSizeImage": "Avaa kuva täysikokoisena"
   },
   "hero": {
     "prompt": "whoami",

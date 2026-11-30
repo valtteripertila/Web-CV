@@ -266,7 +266,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 dimensions=f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
                 caption=m.get("caption",{}).get(lang,"")
                 caption_text=("SAMPLE " if sample else "")+f"fig.{media_index} — {caption}" if caption else ""
-                figures.append(f'<figure><a href="{esc(src)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>')
+                image_link_label=ui["fullSizeImage"]
+                figures.append(f'<figure><a class="media-fullsize" href="{esc(src)}" aria-label="{esc(image_link_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"><span>{esc(image_link_label)}</span></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>')
         if figures: media=f'<div class="media-gallery">{"".join(figures)}</div>'
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
