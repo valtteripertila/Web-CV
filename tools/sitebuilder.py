@@ -285,6 +285,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             for key in ("what","where","theme"):
                 value=item.get(key,{}).get(lang,"")
                 if value: info.append((key,value))
+            team_name=item.get("team",{}).get("name","")
+            if team_name: info.append((ui["teamLabel"],team_name))
             size=item.get("team",{}).get("size")
             if size: info.append(("team",ui["teamSize"].format(count=size)))
             role=item.get("role",{}).get(lang,"")
