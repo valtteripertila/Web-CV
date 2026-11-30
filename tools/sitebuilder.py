@@ -381,7 +381,8 @@ def print_body(lang, shared, text, timeline):
     role_html = ""
     if role:
         points = role.get("points", {}).get(lang, [])
-        role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2><h3>{esc(role.get("role", {}).get(lang, ""))} · Forward Forever</h3><ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></section>'
+        role_date = display_date({"date": role.get("start", "")}, lang)
+        role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2><h3>{esc(role.get("role", {}).get(lang, ""))} · Forward Forever</h3><p class="print-role-date">{esc(role_date)}</p><ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></section>'
     return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1><p class="print-contact">{contact_html}</p>'
             f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {esc(availability)}</p></header>'
             f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in education)}</ul></section>'
