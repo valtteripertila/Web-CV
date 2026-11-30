@@ -91,7 +91,7 @@
     "present": "Present",
     "backToTop": "Back to top",
     "meta_title": "Valtteri Pertilä – Computer Science student building with Python, web and AI",
-    "meta_description": "Computer Science student at Aalto building with Python, web and AI; Junction 2026: 1st and 3rd in two tracks; IBM Bob prize winner; available until 6 Sep 2027.",
+    "meta_description": "Computer Science student at Aalto building with Python and AI; Junction 2026: two tracks; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.",
     "notFoundTitle": "Page not found",
     "notFoundText": "The page you are looking for does not exist.",
     "themeToLight": "Switch to light theme",
@@ -183,7 +183,7 @@
       },
       {
         "key": "availability",
-        "value": "Available until Aalto's period I starts on 6 September 2027 · open to discussing part time"
+        "value": "Available 26 Apr – 5 Sep 2027 · open to part time"
       }
     ]
   }
