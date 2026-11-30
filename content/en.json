@@ -138,7 +138,7 @@
     "changelogIntro": "Notable changes to this site.",
     "nowIntro": "What I am focused on now.",
     "updated": "Updated",
-    "buildChecked": "build-checked: {external} external requests · {size} KB{contrast}",
+    "buildChecked": "build-checked: {external} external requests on page load · {size} KB{contrast}",
     "contrastLabel": " · contrast AA",
     "lighthouseLabel": "Lighthouse",
     "lighthouseFooter": " · Lighthouse {performance}/{accessibility}/{best_practices}/{seo}",

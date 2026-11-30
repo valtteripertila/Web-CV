@@ -138,7 +138,7 @@
     "changelogIntro": "Merkittäviä muutoksia tähän sivustoon.",
     "nowIntro": "Mihin keskityn tällä hetkellä.",
     "updated": "Päivitetty",
-    "buildChecked": "build-tarkistus: {external} ulkoista pyyntöä · {size} kB{contrast}",
+    "buildChecked": "build-tarkistus: {external} ulkoista resurssipyyntöä sivun latauksessa · {size} kB{contrast}",
     "contrastLabel": " · kontrasti AA",
     "lighthouseLabel": "Lighthouse",
     "lighthouseFooter": " · Lighthouse {performance}/{accessibility}/{best_practices}/{seo}",
