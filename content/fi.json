@@ -98,7 +98,7 @@
     "themeToDark": "Vaihda tummaan teemaan",
     "themeLabelLight": "vaalea",
     "themeLabelDark": "tumma",
-    "demo": "Demo",
+    "demo": "Demo (simuloitu data)",
     "writeup": "Projektikuvaus",
     "navNow": "Nyt",
     "navHome": "Etusivu",
@@ -167,7 +167,8 @@
     "printEducation": "Koulutus",
     "printSkills": "Taidot",
     "printProjects": "Projektit",
-    "printExperience": "Työkokemus"
+    "printExperience": "Työkokemus",
+    "teamLabel": "Tiimi"
   },
   "hero": {
     "prompt": "whoami",

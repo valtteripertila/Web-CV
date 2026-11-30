@@ -98,7 +98,7 @@
     "themeToDark": "Switch to dark theme",
     "themeLabelLight": "light",
     "themeLabelDark": "dark",
-    "demo": "Demo",
+    "demo": "Demo (simulated data)",
     "writeup": "Write-up",
     "navNow": "Now",
     "navHome": "Home",
@@ -167,7 +167,8 @@
     "printEducation": "Education",
     "printSkills": "Skills",
     "printProjects": "Projects",
-    "printExperience": "Experience"
+    "printExperience": "Experience",
+    "teamLabel": "Team"
   },
   "hero": {
     "prompt": "whoami",

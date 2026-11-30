@@ -17,7 +17,7 @@
       "fi": "European Tech Renaissance"
     },
     "team": {
-      "name": "",
+      "name": "gemini 4 braincells",
       "size": 4
     },
     "role": {
@@ -31,8 +31,8 @@
     "project": {
       "title": "Shill or Chill",
       "description": {
-        "en": "Traces memes back to their earliest source and spots coordinated spreading. Images and screenshots are read by NVIDIA's Nemotron vision-language model, and a Gemini-based agent searches the web and explains each verdict with sources.",
-        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-näkökielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä."
+        "en": "Traces memes back to their earliest source and spots coordinated spreading. Images and screenshots are read by NVIDIA's Nemotron vision-language model, and a Gemini-based agent searches the web and explains each verdict with sources. The demo URL (noise-radar.srv2159172.hstgr.cloud) was auto-generated and supplied by a sponsor; its name is not related to the project.",
+        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-näkökielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä. Demo-URL-osoite (noise-radar.srv2159172.hstgr.cloud) luotiin automaattisesti, ja sponsori toimitti sen; nimellä ei ole yhteyttä projektiin."
       },
       "tags": [
         "Python",
