@@ -338,18 +338,18 @@
     "end": "2021-08",
     "employer": "Forward Forever",
     "role": {
-      "en": "Summer job: creating an application",
-      "fi": "Kesätyö: sovelluksen luominen"
+      "en": "Summer worker",
+      "fi": "Kesätyöntekijä"
     },
     "points": {
       "en": [
-        "Built a working mobile application by hand using Microsoft Power Platform tools",
-        "Verified coding instructions that were later sent to a school for teaching coding",
+        "Built a working mobile application with Microsoft Power Platform tools",
+        "Tested coding instructions and reported back; they were later sent to a school for teaching coding",
         "Learned Power BI in general"
       ],
       "fi": [
-        "Rakensin toimivan mobiilisovelluksen käsin Power Platform -työkaluilla",
-        "Tarkastin ohjeet, jotka lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen",
+        "Rakensin toimivan mobiilisovelluksen Microsoft Power Platform -työkaluilla",
+        "Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen",
         "Opettelin Power BI:n perusteita"
       ]
     },
