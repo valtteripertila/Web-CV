@@ -185,7 +185,8 @@
       "education": "Education",
       "certifications": "Certifications",
       "spoken": "Languages"
-    }
+    },
+    "fullSizeImage": "View full-size image"
   },
   "hero": {
     "prompt": "whoami",

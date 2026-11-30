@@ -81,8 +81,8 @@
         {
           "file": "shill-or-chill/demo.png",
           "alt": {
-            "en": "Dashboard for Shill or Chill showing the verdict “Shill · Coordinated spread,” 31 accounts, 41 posts, and Replay, Explore, and Search controls.",
-            "fi": "Shill or Chill -hallintanäkymä, jossa näkyy tulos ”Shill · Coordinated spread”, 31 tiliä ja 41 julkaisua sekä Replay-, Explore- ja Search-toiminnot."
+            "en": "Shill or Chill screenshot showing the simulated coordinated-spread verdict and 91% confidence.",
+            "fi": "Shill or Chill -kuvakaappaus, jossa näkyy simuloitu koordinoidun levityksen tulos ja 91 %:n luottamus."
           },
           "caption": {
             "en": "Simulated demo: a satirical 2021 headline spread by 31 days-old accounts within 94 seconds. Verdict: coordinated spread, 91% confidence. Fictional accounts.",
@@ -216,8 +216,8 @@
         {
           "file": "trace/demo.webp",
           "alt": {
-            "en": "Mock course site showing the tRACE step-up challenge at 48/100, an inconclusive outcome, and the request for a second factor.",
-            "fi": "Kurssisivuston mallinäkymä, jossa tRACE-lisätunnistushaaste saa tuloksen 48/100 ja pyytää toista tunnistustekijää."
+            "en": "MyCourses page showing the tRACE step-up challenge at 48/100.",
+            "fi": "MyCourses-sivu, jossa tRACE:n lisätunnistushaaste saa tuloksen 48/100."
           },
           "caption": {
             "en": "Mock course site with the tRACE panel: a step-up challenge ended inconclusive at 48/100, so a second factor would be requested. Calibrated on 12 demo runs; the genuine-user distribution is assumed, so this is a working decision layer, not a validated one.",
