@@ -186,7 +186,8 @@
       "certifications": "Certifications",
       "spoken": "Languages"
     },
-    "fullSizeImage": "View full-size image"
+    "fullSizeImage": "View full-size image",
+    "printMyRole": "My role"
   },
   "hero": {
     "prompt": "whoami",

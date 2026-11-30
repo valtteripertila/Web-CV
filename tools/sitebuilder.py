@@ -368,17 +368,39 @@ def print_body(lang, shared, text, timeline):
     projects = []
     visible = [(index, item) for index, item in enumerate(timeline) if item.get("type") in ("hackathon", "project")]
     for _, item in sorted(visible, key=timeline_sort_key, reverse=True):
-        project = item.get("project", {}) if item.get("type") == "hackathon" else item
+        is_hackathon = item.get("type") == "hackathon"
+        project = item.get("project", {}) if is_hackathon else item
         title = localized_text(project.get("title", ""), lang)
         subtitle = project.get("subtitle", {}).get(lang, "") if isinstance(project.get("subtitle"), dict) else ""
         description = project.get("description", {}).get(lang, "")
         summary = subtitle or (description.split(". ", 1)[0].rstrip(".") + "." if description else "")
+        if item.get("id") == "trace":
+            summary += " Prototype, not validated." if lang == "en" else " Prototyyppi, jota ei ole validoitu."
         if not title:
             continue
-        result = item.get("result", {}).get(lang, "") if item.get("type") == "hackathon" else ""
-        result = " · ".join(line.strip() for line in result.splitlines() if line.strip())
-        result_html = f'<p class="print-result"><strong>{esc(result)}</strong></p>' if result else ""
-        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3><p>{esc(summary)}</p>{result_html}</article>')
+        event_html = ""
+        if is_hackathon:
+            event_html = f'<p class="print-event">{esc(item.get("event", ""))} · {esc(display_date(item, lang))}</p>'
+        role_text = item.get("role", {}).get(lang, "")
+        role_html = f'<p class="print-role"><strong>{esc(ui["printMyRole"])}:</strong> {esc(role_text)}</p>' if role_text else ""
+        result_lines = [line.strip() for line in item.get("result", {}).get(lang, "").splitlines() if line.strip()] if is_hackathon else []
+        proofs = project.get("proofs", []) if is_hackathon else []
+        proof_prefix = "../" if lang == "en" else "../../"
+        result_items = []
+        for result_line in result_lines:
+            proof = next((row for row in proofs if localized_text(row.get("result", {}), lang) == result_line), None)
+            proof_link = link(proof_prefix + proof.get("file", ""), localized_text(proof.get("label", {}), lang)) if proof else ""
+            result_items.append(f'<p class="print-result"><strong>{esc(result_line)}</strong> {proof_link}</p>')
+        result_html = "".join(result_items)
+        project_urls = project.get("links", {})
+        project_links = " · ".join(filter(None, (
+            link(project_urls.get("demo"), ui["demo"]),
+            link(project_urls.get("code"), ui["repo"]),
+            link(project_urls.get("commits"), ui["myCommits"]),
+            link(project_urls.get("writeup"), ui["writeup"])
+        )))
+        links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
+        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{result_html}{links_html}</article>')
     role = next((item for item in timeline if item.get("type") == "role" and item.get("employer") == "Forward Forever"), None)
     role_html = ""
     if role:
@@ -390,7 +412,6 @@ def print_body(lang, shared, text, timeline):
             f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in education)}</ul></section>'
             f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>'
             f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}</div>')
-
 
 def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass, root, sample=False):
     ui = text["ui"]
@@ -532,7 +553,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
         prompt = ("SAMPLE " if sample else "") + "cat " + page
         header_h1 = esc(title)
         page_intro = f'<p class="page-intro">{esc(ui["pageIntro"])}</p>'
-        title_tag = title
+        title_tag = f'{shared["name"]} – CV' if page == "print" else title
     if sample:
         fact = "SAMPLE " + fact
     footer = (f'<footer><p>{"SAMPLE " if sample else ""}© {build_year()} {esc(shared["name"])}</p>'

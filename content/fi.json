@@ -186,7 +186,8 @@
       "certifications": "Sertifikaatit",
       "spoken": "Kielet"
     },
-    "fullSizeImage": "Avaa kuva täysikokoisena"
+    "fullSizeImage": "Avaa kuva täysikokoisena",
+    "printMyRole": "Oma rooli"
   },
   "hero": {
     "prompt": "whoami",
