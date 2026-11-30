@@ -182,8 +182,8 @@
       "fi": "Data engineering ja tutkimus viiden hengen tiimissä. Lisäsin hiiren liikkeen ja näppäilyn opetusdatat tiimin repositorioon (kaksi pull request -pyyntöä)."
     },
     "result": {
-      "en": "IBM Best Use of IBM Bob — Winner",
-      "fi": "IBM Best Use of IBM Bob — Voittaja"
+      "en": "IBM Best Use of IBM Bob — Winner · Winning project: tRACE",
+      "fi": "IBM Best Use of IBM Bob — Voittaja · Voittava projekti: tRACE"
     },
     "project": {
       "title": {
@@ -191,8 +191,8 @@
         "fi": "tRACE"
       },
       "description": {
-        "en": "Prototype of a continuous authentication system that recognises a user by how they move the mouse and type. Browser telemetry becomes 32 statistical features, a Siamese neural network encodes them, and a LightGBM model scores anomalies that can trigger 2FA or lockout.",
-        "fi": "Prototyyppi jatkuvasta tunnistautumisesta, joka tunnistaa käyttäjän hiiren liikkeen ja kirjoitustavan perusteella. Selaimen telemetriasta lasketaan 32 tilastollista piirrettä, Siamese-neuroverkko koodaa ne ja LightGBM-malli pisteyttää poikkeamat, jotka voivat laukaista kaksivaiheisen tunnistuksen tai lukituksen."
+        "en": "Prototype of a continuous authentication system that recognises a user by how they move the mouse and type. Browser telemetry becomes 32 statistical features, a Siamese neural network encodes them, and a LightGBM model scores anomalies that can trigger 2FA or lockout. This is a prototype, not validated.",
+        "fi": "Prototyyppi jatkuvasta tunnistautumisesta, joka tunnistaa käyttäjän hiiren liikkeen ja kirjoitustavan perusteella. Selaimen telemetriasta lasketaan 32 tilastollista piirrettä, Siamese-neuroverkko koodaa ne ja LightGBM-malli pisteyttää poikkeamat, jotka voivat laukaista kaksivaiheisen tunnistuksen tai lukituksen. Prototyyppiä ei ole validoitu."
       },
       "tags": [
         "Python",
