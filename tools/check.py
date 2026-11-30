@@ -48,6 +48,45 @@ class Links(html.parser.HTMLParser):
             self.sources.append(data["src"])
 
 
+class VisibleText(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if self.hidden_depth:
+            if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+                self.hidden_depth += 1
+            return
+        values = dict(attrs)
+        if tag in {"script", "style", "noscript", "template"} or "hidden" in values:
+            self.hidden_depth = 1
+
+    def handle_endtag(self, tag):
+        if self.hidden_depth:
+            self.hidden_depth -= 1
+
+    def handle_data(self, data):
+        if not self.hidden_depth:
+            self.parts.append(data)
+
+
+def visible_underscore_key_check(site_root=SITE):
+    errors = []
+    pattern = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\b(?!\.[A-Za-z0-9]+\b)")
+    for page in sorted(Path(site_root).rglob("*.html")):
+        try:
+            parser = VisibleText()
+            parser.feed(page.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{page}: cannot read HTML: {error}")
+            continue
+        keys = sorted(set(pattern.findall(" ".join(parser.parts))))
+        if keys:
+            errors.append(f"{page.relative_to(site_root)}: visible underscore-joined text: {', '.join(keys)}")
+    return errors
+
 def link_errors(site_root, page_path):
     errors = []
     page = Path(page_path)
@@ -536,6 +575,7 @@ def freshness_check():
 CHECKS = [
     ("content", "Build content validation passes.", "Sisällön muodostustarkistus läpäisee.", check_build),
     ("tests", "Unit tests pass.", "Yksikkötestit läpäisevät.", check_unittests),
+    ("visible-labels", "Rendered visible text has no underscore-joined keys.", "Näkyvässä tekstissä ei ole alaviivalla yhdistettyjä avaimia.", visible_underscore_key_check),
     ("links", "Internal links, fragments and assets resolve.", "Sisäiset linkit, kohdat ja resurssit löytyvät.", internal_link_check),
     ("language", "English and Finnish pages and translations stay in parity.", "Englannin- ja suomenkieliset sivut ja käännökset pysyvät rinnakkain.", language_parity_check),
     ("html", "HTML tags, ids, headings and language attributes are valid.", "HTML-tunnisteet, tunnisteet, pääotsikot ja kielimerkinnät ovat kelvollisia.", html_sanity_check),

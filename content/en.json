@@ -168,7 +168,24 @@
     "printSkills": "Skills",
     "printProjects": "Projects",
     "printExperience": "Experience",
-    "teamLabel": "Team"
+    "teamLabel": "Team",
+    "fieldLabels": {
+      "location": "Location",
+      "looking_for": "Looking for",
+      "availability": "Availability",
+      "what": "What",
+      "where": "Where",
+      "theme": "Theme",
+      "team": "Team size",
+      "my_role": "My role",
+      "track": "Track",
+      "skill_group_1": "Programming languages",
+      "skill_group_2": "Tools and practices",
+      "skill_group_3": "Data and AI",
+      "education": "Education",
+      "certifications": "Certifications",
+      "spoken": "Languages"
+    }
   },
   "hero": {
     "prompt": "whoami",
