@@ -190,6 +190,7 @@ def code_panel(lines, cls="", ui=None):
     if not lines: return ""
     rows = []
     for key, vals in lines:
+        label = (ui or {}).get("fieldLabels", {}).get(key, str(key).replace("_", " "))
         if isinstance(vals, list):
             items = []
             for value in vals:
@@ -199,9 +200,9 @@ def code_panel(lines, cls="", ui=None):
                     items.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
                 else:
                     items.append(f"<li>{esc(value.get('label', '') if isinstance(value, dict) else value)}</li>")
-            rows.append(f'<div class="code-line"><dt>{esc(key)}</dt><dd class="array"><ul>{"".join(items)}</ul></dd></div>')
+            rows.append(f'<div class="code-line"><dt>{esc(label)}</dt><dd class="array"><ul>{"".join(items)}</ul></dd></div>')
         else:
-            rows.append(f'<div class="code-line"><dt>{esc(key)}</dt><dd>{esc(vals)}</dd></div>')
+            rows.append(f'<div class="code-line"><dt>{esc(label)}</dt><dd>{esc(vals)}</dd></div>')
     return f'<div class="code {cls}"><dl>{"".join(rows)}</dl></div>'
 
 
@@ -238,7 +239,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     email_cta = f'<a class="email-cta" href="{esc("mailto:" + email + "?subject=" + subject)}">{esc(ui["emailMe"])}</a>' if email else ""
     hero_links = " ".join(filter(None, (email_cta, link(shared.get("github"), ui["github"]), link(shared.get("linkedin"), ui["linkedin"]))))
     hero_links_html = f'<div class="contact-buttons hero-links">{hero_links}</div>' if hero_links else ""
-    result.append(f'<section class="hero"><p class="shell-prompt">$ {esc(hero.get("prompt", "whoami"))}</p><h1>{esc(shared.get("name", ""))}</h1><p class="headline">{esc(text.get("headline", ""))}</p><p class="summary">{esc(text.get("summary", ""))}</p>{code_panel(status,"hero-code")}{hero_links_html}</section>')
+    result.append(f'<section class="hero"><p class="shell-prompt">$ {esc(hero.get("prompt", "whoami"))}</p><h1>{esc(shared.get("name", ""))}</h1><p class="headline">{esc(text.get("headline", ""))}</p><p class="summary">{esc(text.get("summary", ""))}</p>{code_panel(status,"hero-code",ui)}{hero_links_html}</section>')
     visible_items = [(index, item) for index, item in enumerate(timeline)
                      if item.get("type") != "role" or item.get("employer") == "Forward Forever"]
     items = sorted(visible_items, key=timeline_sort_key, reverse=True)
@@ -307,7 +308,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             results_html=f'<ul class="result-panels">{result_items}</ul>' if result_lines else ""
             challenge_rows = [(localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, ""))
                               for challenge in item.get("challenges", []) if isinstance(challenge, dict)]
-            challenges_html = code_panel(challenge_rows, "challenge-code")
+            challenges_html = code_panel(challenge_rows, "challenge-code", ui)
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
             title_html=f"<h4>{esc(project_title)}</h4>" if project_title else ""
@@ -317,7 +318,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             learned_value=item.get("learned",{}).get(lang,"")
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
             what_built=("SAMPLE // "+esc(ui["whatBuilt"][7:])) if sample and ui["whatBuilt"].startswith("SAMPLE ") else "// "+esc(ui["whatBuilt"])
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{challenges_html}{code_panel(info,"hackathon-code")}<p class="what-built">{what_built}</p>{title_html}{subtitle_html}{description_html}{media}{learned_html}'
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{challenges_html}{code_panel(info,"hackathon-code",ui)}<p class="what-built">{what_built}</p>{title_html}{subtitle_html}{description_html}{media}{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             learned_value=item.get("learned",{}).get(lang,"")
@@ -329,8 +330,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         cards.append(f'<article{entry_id} class="timeline-entry" data-kind="{kind}"><div class="entry-date">{esc(date_text)}</div><div class="entry-card">{content}</div></article>')
     if cards: result.append(f'<section id="timeline">{heading(ui["timeline"])}{filters}<div class="timeline">{"".join(cards)}</div></section>')
     profile=[]
-    for group in text.get("skills",[]):
-        key=profile_key(group.get("group", ""))
+    for group_index, group in enumerate(text.get("skills", [])):
+        key=f"skill_group_{group_index + 1}"
         vals=[v for v in group.get("items",[]) if filled(v.get("label", "") if isinstance(v, dict) else v)]
         if vals: profile.append((key,vals))
     education=[" · ".join(str(x.get(k,"")) for k in ("degree","school","years") if filled(x.get(k))) for x in text.get("education",[])]

@@ -168,7 +168,24 @@
     "printSkills": "Taidot",
     "printProjects": "Projektit",
     "printExperience": "Työkokemus",
-    "teamLabel": "Tiimi"
+    "teamLabel": "Tiimi",
+    "fieldLabels": {
+      "location": "Sijainti",
+      "looking_for": "Etsin",
+      "availability": "Saatavuus",
+      "what": "Mitä",
+      "where": "Missä",
+      "theme": "Teema",
+      "team": "Tiimin koko",
+      "my_role": "Oma rooli",
+      "track": "Kilpailuraita",
+      "skill_group_1": "Ohjelmointikielet",
+      "skill_group_2": "Työkalut ja käytännöt",
+      "skill_group_3": "Data ja tekoäly",
+      "education": "Koulutus",
+      "certifications": "Sertifikaatit",
+      "spoken": "Kielet"
+    }
   },
   "hero": {
     "prompt": "whoami",
