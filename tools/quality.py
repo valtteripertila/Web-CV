@@ -40,8 +40,11 @@ def contrast_report(css):
         background = palette["--background"]
         ratios = {
             "text": contrast_ratio(palette["--text"], background),
+            "text_surface": contrast_ratio(palette["--text"], palette["--surface"]),
             "muted": contrast_ratio(palette["--muted"], background),
+            "muted_surface": contrast_ratio(palette["--muted"], palette["--surface"]),
             "accent": contrast_ratio(palette["--accent"], background),
+            "accent_surface": contrast_ratio(palette["--accent"], palette["--surface"]),
             "border": contrast_ratio(palette["--border"], background),
             "menu_link_surface": contrast_ratio(palette["--accent"], palette["--surface"]),
             "menu_label_surface": contrast_ratio(palette["--muted"], palette["--surface"]),
@@ -52,8 +55,11 @@ def contrast_report(css):
         results[theme] = ratios
     passed = all(
         result["text"] >= 4.5
+        and result["text_surface"] >= 4.5
         and result["muted"] >= 4.5
+        and result["muted_surface"] >= 4.5
         and result["accent"] >= 4.5
+        and result["accent_surface"] >= 4.5
         and result["border"] >= 3.0
         and result["menu_link_surface"] >= 4.5
         and result["menu_label_surface"] >= 4.5
