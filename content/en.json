@@ -8,6 +8,12 @@
   },
   "headline": "Computer Science student building with Python, web and AI",
   "summary": "My team built Shill or Chill for two Junction tracks at Junction 2026 and won IBM's Best Use of IBM Bob prize at the AaltoAI hackathon.",
+  "profile": {
+    "ai_use": {
+      "title": "Working with AI",
+      "text": "I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it."
+    }
+  },
   "education": [
     {
       "degree": "First-year Bachelor's student in Computer Science",

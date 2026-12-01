@@ -408,9 +408,16 @@ def validate(shared, en, fi, timeline, errors, site_root=SITE):
         elif len(status_keys) != len(set(status_keys)):
                 errors.append("shared.json field heroStatusKeys: keys must be unique")
         for lang, data in (("en", en), ("fi", fi)):
-                require(data, ["lang", "locale", "slugs", "headline", "summary", "education", "certifications", "skills", "languages", "ui", "hero"], f"{lang}.json", errors)
+                require(data, ["lang", "locale", "slugs", "headline", "summary", "education", "certifications", "skills", "languages", "ui", "hero", "profile"], f"{lang}.json", errors)
                 require(data.get("slugs", {}), ["how", "changelog", "now"], f"{lang}.json", errors, "slugs.")
                 require(data.get("ui", {}), UI_KEYS, f"{lang}.json", errors, "ui.")
+                profile = data.get("profile", {})
+                if not isinstance(profile, dict) or not isinstance(profile.get("ai_use"), dict):
+                        errors.append(f"{lang}.json field profile.ai_use: required object")
+                else:
+                        for profile_field in ("title", "text"):
+                                if not isinstance(profile["ai_use"].get(profile_field), str) or not profile["ai_use"][profile_field].strip():
+                                        errors.append(f"{lang}.json field profile.ai_use.{profile_field}: required string")
                 hero = data.get("hero", {})
                 statuses = hero.get("status", []) if isinstance(hero, dict) else []
                 if not isinstance(statuses, list):

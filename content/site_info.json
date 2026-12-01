@@ -4,7 +4,7 @@
     "fi": "Tämä kaksikielinen ansioluettelo kirjoitetaan rakenteisina JSON-tiedostoina ja muodostetaan staattiseksi HTML-sivustoksi Pythonin vakiokirjastolla."
   },
   "ai_note": {
-    "en": "Much of the code in my projects and on this site was written with AI coding assistants (GitHub Copilot, OpenAI Codex and Claude). I direct the work and verify it with automated tests and checks before it is published.",
-    "fi": "Suuri osa projektieni ja tämän sivuston koodista on kirjoitettu tekoälyavustajilla (GitHub Copilot, OpenAI Codex ja Claude). Ohjaan työtä ja varmistan sen automaattisilla testeillä ja tarkistuksilla ennen julkaisua."
+    "en": "I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.",
+    "fi": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen."
   }
 }

@@ -90,7 +90,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual("", sitebuilder.link("", "Demo"))
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         text = dict(en)
-        text.update({"skills": [], "education": [], "certifications": [], "languages": [], "hero": {"status": []}})
+        text.update({"skills": [], "education": [], "certifications": [], "languages": [], "hero": {"status": []}, "profile": {"ai_use": {"title": "", "text": ""}}})
         shared = {"email": "", "linkedin": "", "github": ""}
         output = sitebuilder.home_sections("en", shared, text, [], en["ui"])
         self.assertNotIn('id="timeline"', output)
