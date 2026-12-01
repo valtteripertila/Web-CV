@@ -166,6 +166,14 @@ footer p { margin: 0; }
 .media-gallery figure { margin: 0; }
 .media-fullsize span { display: block; margin-top: .15rem; font-size: var(--font-small); }
 .media-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .2rem; }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 100; padding: 2vh 2vw; place-items: center; background: rgba(16,22,20,.96); }
+.lightbox:target { display: grid; }
+.lightbox-backdrop { position: absolute; inset: 0; }
+.lightbox-content { position: relative; z-index: 1; display: flex; max-width: 96vw; max-height: 98vh; flex-direction: column; overflow: auto; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .3rem; background: var(--surface); }
+.lightbox-close { min-height: 44px; display: inline-flex; align-self: flex-end; align-items: center; padding: 0 .4rem; }
+.lightbox-image-close { display: block; text-align: center; }
+.lightbox-image-close img { display: block; width: auto; max-width: 90vw; max-height: 85vh; height: auto; margin: 0 auto; object-fit: contain; }
+.lightbox-content p { max-width: 90vw; margin: .4rem 0 0; color: var(--muted); text-align: center; }
 /* Native radio controls filter entries through :has(), without JavaScript. */
 #timeline:has(#f-hackathon:checked) .timeline-entry:not([data-kind="hackathon"]),
 #timeline:has(#f-project:checked) .timeline-entry:not([data-kind="project"]),
@@ -179,7 +187,7 @@ footer p { margin: 0; }
 @media (max-width: 479px) { .brand .last { display: none; } }
 @media (min-width: 640px) { body { padding-right: var(--space-3); padding-left: var(--space-3); } .topbar { margin-right: calc(-1 * var(--space-3)); margin-left: calc(-1 * var(--space-3)); padding-right: var(--space-3); padding-left: var(--space-3); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition: none !important; } .hero .shell-prompt::after { animation: none; } }
-@media print { :root { color-scheme: light; --background: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #aaa; --accent: #000; --tok-key: #005a9c; --tok-str: #765000; } body { max-width: none; padding: 0; color: #000; background: #fff; font-size: 11pt; } .topbar, .skip-link, .language-switch, .theme-toggle, .menu-wrap, .back-to-top, .build-facts { display: none !important; } a { color: #000; } .timeline-entry, .entry-card { break-inside: avoid; } }
+@media print { :root { color-scheme: light; --background: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #aaa; --accent: #000; --tok-key: #005a9c; --tok-str: #765000; } body { max-width: none; padding: 0; color: #000; background: #fff; font-size: 11pt; } .topbar, .skip-link, .language-switch, .theme-toggle, .menu-wrap, .back-to-top, .build-facts, .lightbox { display: none !important; } a { color: #000; } .timeline-entry, .entry-card { break-inside: avoid; } }
 
 .skill-proof { text-underline-offset: .18em; }
 
