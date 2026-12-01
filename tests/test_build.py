@@ -220,8 +220,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([],errors)
         en_html=sitebuilder.home_sections("en",{},en,[trace],en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,[trace],fi["ui"])
-        self.assertIn("<h4>tRACE</h4><p class=\"project-subtitle\">AI-powered continuous behavioral biometrics</p>",en_html)
-        self.assertIn("<h4>tRACE</h4><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
+        self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Team: 5 people</p><p class=\"project-subtitle\">AI-powered continuous behavioral biometrics</p>",en_html)
+        self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Tiimi: 5 henkilöä</p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
         self.assertIn("two pull requests",en_html)
         self.assertNotIn("I built the model",en_html)
 

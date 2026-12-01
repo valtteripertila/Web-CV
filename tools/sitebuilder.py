@@ -295,7 +295,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     filters = ""
     if len(kinds) > 1:
         choices = [("all", ui["filterAll"])] + [(k,ui["filterHackathons"] if k=="hackathon" else ui["filterProjects"] if k=="project" else ui["filterRoles"]) for k in kinds]
-        filters = f'<fieldset class="filters"><legend>{esc(ui["filterLegend"])}</legend>' + "".join(f'<input type="radio" name="timeline-filter" id="f-{k}" {"checked" if k=="all" else ""}><label for="f-{k}">{esc(v)} ({sum(x.get("type")==k for x in entries) if k!="all" else len(entries)})</label>' for k,v in choices) + "</fieldset>"
+        filters = f'<fieldset class="filters"><legend class="sr-only">{esc(ui["filterLegend"])}</legend>' + "".join(f'<input type="radio" name="timeline-filter" id="f-{k}" {"checked" if k=="all" else ""}><label for="f-{k}"><span>{esc(v)}</span><span class="filter-count">{sum(x.get("type")==k for x in entries) if k!="all" else len(entries)}</span></label>' for k,v in choices) + "</fieldset>"
     cards=[]
     for item in entries:
         kind=item.get("type"); date_text=display_date(item,lang); date_text=("SAMPLE " + date_text) if sample else date_text; links=item.get("links",{}); media=""
@@ -366,16 +366,21 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             learned_value=item.get("learned",{}).get(lang,"")
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
             what_built=("SAMPLE // "+esc(ui["whatBuilt"][7:])) if sample and ui["whatBuilt"].startswith("SAMPLE ") else "// "+esc(ui["whatBuilt"])
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{challenges_html}{code_panel(info,"hackathon-code",ui)}<p class="what-built">{what_built}</p>{title_html}{subtitle_html}{description_html}{media}{learned_html}'
+            team_parts=[]
+            if team_name: team_parts.append(team_name)
+            if size: team_parts.append(ui["teamSize"].format(count=size))
+            team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             learned_value=item.get("learned",{}).get(lang,"")
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
-            content=f'<span class="entry-kind">{ui["project"]}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{media}{learned_html}'
+            content=f'<span class="entry-kind">{ui["project"]}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{learned_html}'
         content+=f'<p class="project-tags">{tags}</p>' if tags else ""
         content+=f'<p class="project-links">{linkrows}</p>' if linkrows else ""
         entry_id = f' id="{esc(item["id"])}"' if item.get("id") else ""
-        cards.append(f'<article{entry_id} class="timeline-entry" data-kind="{kind}"><div class="entry-date">{esc(date_text)}</div><div class="entry-card">{content}</div></article>')
+        has_media = " has-media" if media else ""
+        cards.append(f'<article{entry_id} class="timeline-entry" data-kind="{kind}"><div class="entry-date">{esc(date_text)}</div><div class="entry-card"><div class="entry-layout{has_media}"><div class="entry-text">{content}</div>{media}</div></div></article>')
     if cards: result.append(f'<section id="timeline">{heading(ui["timeline"])}{filters}<div class="timeline">{"".join(cards)}</div></section>')
     profile=[]
     for group_index, group in enumerate(text.get("skills", [])):
