@@ -133,7 +133,29 @@
         }
       }
     ],
-    "id": "junction-2026"
+    "id": "junction-2026",
+    "contribution": {
+      "en": {
+        "heading": "Authored 20 of the team's 205 commits on 13–14 November 2026.",
+        "items": [
+          {"label": "Media evidence pipeline", "text": "built the Nemotron media analysis client, integrated it with the media worker and wrote an end-to-end test."},
+          {"label": "Evidence dashboard", "text": "implemented views for live evidence, metrics and media analysis results, and for showing the origin of each piece of evidence."},
+          {"label": "Mobile interface", "text": "fixed touch targets and overlapping controls, and added a direct input route for the judges."},
+          {"label": "Bluesky lookup", "text": "fixed the matching of a Bluesky post to a monitored cluster."},
+          {"label": "Documentation", "text": "documented the technology stack and the smoke-test data set."}
+        ]
+      },
+      "fi": {
+        "heading": "Tein 20 tiimin 205 commitista 13.–14.11.2026.",
+        "items": [
+          {"label": "Mediatodisteiden käsittely", "text": "toteutin Nemotron-media-analyysiasiakkaan, integroin sen mediatyöprosessiin ja kirjoitin päästä päähän -testin."},
+          {"label": "Todisteiden käyttöliittymä", "text": "toteutin näkymät reaaliaikaisille todisteille, mittareille ja media-analyysin tuloksille sekä todisteiden alkuperän esittämiselle."},
+          {"label": "Mobiilikäyttöliittymä", "text": "korjasin kosketuskohteet ja päällekkäiset ohjaimet sekä lisäsin tuomareille suoran syöttöpolun."},
+          {"label": "Bluesky-haku", "text": "korjasin Bluesky-julkaisun yhdistämisen seurattuun klusteriin."},
+          {"label": "Dokumentaatio", "text": "dokumentoin teknologiapinon ja savutestiaineiston."}
+        ]
+      }
+    }
   },
   {
     "type": "project",

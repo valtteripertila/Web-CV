@@ -398,7 +398,7 @@ class BuildTests(unittest.TestCase):
 
     def test_add_hackathon_writes_new_schema(self):
         with tempfile.TemporaryDirectory() as temporary:
-            with patch.object(add,"CONTENT",Path(temporary)), patch.object(add,"ask",side_effect=["2025-03-14","2025-03-16","SAMPLE event","SAMPLE team","5","SAMPLE build"]), patch.object(add,"bilingual",return_value={"en":"","fi":""}), patch.object(add,"tags",return_value=[]), patch.object(add,"links",return_value={"demo":"","code":"","writeup":""}):
+            with patch.object(add,"CONTENT",Path(temporary)), patch.object(add,"ask",side_effect=["2025-03-14","2025-03-16","SAMPLE event","SAMPLE team","5","SAMPLE build"]), patch.object(add,"bilingual",return_value={"en":"","fi":""}), patch.object(add,"tags",return_value=[]), patch.object(add,"links",return_value={"demo":"","code":"","writeup":""}), patch.object(add,"contribution",return_value=None):
                 add.add_hackathon()
             item=json.loads((Path(temporary)/"timeline.json").read_text(encoding="utf-8"))[0]
             self.assertEqual("hackathon",item["type"])
