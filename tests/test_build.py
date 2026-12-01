@@ -1,7 +1,9 @@
 import contextlib
+import html.parser
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -16,6 +18,46 @@ import add
 import build
 from tools.media import image_dimensions
 from tools import check, quality, sitebuilder
+
+
+class HomeLayout(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.ids = set()
+        self.hrefs = []
+        self.topbar_components = []
+        self.menu_links = []
+        self.direct_intro = False
+        self.intro_children = []
+        self.challenge_details = 0
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        classes = set(data.get("class", "").split())
+        if data.get("id"):
+            self.ids.add(data["id"])
+        if data.get("href"):
+            self.hrefs.append(data["href"])
+        in_topbar = any(parent_tag == "header" and "topbar" in parent_classes for parent_tag, parent_classes, _ in self.stack)
+        if in_topbar and classes & {"brand", "language-switch", "theme-toggle", "menu-wrap"}:
+            self.topbar_components.append((tag, next(iter(classes & {"brand", "language-switch", "theme-toggle", "menu-wrap"}))))
+        if tag == "section" and "intro" in classes and self.stack and self.stack[-1][0] == "main" and self.stack[-1][2] == "main":
+            self.direct_intro = True
+        if any(parent_tag == "section" and "intro" in parent_classes for parent_tag, parent_classes, _ in self.stack) and classes & {"hero", "contact"}:
+            self.intro_children.append((tag, next(iter(classes & {"hero", "contact"}))))
+        if tag == "a" and data.get("href") and any("menu-wrap" in parent_classes for _, parent_classes, _ in self.stack):
+            self.menu_links.append(data["href"])
+        if tag == "details" and "challenge-details" in classes:
+            self.challenge_details += 1
+        if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            self.stack.append((tag, classes, data.get("id", "")))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
 
 
 class BuildTests(unittest.TestCase):
@@ -199,6 +241,35 @@ class BuildTests(unittest.TestCase):
         self.assertIn('>Lähetä sähköpostia</a>',fi_html)
         self.assertIn('href="'+shared["github"]+'"',en_html)
         self.assertIn('href="'+shared["linkedin"]+'"',en_html)
+
+    def test_built_home_layout_contracts_for_both_languages(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        key_pattern = re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\b(?!\.[A-Za-z0-9]+\b)")
+        for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
+            with self.subTest(lang=lang):
+                document = page.read_text(encoding="utf-8")
+                parser = HomeLayout()
+                parser.feed(document)
+                self.assertTrue(parser.direct_intro)
+                self.assertEqual([("div", "hero"), ("div", "contact")], parser.intro_children)
+                intro_at = document.index('<section class="intro">')
+                timeline_at = document.index('<section id="timeline">')
+                self.assertLess(intro_at, timeline_at)
+                self.assertEqual([("a", "brand"), ("nav", "language-switch"), ("button", "theme-toggle"), ("details", "menu-wrap")], parser.topbar_components)
+                self.assertEqual(5, len(parser.menu_links))
+                visible = check.VisibleText()
+                visible.feed(document)
+                self.assertEqual([], key_pattern.findall(" ".join(visible.parts)))
+                targets = [href[1:] for href in parser.hrefs if href.startswith("#lightbox-")]
+                self.assertTrue(targets)
+                self.assertTrue(set(targets).issubset(parser.ids))
+                challenge_entries = [item for item in timeline if item.get("type") == "hackathon" and any(challenge.get("description", {}).get(lang) for challenge in item.get("challenges", []))]
+                self.assertEqual(len(challenge_entries), parser.challenge_details)
+                for item in challenge_entries:
+                    article = re.search(rf'<article id="{re.escape(item["id"])}".*?</article>', document, re.DOTALL)
+                    self.assertIsNotNone(article)
+                    self.assertIn('class="challenge-details"', article.group(0))
+                self.assertEqual(0, sitebuilder.count_external_resources(document))
 
     def test_evidence_skills_link_to_existing_timeline_anchors_with_localized_aria(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
