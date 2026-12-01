@@ -379,6 +379,13 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                     challenge_rows.append(("team_context", localized_text(challenge["team_context"], lang)))
             challenge_panel = code_panel(challenge_rows, "challenge-code", ui)
             challenges_html = f'<details class="challenge-details"><summary>{esc(ui["fullChallengeDescriptions"])}</summary>{challenge_panel}</details>' if challenge_rows else ""
+            contribution = item.get("contribution", {}).get(lang, {})
+            contribution_items = contribution.get("items", [])
+            contribution_rows = [(entry.get("label", ""), entry.get("text", "")) for entry in contribution_items if isinstance(entry, dict)]
+            contribution_heading = contribution.get("heading", "")
+            contribution_html = (f'<details class="contribution-details"><summary>{esc(ui["contributionSummary"])}</summary>'
+                                 f'<p><strong>{esc(contribution_heading)}</strong></p>{code_panel(contribution_rows,"contribution-code",ui)}</details>'
+                                 if contribution_heading and contribution_rows else "")
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
             title_html=f"<h4>{esc(project_title)}</h4>" if project_title else ""
@@ -392,7 +399,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             if team_name: team_parts.append(team_name)
             if size: team_parts.append(ui["teamSize"].format(count=size))
             team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{contribution_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             learned_value=item.get("learned",{}).get(lang,"")

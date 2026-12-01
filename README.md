@@ -137,6 +137,8 @@ The following JSON snippets are README-only illustrations with invented example 
 
 Project titles and individual tags accept either a string (used in both languages) or an `{ "en": "...", "fi": "..." }` object. `links.commits` is optional; when present, it renders after the demo and repository links as “my commits” / “omat commitit”. Demo and repository links are labelled “Demo” and “Koodi” in Finnish.
 
+Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a closed-by-default native disclosure, and the print page omits it.
+
 ## Checks and CI
 
 Run `python3 tools/check.py` locally. It runs content validation, unit tests, local link and fragment resolution, language parity, HTML checks, external-resource and contrast checks, privacy-pattern checks and a temporary-build freshness comparison. The GitHub Actions workflow runs the checks and a Lighthouse audit for both home pages. Actions are not run locally.

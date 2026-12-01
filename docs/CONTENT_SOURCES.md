@@ -10,6 +10,7 @@ Checked 2026-11-28
 | Junction 2026 dates, venue, theme, participant count, prizes, team size limit | https://2026.hackjunction.com/ |
 | Junction placements (3rd in Hostinger main track, 1st in Oxylabs tech track) | User-reported; award certificates stored under site/proofs/ |
 | Junction demo status | User report: the demo URL serves simulated proofs of concept; the main solution is offline |
+| Junction contribution counts and area grouping | Counted with `git log --no-merges` in [gemini-4-braincells](https://github.com/JustinasLa/gemini-4-braincells/tree/76b9f02) at commit `76b9f02` for `Valtteri Pertila` (11 commits) and `Junction Espoo seat (Valtteri)` (9 commits): 20 of 205 non-merge commits, all dated 2026-11-13 or 2026-11-14. Areas grouped by commit subjects: media evidence (4: `befeb69`, `a8c4e39`, `5fddc0d`, `05cb6ad`); dashboard (6: `8ce1ffc`, `49a1e43`, `8fa65f6`, `06d1873`, `721d259`, `74e1429`); mobile (6: `ebcc9ee`, `b0d76f2`, `33a90b2`, `61de7ca`, `7e4efcd`, `78d32e9`); Bluesky (1: `2ad1d11`); docs (3: `850543c`, `f50eb26`, `faf7e37`). |
 | Oxylabs Web API team-context note | [sources/oxylabs.py](https://github.com/JustinasLa/gemini-4-braincells/blob/76b9f02/sources/oxylabs.py) and [lookup/README.md](https://github.com/JustinasLa/gemini-4-braincells/blob/76b9f02/lookup/README.md) (commit `76b9f02`); describes team API use, not Valtteri's commits |
 | Shill or Chill description and tech stack | README of github.com/JustinasLa/gemini-4-braincells |
 | Team of 4 at Junction | Same README, "Credits" |

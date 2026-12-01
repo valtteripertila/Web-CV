@@ -20,7 +20,7 @@ UI_KEYS = [
         "aiAssisted", "pageIntro", "contentDescriptions", "contentFile", "contentHolds", "cspLabel", "buildFacts",
         "externalRequests", "siteBytes", "contrastPass", "contrastFail", "changelogIntro", "nowIntro", "updated",
         "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
-        "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon",
+        "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
         "project", "role", "teamSize", "proofSkill", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
 ]
 
@@ -260,6 +260,31 @@ def validate_media(media, number, field, site_root, errors):
                         print(f"WARNING: {prefix}.file: image dimensions could not be read")
 
 
+def validate_contribution(value, number, errors):
+        if not isinstance(value, dict):
+                errors.append(f"timeline.json entry {number} field contribution: must contain en and fi objects")
+                return
+        for lang in ("en", "fi"):
+                localized = value.get(lang)
+                if not isinstance(localized, dict):
+                        errors.append(f"timeline.json entry {number} field contribution.{lang}: must be an object")
+                        continue
+                if not isinstance(localized.get("heading"), str) or not localized.get("heading", "").strip():
+                        errors.append(f"timeline.json entry {number} field contribution.{lang}.heading: required string")
+                items = localized.get("items")
+                if not isinstance(items, list):
+                        errors.append(f"timeline.json entry {number} field contribution.{lang}.items: must be a list")
+                        continue
+                for item_index, item in enumerate(items):
+                        prefix = f"contribution.{lang}.items[{item_index}]"
+                        if not isinstance(item, dict):
+                                errors.append(f"timeline.json entry {number} field {prefix}: must be an object")
+                                continue
+                        for key in ("label", "text"):
+                                if not isinstance(item.get(key), str) or not item.get(key, "").strip():
+                                        errors.append(f"timeline.json entry {number} field {prefix}.{key}: required string")
+
+
 def validate_timeline(entries, errors, site_root=SITE):
         if not isinstance(entries, list):
                 errors.append("timeline.json: root must be an array")
@@ -286,6 +311,10 @@ def validate_timeline(entries, errors, site_root=SITE):
                 if kind not in ("hackathon", "project", "role"):
                         errors.append(f"timeline.json entry {number} field type: must be hackathon, project or role")
                         continue
+                if "contribution" in item:
+                        if kind not in ("hackathon", "project"):
+                                errors.append(f"timeline.json entry {number} field contribution: supported only for hackathon/project entries")
+                        validate_contribution(item["contribution"], number, errors)
                 required_by_kind = {
                         "hackathon": ("date_start", "date_end", "event", "what", "where", "theme", "team", "role", "result", "project", "learned"),
                         "project": ("date", "title", "role", "description", "tags", "links", "media", "learned"),
