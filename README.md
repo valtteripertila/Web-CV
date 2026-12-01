@@ -74,6 +74,8 @@ On Windows, use `py -3 build.py`, `py -3 tools/check.py`, and `py -3 -m http.ser
 
 Use `py -3 add.py hackathon|project|role|media` (or `python3 add.py ...`) to add a timeline entry or media. Media is copied into `site/img/` without overwriting existing files. Use `add.py now` or `add.py changelog` for those entry types. Timeline dates use `YYYY-MM` or `YYYY-MM-DD`; blank end dates mark a current role. Image alt text is required in both languages; captions are optional. Keep images under 1600px and preferably below 300KB. Supported formats are PNG, JPEG, WebP, GIF, SVG and AVIF. Put media paths in timeline JSON relative to `site/img/`; remove the JSON entry and unused image file to remove an image. The Now page is generated only after you enter at least one bilingual item. Timeline filters use native radio controls and CSS, so they work without JavaScript.
 
+For the home-page results line, keep placement words such as `3rd`, `1st` or `Winner` in the localized `result` text. Add an optional localized `short_label` to `result` for a single award, or to the matching `project.proofs` row when one hackathon has multiple award lines. The generator pairs each placement with that concise label; it derives a fallback label from the result line and event name when none is supplied.
+
 The following JSON snippets are README-only illustrations with invented example values. Replace every example value with verified information before adding an entry to the real content files.
 
 **Role example**
