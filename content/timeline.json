@@ -88,6 +88,10 @@
       "media": [
         {
           "file": "shill-or-chill/demo.png",
+          "responsive": [
+            {"file": "shill-or-chill/demo-320.jpg", "width": 320},
+            {"file": "shill-or-chill/demo-640.jpg", "width": 640}
+          ],
           "alt": {
             "en": "Shill or Chill screenshot showing the simulated coordinated-spread verdict and 91% confidence.",
             "fi": "Shill or Chill -kuvakaappaus, jossa näkyy simuloitu koordinoidun levityksen tulos ja 91 %:n luottamus."
@@ -227,6 +231,10 @@
       "media": [
         {
           "file": "trace/demo.webp",
+          "responsive": [
+            {"file": "trace/demo-320.jpg", "width": 320},
+            {"file": "trace/demo-640.jpg", "width": 640}
+          ],
           "alt": {
             "en": "MyCourses page showing the tRACE step-up challenge at 48/100.",
             "fi": "MyCourses-sivu, jossa tRACE:n lisätunnistushaaste saa tuloksen 48/100."

@@ -196,6 +196,49 @@ def validate_media(media, number, field, site_root, errors):
                         errors.append(f"{prefix}.file: exceeds 5 MB")
                 elif size > 400 * 1024:
                         print(f"WARNING: {prefix}.file: larger than 400 KB ({size} bytes)")
+                responsive = item.get("responsive", [])
+                if not isinstance(responsive, list):
+                        errors.append(f"{prefix}.responsive: must be a list")
+                        responsive = []
+                last_width = 0
+                for variant_number, variant in enumerate(responsive, 1):
+                        variant_prefix = f"{prefix}.responsive[{variant_number - 1}]"
+                        if not isinstance(variant, dict):
+                                errors.append(f"{variant_prefix}: must be an object")
+                                continue
+                        variant_file = variant.get("file", "")
+                        variant_width = variant.get("width")
+                        if not isinstance(variant_file, str) or not variant_file:
+                                errors.append(f"{variant_prefix}.file: required")
+                                continue
+                        if type(variant_width) is not int or variant_width <= last_width:
+                                errors.append(f"{variant_prefix}.width: must be a positive, increasing integer")
+                                continue
+                        last_width = variant_width
+                        variant_posix, variant_windows = PurePosixPath(variant_file), PureWindowsPath(variant_file)
+                        if variant_posix.is_absolute() or variant_windows.is_absolute() or variant_windows.drive or ".." in variant_posix.parts or ".." in variant_windows.parts:
+                                errors.append(f"{variant_prefix}.file: path must stay relative to site/img without '..'")
+                                continue
+                        variant_target = root / Path(*variant_posix.parts)
+                        if variant_target.suffix.lower() not in allowed:
+                                errors.append(f"{variant_prefix}.file: unsupported extension {variant_target.suffix or '(none)'}")
+                                continue
+                        try:
+                                resolved_variant = variant_target.resolve(strict=True)
+                                resolved_variant.relative_to(root.resolve())
+                        except (OSError, ValueError):
+                                errors.append(f"{variant_prefix}.file: file must exist under site/img")
+                                continue
+                        if not resolved_variant.is_file():
+                                errors.append(f"{variant_prefix}.file: must be a file")
+                                continue
+                        try:
+                                from tools.media import image_dimensions
+                                actual_dimensions = image_dimensions(resolved_variant)
+                                if actual_dimensions and actual_dimensions[0] != variant_width:
+                                        errors.append(f"{variant_prefix}.width: declared {variant_width}px but image is {actual_dimensions[0]}px wide")
+                        except (OSError, ValueError):
+                                errors.append(f"{variant_prefix}.file: image dimensions could not be read")
                 alt = item.get("alt")
                 validate_bilingual(alt, "timeline.json", number, f"{field}[{media_number - 1}].alt", errors)
                 if isinstance(alt, dict) and any(not value_present(alt.get(lang)) for lang in ("en", "fi")):
