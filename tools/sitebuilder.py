@@ -370,8 +370,13 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 result_items.append("<li class=\"result-panel\">"+esc(line)+proof_html+"</li>")
             result_items="".join(result_items)
             results_html=f'<ul class="result-panels">{result_items}</ul>' if result_lines else ""
-            challenge_rows = [(localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, ""))
-                              for challenge in item.get("challenges", []) if isinstance(challenge, dict)]
+            challenge_rows = []
+            for challenge in item.get("challenges", []):
+                if not isinstance(challenge, dict):
+                    continue
+                challenge_rows.append((localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, "")))
+                if challenge.get("team_context"):
+                    challenge_rows.append(("team_context", localized_text(challenge["team_context"], lang)))
             challenge_panel = code_panel(challenge_rows, "challenge-code", ui)
             challenges_html = f'<details class="challenge-details"><summary>{esc(ui["fullChallengeDescriptions"])}</summary>{challenge_panel}</details>' if challenge_rows else ""
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")

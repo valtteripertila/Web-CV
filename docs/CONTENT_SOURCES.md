@@ -10,7 +10,7 @@ Checked 2026-11-28
 | Junction 2026 dates, venue, theme, participant count, prizes, team size limit | https://2026.hackjunction.com/ |
 | Junction placements (3rd in Hostinger main track, 1st in Oxylabs tech track) | User-reported; award certificates stored under site/proofs/ |
 | Junction demo status | User report: the demo URL serves simulated proofs of concept; the main solution is offline |
-| Oxylabs endpoints | [sources/oxylabs.py](https://github.com/JustinasLa/gemini-4-braincells/blob/main/sources/oxylabs.py) calls /search for live web results and /scrape to fetch pages and extract facts |
+| Oxylabs Web API team-context note | [sources/oxylabs.py](https://github.com/JustinasLa/gemini-4-braincells/blob/76b9f02/sources/oxylabs.py) and [lookup/README.md](https://github.com/JustinasLa/gemini-4-braincells/blob/76b9f02/lookup/README.md) (commit `76b9f02`); describes team API use, not Valtteri's commits |
 | Shill or Chill description and tech stack | README of github.com/JustinasLa/gemini-4-braincells |
 | Team of 4 at Junction | Same README, "Credits" |
 | Media pipeline, dashboard, mobile fixes, Bluesky lookup fix; Copilot co-authorship | Commit history of github.com/JustinasLa/gemini-4-braincells (sample "Valtteri Pertila" author resolves to valtteripertila; sample "Junction Espoo seat (Valtteri)" author currently has no linked profile; ownership confirmation pending; Copilot co-author trailers) |

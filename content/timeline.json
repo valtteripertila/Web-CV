@@ -123,6 +123,10 @@
           "en": "Oxylabs tech track",
           "fi": "Oxylabsin teknologiaraidalla"
         },
+          "team_context": {
+            "en": "Oxylabs Web API: /search finds where a claim or text appears; /scrape (markdown and AI extraction) reads pages that block bots and runs reverse image search on TinEye and Yandex.",
+            "fi": "Oxylabs Web API: /search etsii, missä väite tai teksti esiintyy; /scrape (markdown ja tekoälyuutto) lukee botit estäviä sivuja ja tekee käänteisen kuvahaun TinEyellä ja Yandexilla."
+          },
         "description": {
           "en": "Use the Oxylabs Web API at runtime to search current sources, read pages, and answer with citations instead of stale training data. The submission reused the team's repository and demo and included a short note explaining which API endpoints were used and why. In the source code, Oxylabs Web API /search finds web sources and /scrape fetches pages and extracts facts for citations.",
           "fi": "Käytä Oxylabs Web API:a ajon aikana ajantasaisten lähteiden etsimiseen ja lukemiseen sekä vastaa lähdeviitteiden kanssa vanhentuneen koulutusdatan sijaan. Palautus hyödynsi tiimin repositoriota ja demoa sekä sisälsi lyhyen selvityksen käytetyistä API-päätepisteistä ja niiden valintaperusteista. Lähdekoodissa Oxylabs Web API:n /search hakee verkkolähteitä ja /scrape noutaa sivuja sekä poimii niistä lähteisiin perustuvia tietoja."
