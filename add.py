@@ -38,6 +38,9 @@ def add_project():
     add_entry({"type":"project","date":ask("Date (YYYY-MM or YYYY-MM-DD)"),"title":ask("Title"),"role":bilingual("Role"),"description":bilingual("Description"),"tags":tags(),"links":links(),"media":[],"learned":bilingual("What I learned (blank to skip)")})
 
 def add_hackathon():
+    # Optional result.short_label ({"en": ..., "fi": ...}) supplies a concise
+    # hero-summary label. For separate award lines, use short_label on each
+    # corresponding project.proofs row; placement words remain in result text.
     entry={"type":"hackathon","date_start":ask("Start (YYYY-MM-DD)"),"date_end":ask("End (YYYY-MM-DD or blank)") or "","event":ask("Event name"),"what":bilingual("Event and build details"),"where":bilingual("Venue"),"theme":bilingual("Theme"),"team":{"name":ask("Team name (blank to skip)"),"size":int(ask("Team size (0 if unknown)"))},"role":bilingual("My role"),"result":bilingual("Result or award (blank to skip)"),"project":{"title":ask("Project title"),"description":bilingual("Project description"),"tags":tags(),"links":links(),"media":[]},"learned":bilingual("What I learned (blank to skip)")}
     add_entry(entry)
 

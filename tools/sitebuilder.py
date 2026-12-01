@@ -230,20 +230,67 @@ def timeline_sort_key(pair):
         return (0, 0, -index)
 
 
+def result_summary(items, lang):
+    patterns = {
+        "en": re.compile(r"\b(?:winner|\d+(?:st|nd|rd|th))\b", re.IGNORECASE),
+        "fi": re.compile(r"\b(?:voittaja|\d+\.\s*sija)\b", re.IGNORECASE),
+    }
+    output = []
+    for item in items:
+        if item.get("type") != "hackathon":
+            continue
+        result = item.get("result", {})
+        raw = result.get(lang, "") if isinstance(result, dict) else ""
+        lines = [line.strip() for line in raw.splitlines() if line.strip()] if isinstance(raw, str) else []
+        project = item.get("project", {})
+        proofs = project.get("proofs", [])
+        for line in lines:
+            match = patterns[lang].search(line)
+            if not match:
+                continue
+            proof = next((row for row in proofs if localized_text(row.get("result", {}), lang) == line), {})
+            label = localized_text(proof.get("short_label", {}), lang)
+            if not label and isinstance(result, dict):
+                label = localized_text(result.get("short_label", {}), lang)
+            if not label:
+                prefix = line[:match.start()].strip(" —–·")
+                event = item.get("event", "")
+                label = ", ".join(value for value in (prefix, event) if value)
+            output.append((match.group(0).lower(), label))
+    return output
+
+
 def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     result = []
     hero = text.get("hero", {})
-    status = [(row.get("key", ""), row.get("value", "")) for row in hero.get("status", []) if filled(row.get("value"))]
+    status = {row.get("key", ""): row.get("value", "") for row in hero.get("status", []) if filled(row.get("value"))}
     email = shared.get("email", "")
     subject = quote(ui["emailSubject"], safe="") if email else ""
     email_cta = f'<a class="email-cta" href="{esc("mailto:" + email + "?subject=" + subject)}">{esc(ui["emailMe"])}</a>' if email else ""
-    hero_links = " ".join(filter(None, (email_cta, link(shared.get("github"), ui["github"]), link(shared.get("linkedin"), ui["linkedin"]))))
-    hero_links_html = f'<div class="contact-buttons hero-links">{hero_links}</div>' if hero_links else ""
-    result.append(f'<section class="hero"><p class="shell-prompt">$ {esc(hero.get("prompt", "whoami"))}</p><h1>{esc(shared.get("name", ""))}</h1><p class="headline">{esc(text.get("headline", ""))}</p><p class="summary">{esc(text.get("summary", ""))}</p>{code_panel(status,"hero-code",ui)}{hero_links_html}</section>')
     visible_items = [(index, item) for index, item in enumerate(timeline)
                      if item.get("type") != "role" or item.get("employer") == "Forward Forever"]
     items = sorted(visible_items, key=timeline_sort_key, reverse=True)
     entries = [item for _, item in items]
+    location = status.get("location", "")
+    looking_for = status.get("looking_for", "")
+    if lang == "en":
+        intro_facts = f'Based in {esc(location)}. Looking for {esc(looking_for)}.'
+    else:
+        intro_facts = f'Sijainti: {esc(location)}. Haussa: {esc(looking_for)}.'
+    availability = status.get("availability", "").split(" · ", 1)
+    availability_html = "".join(f"<span>{esc(line)}</span>" for line in availability if filled(line))
+    contact_links = []
+    for key in ("github", "linkedin"):
+        url = shared.get(key, "")
+        label = ui[key]
+        if real(url):
+            contact_links.append(f'<a href="{esc(url)}" rel="noopener noreferrer">{esc(label)}<span aria-hidden="true"> ↗</span></a>')
+    contact_link_html = f'<div class="intro-contact-links">{"".join(contact_links)}</div>' if contact_links else ""
+    result_items = result_summary(entries, lang)
+    result_html = '<p class="hero-results">' + '<span aria-hidden="true"> · </span>'.join(
+        f'<span class="hero-result"><span class="result-word">{esc(word)}</span> <span class="result-label">{esc(label)}</span></span>'
+        for word, label in result_items) + '</p>' if result_items else ""
+    result.append(f'<section class="intro"><div class="hero"><h1>{esc(shared.get("name", ""))}</h1><p class="headline">{esc(text.get("headline", ""))}</p><p class="intro-facts">{intro_facts}</p>{result_html}</div><div class="contact"><p class="availability">{availability_html}</p>{email_cta}{contact_link_html}</div></section>')
     kinds = [k for k in ("hackathon", "project", "role") if any(x.get("type")==k for x in entries)]
     filters = ""
     if len(kinds) > 1:

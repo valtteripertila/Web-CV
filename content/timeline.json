@@ -55,6 +55,10 @@
       },
       "proofs": [
         {
+          "short_label": {
+            "en": "Hostinger track, Junction",
+            "fi": "Hostingerin rata, Junction"
+          },
           "result": {
             "en": "Hostinger main track — 3rd place",
             "fi": "Hostingerin pääkilpailuraidalla — 3. sija"
@@ -66,6 +70,10 @@
           }
         },
         {
+          "short_label": {
+            "en": "Oxylabs tech track, Junction",
+            "fi": "Oxylabsin teknologiarata, Junction"
+          },
           "result": {
             "en": "Oxylabs tech track — 1st place",
             "fi": "Oxylabsin teknologiaraidalla — 1. sija"
@@ -183,7 +191,11 @@
     },
     "result": {
       "en": "IBM Best Use of IBM Bob — Winner · Winning project: tRACE",
-      "fi": "IBM Best Use of IBM Bob — Voittaja · Voittava projekti: tRACE"
+      "fi": "IBM Best Use of IBM Bob — Voittaja · Voittava projekti: tRACE",
+      "short_label": {
+        "en": "IBM Bob prize, AaltoAI",
+        "fi": "IBM Bob -palkinto, AaltoAI"
+      }
     },
     "project": {
       "title": {
