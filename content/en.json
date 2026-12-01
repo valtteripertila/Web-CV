@@ -141,7 +141,7 @@
     "buildChecked": "build-checked: {external} external requests on page load · {size} KB{contrast}",
     "contrastLabel": " · contrast AA",
     "lighthouseLabel": "Lighthouse",
-    "lighthouseFooter": " · Lighthouse {performance}/{accessibility}/{best_practices}/{seo}",
+    "lighthouseFooter": " · Lighthouse EN {en_performance}/{en_accessibility}/{en_best_practices}/{en_seo} · FI {fi_performance}/{fi_accessibility}/{fi_best_practices}/{fi_seo}",
     "project": "project",
     "timeline": "timeline",
     "profile": "profile",
