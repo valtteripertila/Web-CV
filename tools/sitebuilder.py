@@ -383,21 +383,45 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         has_media = " has-media" if media else ""
         cards.append(f'<article{entry_id} class="timeline-entry" data-kind="{kind}"><div class="entry-date">{esc(date_text)}</div><div class="entry-card"><div class="entry-layout{has_media}"><div class="entry-text">{content}</div>{media}</div></div></article>')
     if cards: result.append(f'<section id="timeline">{heading(ui["timeline"])}{filters}<div class="timeline">{"".join(cards)}</div></section>')
-    profile=[]
+    skill_groups = []
+    tool_groups = []
     for group_index, group in enumerate(text.get("skills", [])):
-        key=f"skill_group_{group_index + 1}"
-        vals=[v for v in group.get("items",[]) if filled(v.get("label", "") if isinstance(v, dict) else v)]
-        if vals: profile.append((key,vals))
-    education=[" · ".join(str(x.get(k,"")) for k in ("degree","school","years") if filled(x.get(k))) for x in text.get("education",[])]
-    if any(education): profile.append(("education",[v for v in education if v]))
-    certs=[v for v in text.get("certifications",[]) if filled(v)]
-    if certs: profile.append(("certifications",certs))
-    langs=[v for v in text.get("languages",[]) if filled(v)]
-    if langs: profile.append(("spoken",langs))
-    if profile: result.append(f'<section id="profile">{heading(ui["profile"])}{code_panel(profile,"profile-code",ui)}</section>')
-    email=shared.get("email",""); contact=f'<p class="mail-line">$ mail {link("mailto:"+email,email)}</p>' if email else ""
-    socials=" ".join(filter(None,(link(shared.get("github"),ui["github"]),link(shared.get("linkedin"),ui["linkedin"]))))
-    if contact or socials: result.append(f'<section id="contact">{heading(ui["contact"])}{contact}{f"<div class=contact-buttons>{socials}</div>" if socials else ""}</section>')
+        vals = [value for value in group.get("items", []) if filled(value.get("label", "") if isinstance(value, dict) else value)]
+        if not vals:
+            continue
+        (tool_groups if group_index == 1 else skill_groups).append((group, vals))
+
+    def profile_items(values):
+        rows = []
+        for value in values:
+            if isinstance(value, dict) and value.get("proof"):
+                label = value.get("label", "")
+                aria = ui.get("proofSkill", "See proof for {skill}").format(skill=label)
+                rows.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
+            else:
+                rows.append(f'<li>{esc(value.get("label", "") if isinstance(value, dict) else value)}</li>')
+        return "<ul>" + "".join(rows) + "</ul>" if rows else ""
+
+    profile_cards = []
+    if skill_groups:
+        grouped = "".join(f'<div class="profile-subgroup"><h4>{esc(group.get("group", ""))}</h4>{profile_items(values)}</div>' for group, values in skill_groups)
+        profile_cards.append(f'<article class="profile-card"><h3>{esc(ui["printSkills"])}</h3>{grouped}</article>')
+    if tool_groups:
+        for group, values in tool_groups:
+            profile_cards.append(f'<article class="profile-card"><h3>{esc(group.get("group", ""))}</h3>{profile_items(values)}</article>')
+    education = [" · ".join(str(x.get(k, "")) for k in ("degree", "school", "years") if filled(x.get(k))) for x in text.get("education", [])]
+    certs = [value for value in text.get("certifications", []) if filled(value)]
+    langs = [value for value in text.get("languages", []) if filled(value)]
+    education_content = f'<div class="profile-subgroup"><h4>{esc(ui["printEducation"])}</h4>{profile_items(education)}</div>' if any(education) else ""
+    cert_content = f'<div class="profile-subgroup"><h4>{esc(ui["fieldLabels"]["certifications"])}</h4>{profile_items(certs)}</div>' if certs else ""
+    language_content = f'<div class="profile-subgroup"><h4>{esc(ui["fieldLabels"]["spoken"])}</h4>{profile_items(langs)}</div>' if langs else ""
+    if education_content or cert_content or language_content:
+        profile_cards.append(f'<article class="profile-card"><h3>{esc(ui["profileEducationLanguages"])}</h3>{education_content}{cert_content}{language_content}</article>')
+    if profile_cards:
+        result.append(f'<section id="profile">{heading(ui["profile"])}<div class="profile-grid">{"".join(profile_cards)}</div></section>')
+    contact_actions = " ".join(filter(None, (email_cta, *[f'<a href="{esc(shared[key])}" rel="noopener noreferrer">{esc(ui[key])}</a>' for key in ("github", "linkedin") if real(shared.get(key))])))
+    if contact_actions:
+        result.append(f'<section id="contact">{heading(ui["contact"])}<div class="contact-buttons">{contact_actions}</div></section>')
     return "".join(result)
 
 
