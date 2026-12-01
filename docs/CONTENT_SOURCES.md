@@ -7,7 +7,8 @@ Checked 2026-11-28
 | Availability: 26 April–5 September 2027; Period IV 2026–27 ends 25 April and Period I 2027–28 starts 6 September (checked 2026-11-30) | https://www.aalto.fi/en/student-guide/academic-calendar |
 | Current site address | https://cv.valtteri-pertila.workers.dev |
 | “My commits” links | GitHub commit histories filtered by `author=valtteripertila`; only commits linked to that GitHub account appear |
-| Junction 2026 dates, venue, theme, participant count, prizes, team size limit | https://2026.hackjunction.com/ |
+| Junction 2026 dates, theme, prizes, team size limit | https://2026.hackjunction.com/ |
+| Junction 2026 venue (Hybridiarena Hype) and scale (over 2,000 participants from over 60 nationalities) | [City of Espoo, 17 November 2026](https://www.espoo.fi/en/news/2026/11/over-2-000-tech-talents-gathered-espoo-europes-largest-hackathon) |
 | Junction placements (3rd in Hostinger main track, 1st in Oxylabs tech track) | User-reported; award certificates stored under site/proofs/ |
 | Junction demo status | User report: the demo URL serves simulated proofs of concept; the main solution is offline |
 | Junction contribution counts and area grouping | Counted with `git log --no-merges` in [gemini-4-braincells](https://github.com/JustinasLa/gemini-4-braincells/tree/76b9f02) at commit `76b9f02` for `Valtteri Pertila` (11 commits) and `Junction Espoo seat (Valtteri)` (9 commits): 20 of 205 non-merge commits, all dated 2026-11-13 or 2026-11-14. Areas grouped by commit subjects: media evidence (4: `befeb69`, `a8c4e39`, `5fddc0d`, `05cb6ad`); dashboard (6: `8ce1ffc`, `49a1e43`, `8fa65f6`, `06d1873`, `721d259`, `74e1429`); mobile (6: `ebcc9ee`, `b0d76f2`, `33a90b2`, `61de7ca`, `7e4efcd`, `78d32e9`); Bluesky (1: `2ad1d11`); docs (3: `850543c`, `f50eb26`, `faf7e37`). |

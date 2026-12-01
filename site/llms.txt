@@ -5,6 +5,8 @@ My team built Shill or Chill for two Junction tracks at Junction 2026 and won IB
 Computer Science student at Aalto building with Python and AI; Junction 2026: two tracks; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.
 I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time
+Junction 2026: Hybridiarena Hype, Kivenlahti, Espoo. 48-hour hackathon; €100,000 in prizes. More than 2,000 participants from over 60 nationalities.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint; €10,000 prize pool; partners: Microsoft, Verda, Norrin, Relex, IBM and Elisa.
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
@@ -13,6 +15,8 @@ Tiimini rakensi Shill or Chill -projektin kahdelle Junction 2026 -tapahtuman kil
 Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi rataa; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.
 Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle
+Junction 2026: Hybridiarena Hype, Kivenlahti, Espoo. 48 tunnin hackathon; 100 000 euron palkinnot. Yli 2 000 osallistujaa yli 60 maasta.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti; 10 000 euron palkintopotti; kumppanit: Microsoft, Verda, Norrin, Relex, IBM ja Elisa.
 - [FI CV](https://cv.valtteri-pertila.workers.dev/fi/)
 - [Sivuston rakenne](https://cv.valtteri-pertila.workers.dev/fi/sivuston-rakenne/)
 - [Muutosloki](https://cv.valtteri-pertila.workers.dev/fi/muutosloki/)
