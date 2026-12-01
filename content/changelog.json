@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-02",
+    "en": "Added Junction contribution details, AI-use disclosure and corrected venue and attendance facts.",
+    "fi": "Lisättiin Junction-panostiedot ja tekoälyn käytön kuvaus sekä korjattiin tapahtumapaikka ja osallistujamäärä."
+  },
+  {
     "date": "2026-12-01",
     "en": "Updated the home page with a responsive wide-screen layout and CSS-only screenshot lightboxes.",
     "fi": "Päivitettiin etusivun asettelu eri näyttöleveyksille ja lisättiin kuvien CSS-suurennus."
