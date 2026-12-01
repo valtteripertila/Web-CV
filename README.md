@@ -165,6 +165,14 @@ For each update, edit the content or code, run `py -3 build.py`, run `py -3 tool
 - Content stays separate from page rendering code.
 - English and Finnish entries are stored together where they describe the same item.
 
+## Responsive layout
+
+The home page uses three viewport ranges. Below 720px, the content is a single column and timeline dates sit above their cards. From 720px through 1023px, the page remains one column while entries with images place text and screenshots side by side. At 1024px and wider, the page is centered at a maximum width of 80rem with 2.4rem side padding; the intro puts the hero and contact block on one row, and the timeline spans the full page width. Paragraphs and other long text are capped at about 75 characters per line.
+
+The compact sticky top bar keeps the brand, language switch, theme toggle and native menu together at every width. Timeline filters are radio controls styled as plain text and filtered by CSS `:has()`, so choosing a category does not depend on JavaScript.
+
+Timeline screenshots remain in static galleries. Selecting a screenshot links to its local `:target` lightbox overlay; the visible close link, image area and backdrop return to the page. The overlay uses the existing bilingual alt text and caption, requires no JavaScript, and is hidden when printing. When an entry has several screenshots, the gallery stacks them in the card's image column on wider screens and wraps them on narrow screens.
+
 ## Content sources
 
 See [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md) for the sources behind CV content.
