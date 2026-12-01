@@ -445,6 +445,9 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     language_content = f'<div class="profile-subgroup"><h4>{esc(ui["fieldLabels"]["spoken"])}</h4>{profile_items(langs)}</div>' if langs else ""
     if education_content or cert_content or language_content:
         profile_cards.append(f'<article class="profile-card"><h3>{esc(ui["profileEducationLanguages"])}</h3>{education_content}{cert_content}{language_content}</article>')
+    ai_use = text.get("profile", {}).get("ai_use", {})
+    if ai_use.get("title") and ai_use.get("text"):
+        profile_cards.append(f'<article class="profile-card profile-ai"><h3>{esc(ai_use["title"])}</h3><p>{esc(ai_use["text"])}</p></article>')
     if profile_cards:
         result.append(f'<section id="profile">{heading(ui["profile"])}<div class="profile-grid">{"".join(profile_cards)}</div></section>')
     contact_actions = " ".join(filter(None, (email_cta, *[f'<a href="{esc(shared[key])}" rel="noopener noreferrer">{esc(ui[key])}</a>' for key in ("github", "linkedin") if real(shared.get(key))])))
@@ -512,10 +515,13 @@ def print_body(lang, shared, text, timeline):
         points = role.get("points", {}).get(lang, [])
         role_date = display_date({"date": role.get("start", "")}, lang)
         role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2><h3>{esc(role.get("role", {}).get(lang, ""))} · Forward Forever</h3><p class="print-role-date">{esc(role_date)}</p><ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></section>'
+    ai_use = text.get("profile", {}).get("ai_use", {})
+    ai_profile = (f'<section class="print-section" id="print-profile"><h2>{esc(ai_use["title"])}</h2><p>{esc(ai_use["text"])}</p></section>'
+                  if ai_use.get("title") and ai_use.get("text") else "")
     return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1><p class="print-contact">{contact_html}</p>'
             f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {esc(availability)}</p></header>'
             f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in education)}</ul></section>'
-            f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>'
+            f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>{ai_profile}'
             f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}</div>')
 
 def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass, root, sample=False):
@@ -716,6 +722,9 @@ def make_llms(shared, en, fi, timeline, pages, domain):
         meta_description = text.get("ui", {}).get("meta_description", "")
         if real(meta_description):
             lines.append(meta_description)
+        ai_use = text.get("profile", {}).get("ai_use", {})
+        if real(ai_use.get("text")):
+            lines.append(ai_use["text"])
         availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
         if real(availability):
             lines.append(("Availability: " if lang == "en" else "Saatavuus: ") + availability)

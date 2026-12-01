@@ -8,6 +8,12 @@
   },
   "headline": "Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
   "summary": "Tiimini rakensi Shill or Chill -projektin kahdelle Junction 2026 -tapahtuman kilpailuraidalle ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.",
+  "profile": {
+    "ai_use": {
+      "title": "Tekoälyn käyttö",
+      "text": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen."
+    }
+  },
   "education": [
     {
       "degree": "Tietojenkäsittelytieteen kandidaattiopintojen 1. vuoden opiskelija",
