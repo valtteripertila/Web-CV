@@ -107,13 +107,14 @@ footer p { margin: 0; }
 .code dl { min-width: 0; margin: 0; counter-reset: code-line; }
 .code-line { display: flex; min-width: 0; align-items: flex-start; gap: .55rem; counter-increment: code-line; }
 .code-line::before { content: counter(code-line) / ""; flex: 0 0 1.5em; color: var(--muted); text-align: right; }
-.code dt { flex: 0 0 auto; color: var(--tok-key); }
+.code dt { flex: 0 0 7.5rem; min-width: 0; color: var(--tok-key); overflow-wrap: anywhere; }
 .code dt::after { content: " = " / ""; color: var(--muted); }
 .code dd { flex: 1 1 0; min-width: 0; margin: 0; color: var(--tok-str); white-space: normal; overflow-wrap: anywhere; }
 .code dd:not(.array)::before, .code dd:not(.array)::after { content: '"' / ""; color: var(--muted); }
 .code dd.array::before { content: "[" / ""; color: var(--muted); }
 .code dd.array::after { content: "]" / ""; color: var(--muted); }
-.code dd ul { display: inline-flex; padding: 0; margin: 0; list-style: none; }
+.code dd ul { display: flex; flex-wrap: wrap; gap: 0 .45rem; padding: 0; margin: 0; list-style: none; }
+.code dd li { min-width: 0; overflow-wrap: anywhere; }
 .code dd li::before { content: '"' / ""; color: var(--muted); }
 .code dd li::after { content: '"' / ""; color: var(--muted); }
 .code dd li + li::before { content: ', "' / ""; }
@@ -139,6 +140,10 @@ footer p { margin: 0; }
 .timeline-entry[data-kind="hackathon"] .entry-card h4 { font-size: 1.5rem; font-weight: 700; }
 .entry-card details { margin-top: var(--space-2); border-top: 1px solid var(--border); padding-top: var(--space-1); }
 .entry-card summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.entry-card .challenge-details > summary { list-style: none; }
+.entry-card .challenge-details > summary::-webkit-details-marker { display: none; }
+.entry-card .challenge-details > summary::before { content: "▸" / ""; margin-right: .4rem; }
+.entry-card .challenge-details[open] > summary::before { content: "▾" / ""; }
 .entry-kind { display: inline-block; margin: 0 .5rem .5rem 0; color: var(--accent); }
 .employer { margin: .4rem 0; font-family: ui-monospace, monospace; color: var(--muted); }
 .mail-line, .contact-buttons a { font-family: ui-monospace, monospace; }

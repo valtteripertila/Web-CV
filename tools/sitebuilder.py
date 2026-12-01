@@ -356,7 +356,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             results_html=f'<ul class="result-panels">{result_items}</ul>' if result_lines else ""
             challenge_rows = [(localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, ""))
                               for challenge in item.get("challenges", []) if isinstance(challenge, dict)]
-            challenges_html = code_panel(challenge_rows, "challenge-code", ui)
+            challenge_panel = code_panel(challenge_rows, "challenge-code", ui)
+            challenges_html = f'<details class="challenge-details"><summary>{esc(ui["fullChallengeDescriptions"])}</summary>{challenge_panel}</details>' if challenge_rows else ""
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
             title_html=f"<h4>{esc(project_title)}</h4>" if project_title else ""
