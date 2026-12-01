@@ -46,6 +46,8 @@ class Links(html.parser.HTMLParser):
             self.hrefs.append(data["href"])
         if data.get("src"):
             self.sources.append(data["src"])
+        if data.get("srcset"):
+            self.sources.extend(candidate.strip().split()[0] for candidate in data["srcset"].split(",") if candidate.strip())
 
 
 class VisibleText(html.parser.HTMLParser):

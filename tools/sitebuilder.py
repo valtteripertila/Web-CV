@@ -314,15 +314,23 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 caption=m.get("caption",{}).get(lang,"")
                 caption_text=("SAMPLE " if sample else "")+f"fig.{media_index} — {caption}" if caption else ""
                 image_link_label=ui["fullSizeImage"]
+                responsive_rows=sorted((row for row in m.get("responsive",[]) if isinstance(row,dict) and row.get("file") and isinstance(row.get("width"),int)),key=lambda row:row["width"])
+                thumb_src=src
+                srcset_attr=""
+                if responsive_rows:
+                    responsive_srcset=", ".join(f'{("../" if lang=="fi" else "")}img/{row["file"]} {row["width"]}w' for row in responsive_rows)
+                    thumb_src=("../" if lang=="fi" else "")+"img/"+responsive_rows[0]["file"]
+                    sizes='(min-width: 1280px) 26rem, (min-width: 1024px) 32vw, (min-width: 720px) 32vw, calc(100vw - 3rem)'
+                    srcset_attr=f' srcset="{esc(responsive_srcset)}" sizes="{esc(sizes)}"'
                 entry_key = re.sub(r"[^a-z0-9-]+", "-", str(item.get("id") or len(cards) + 1).lower()).strip("-")
                 lightbox_id = f"lightbox-{entry_key}-{media_index}"
                 close_label = ui["closeLightbox"]
                 lightbox = (f'<div id="{esc(lightbox_id)}" class="lightbox" role="dialog" aria-modal="true" aria-label="{esc(image_link_label)}" tabindex="-1">'
                             f'<a class="lightbox-backdrop" href="#main" aria-label="{esc(close_label)}"></a>'
                             f'<div class="lightbox-content"><a class="lightbox-close" href="#main" aria-label="{esc(close_label)}">{esc(close_label)}</a>'
-                            f'<a class="lightbox-image-close" href="#main" aria-label="{esc(close_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} decoding="async"></a>'
+                            f'<a class="lightbox-image-close" href="#main" aria-label="{esc(close_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"></a>'
                             f'{f"<p>{esc(caption_text)}</p>" if caption_text else ""}</div></div>')
-                figures.append(f'<figure><a class="media-fullsize" href="#{esc(lightbox_id)}" aria-label="{esc(image_link_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"><span>{esc(image_link_label)}</span></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>{lightbox}')
+                figures.append(f'<figure><a class="media-fullsize" href="#{esc(lightbox_id)}" aria-label="{esc(image_link_label)}"><img src="{esc(thumb_src)}"{srcset_attr} alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"><span>{esc(image_link_label)}</span></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>{lightbox}')
         if figures: media=f'<div class="media-gallery">{"".join(figures)}</div>'
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
@@ -570,6 +578,10 @@ def count_external_resources(document):
             match = re.search(rf'\b{attr}=["\']([^"\']+)', tag, re.I)
             if match and urlparse(match.group(1)).scheme in ("http", "https"):
                 count += 1
+        srcset = re.search(r'\bsrcset=["\']([^"\']+)', tag, re.I)
+        if srcset:
+            count += sum(urlparse(candidate.strip().split()[0]).scheme in ("http", "https")
+                         for candidate in srcset.group(1).split(",") if candidate.strip())
     return count
 
 
@@ -675,7 +687,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
         f'  <meta property="og:title" content="{esc(title_tag)}">', f'  <meta property="og:locale" content="{esc(text.get("locale", "en_US" if lang == "en" else "fi_FI"))}">', f'  <meta property="og:description" content="{esc(description)}">',
         f'  <meta property="og:type" content="website"><meta property="og:url" content="{esc(canonical)}">{og}',
         f'  <link rel="icon" href="{depth_path}favicon.svg" type="image/svg+xml">',
-        f'  <script src="{depth_path}theme.js"></script>', f'  <link rel="stylesheet" href="{depth_path}style.css">', f'  {structured_tag}',
+        f'  <script defer src="{depth_path}theme.js"></script>', f'  <link rel="stylesheet" href="{depth_path}style.css">', f'  {structured_tag}',
         f'</head><body id="top"{body_class}>', f'  <a class="skip-link" href="#main">{esc(ui["skip"])}</a>',
         f'  {bar}',
         f'  <main id="main">{("<section class=page-hero><p class=shell-prompt>$ cat "+esc(page)+"</p><h1>"+esc(title)+"</h1><p class=page-intro>"+esc(ui["pageIntro"])+"</p></section>" if page not in ("home", "print") else "")}{body}</main>', f'  {footer}', '</body></html>', ""
