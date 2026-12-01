@@ -488,7 +488,10 @@ def print_body(lang, shared, text, timeline):
             continue
         event_html = ""
         if is_hackathon:
-            event_html = f'<p class="print-event">{esc(item.get("event", ""))} · {esc(display_date(item, lang))}</p>'
+            where = item.get("where", {}).get(lang, "")
+            what = item.get("what", {}).get(lang, "")
+            event_html = (f'<p class="print-event">{esc(item.get("event", ""))} · {esc(display_date(item, lang))} · {esc(where)}</p>'
+                          f'<p class="print-event-details">{esc(what)}</p>')
         role_text = item.get("role", {}).get(lang, "")
         role_html = f'<p class="print-role"><strong>{esc(ui["printMyRole"])}:</strong> {esc(role_text)}</p>' if role_text else ""
         result_lines = [line.strip() for line in item.get("result", {}).get(lang, "").splitlines() if line.strip()] if is_hackathon else []
@@ -728,6 +731,9 @@ def make_llms(shared, en, fi, timeline, pages, domain):
         availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
         if real(availability):
             lines.append(("Availability: " if lang == "en" else "Saatavuus: ") + availability)
+        for event in timeline:
+            if event.get("type") == "hackathon" and real(event.get("where", {}).get(lang)):
+                lines.append(f'{event.get("event", "")}: {event["where"][lang]}. {event.get("what", {}).get(lang, "")}')
         lines.append(f"- [{lang.upper()} CV]({page_url(domain, pages['home'][lang])})")
         lines.append(f"- [{text['ui']['navHow']}]({page_url(domain, pages['how'][lang])})")
         lines.append(f"- [{text['ui']['navChangelog']}]({page_url(domain, pages['changelog'][lang])})")
