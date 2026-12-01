@@ -314,7 +314,15 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 caption=m.get("caption",{}).get(lang,"")
                 caption_text=("SAMPLE " if sample else "")+f"fig.{media_index} — {caption}" if caption else ""
                 image_link_label=ui["fullSizeImage"]
-                figures.append(f'<figure><a class="media-fullsize" href="{esc(src)}" aria-label="{esc(image_link_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"><span>{esc(image_link_label)}</span></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>')
+                entry_key = re.sub(r"[^a-z0-9-]+", "-", str(item.get("id") or len(cards) + 1).lower()).strip("-")
+                lightbox_id = f"lightbox-{entry_key}-{media_index}"
+                close_label = ui["closeLightbox"]
+                lightbox = (f'<div id="{esc(lightbox_id)}" class="lightbox" role="dialog" aria-modal="true" aria-label="{esc(image_link_label)}" tabindex="-1">'
+                            f'<a class="lightbox-backdrop" href="#main" aria-label="{esc(close_label)}"></a>'
+                            f'<div class="lightbox-content"><a class="lightbox-close" href="#main" aria-label="{esc(close_label)}">{esc(close_label)}</a>'
+                            f'<a class="lightbox-image-close" href="#main" aria-label="{esc(close_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} decoding="async"></a>'
+                            f'{f"<p>{esc(caption_text)}</p>" if caption_text else ""}</div></div>')
+                figures.append(f'<figure><a class="media-fullsize" href="#{esc(lightbox_id)}" aria-label="{esc(image_link_label)}"><img src="{esc(src)}" alt="{esc(alt)}"{dimensions} loading="lazy" decoding="async"><span>{esc(image_link_label)}</span></a>{f"<figcaption>{esc(caption_text)}</figcaption>" if caption_text else ""}</figure>{lightbox}')
         if figures: media=f'<div class="media-gallery">{"".join(figures)}</div>'
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
