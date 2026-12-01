@@ -350,6 +350,32 @@ def contrast_check():
     return [] if passed else ["contrast thresholds failed: " + json.dumps(values, sort_keys=True)]
 
 
+def responsive_layout_check():
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    errors = []
+    for breakpoint in (720, 1024):
+        if not re.search(rf"@media\s*\(min-width:\s*{breakpoint}px\)", css):
+            errors.append(f"missing min-width {breakpoint}px layout breakpoint")
+    if not re.search(r"max-width:\s*75ch\b", css):
+        errors.append("body text must have a 75ch maximum width")
+    wide = re.search(r"@media\s*\(min-width:\s*1024px\)\s*\{\s*body\s*\{[^}]*max-width:\s*80rem", css)
+    if not wide:
+        errors.append("wide page wrapper must use an 80rem maximum width")
+    for selector, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if not re.search(r"(?:^|[\s,])(?:body|main)(?=$|[\s.#:])", selector):
+            continue
+        for property_name, value in re.findall(r"\b(width|max-width)\s*:\s*([^;]+)", declarations):
+            if re.fullmatch(r"\s*\d+(?:\.\d+)?px\s*", value):
+                errors.append(f"{selector.strip()}: {property_name} uses a fixed pixel width")
+    for selector in (r"\.language-switch\s+a", r"\.filters\s+label"):
+        match = re.search(selector + r"\s*\{([^{}]*)\}", css)
+        if not match or not re.search(r"min-height:\s*44px", match.group(1)):
+            errors.append(f"{selector}: tap target must be at least 44px tall")
+    if not re.search(r"\.theme-toggle,\s*\.menu-wrap summary\s*\{[^{}]*height:\s*44px", css):
+        errors.append("theme and menu controls must be at least 44px tall")
+    return errors
+
+
 def og_lock_check():
     from tools.make_og import LOCK, input_hash
     try:
@@ -585,6 +611,7 @@ CHECKS = [
     ("code-overflow", "Code panels have no horizontal auto/scroll overflow.", "Koodipaneeleissa ei ole vaakasuuntaista vieritystä.", code_overflow_check),
     ("changelog-heading", "The changelog has one page heading.", "Muutoslokissa on vain yksi sivuotsikko.", changelog_heading_check),
     ("contrast", "Both theme palettes pass measured contrast thresholds.", "Molempien teemojen värit läpäisevät mitatut kontrastirajat.", contrast_check),
+    ("responsive-layout", "Wide layout breakpoints, text width and tap targets are defined.", "Leveän näkymän taitekohdat, tekstin leveys ja kosketuskohteet on määritetty.", responsive_layout_check),
     ("og-lock", "Open Graph images match their source inputs.", "Open Graph -kuvat vastaavat lähdesisältöään.", og_lock_check),
     ("print", "Both print CVs include localized content and noindex.", "Molemmat tulostettavat CV:t sisältävät kieliversion ja noindex-merkinnän.", print_cv_check),
     ("seo-description", "Localized SEO descriptions match Open Graph and llms.txt.", "SEO-kuvaukset vastaavat Open Graph- ja llms.txt-sisältöä.", seo_description_check),
