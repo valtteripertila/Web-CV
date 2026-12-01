@@ -520,7 +520,12 @@ def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass
     fact_text = f'{ui["externalRequests"]}: {sizes["external"]}; {ui["siteBytes"]}: {sizes[lang] / 1000:.1f} KB; {ui["contrastPass"] if contrast_pass else ui["contrastFail"]}.'
     score = quality.get("lighthouse", {}) if isinstance(quality, dict) else {}
     if valid_lighthouse(score):
-        fact_text += " " + ui["lighthouseLabel"] + ": " + ", ".join(f"{name.replace('_', ' ')} {score[name]}" for name in ("performance", "accessibility", "best_practices", "seo")) + f" ({score['measured_on']})."
+        sections = []
+        for language in ("en", "fi") if "en" in score and "fi" in score else ("",):
+            values = score[language] if language else score
+            prefix = language.upper() + " " if language else ""
+            sections.append(prefix + ", ".join(f"{name.replace('_', ' ')} {values[name]}" for name in ("performance", "accessibility", "best_practices", "seo")))
+        fact_text += " " + ui["lighthouseLabel"] + ": " + "; ".join(sections) + f" ({score['measured_on']})."
     sections = [
         f'<section id="overview">{heading(labels["overview"], ui["overview"])}<p>{esc(intro)}</p></section>',
         f'<section id="architecture">{heading(labels["architecture"], ui["architecture"])}<pre aria-label="{esc(ui["architecture"])}">{esc(diagram)}</pre></section>',
@@ -584,18 +589,32 @@ def size_line(lang, ui, byte_count, external, contrast_pass, quality=None):
     value = ui["buildChecked"].format(external=external, size=size, contrast=contrast)
     quality = quality or {}
     if valid_lighthouse(quality.get("lighthouse", {})):
-        value += ui["lighthouseFooter"].format(**quality["lighthouse"])
+        lighthouse = quality["lighthouse"]
+        if "en" in lighthouse and "fi" in lighthouse:
+            footer_values = {f"{lang}_{key}": score for lang in ("en", "fi") for key, score in lighthouse[lang].items()}
+        else:
+            footer_values = lighthouse
+        value += ui["lighthouseFooter"].format(**footer_values)
     return value
 
 
 def valid_lighthouse(value):
     if not isinstance(value, dict):
         return False
-    required = ("performance", "accessibility", "best_practices", "seo", "measured_on", "source")
+    required = ("measured_on", "source")
     if any(key not in value or value[key] in (None, "") for key in required):
         return False
     try:
-        if any(not isinstance(value[key], (int, float)) or not 0 <= value[key] <= 100 for key in required[:4]):
+        score_keys = ("performance", "accessibility", "best_practices", "seo")
+        if "en" in value or "fi" in value:
+            if not all(isinstance(value.get(lang), dict) and all(key in value[lang] for key in score_keys) for lang in ("en", "fi")):
+                return False
+            score_values = [value[lang][key] for lang in ("en", "fi") for key in score_keys]
+        else:
+            if not all(key in value for key in score_keys):
+                return False
+            score_values = [value[key] for key in score_keys]
+        if any(not isinstance(score, (int, float)) or not 0 <= score <= 100 for score in score_values):
             return False
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value["measured_on"]):
             return False

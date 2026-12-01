@@ -356,6 +356,13 @@ class BuildTests(unittest.TestCase):
         self.assertGreaterEqual(report["dark"]["token_key_surface"],4.5)
         self.assertGreaterEqual(report["light"]["token_string_surface"],4.5)
 
+    def test_recorded_lighthouse_scores_keep_both_languages_distinct(self):
+        measured = json.loads((ROOT / "content/quality.json").read_text(encoding="utf-8"))["lighthouse"]
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        self.assertTrue(sitebuilder.valid_lighthouse(measured))
+        footer = sitebuilder.size_line("en", en["ui"], 1000, 0, True, {"lighthouse": measured})
+        self.assertIn("Lighthouse EN 75/100/100/100 · FI 78/100/100/100", footer)
+
     def test_media_validation_requires_existing_file_and_bilingual_alt(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary); (root/"img").mkdir()

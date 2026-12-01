@@ -141,7 +141,7 @@
     "buildChecked": "build-tarkistus: {external} ulkoista resurssipyyntöä sivun latauksessa · {size} kB{contrast}",
     "contrastLabel": " · kontrasti AA",
     "lighthouseLabel": "Lighthouse",
-    "lighthouseFooter": " · Lighthouse {performance}/{accessibility}/{best_practices}/{seo}",
+    "lighthouseFooter": " · Lighthouse EN {en_performance}/{en_accessibility}/{en_best_practices}/{en_seo} · FI {fi_performance}/{fi_accessibility}/{fi_best_practices}/{fi_seo}",
     "project": "projekti",
     "timeline": "aikajana",
     "profile": "profiili",

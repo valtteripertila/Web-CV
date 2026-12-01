@@ -1,1 +1,18 @@
-{}
+{
+  "lighthouse": {
+    "en": {
+      "performance": 75,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100
+    },
+    "fi": {
+      "performance": 78,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100
+    },
+    "measured_on": "2026-12-01",
+    "source": "GitHub Actions CI run 13 for commit 16f1c96"
+  }
+}
