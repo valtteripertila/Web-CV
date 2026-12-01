@@ -312,6 +312,59 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Oxylabsin teknologiaraidalla",fi_html)
         self.assertNotIn("serp",en_html.lower())
 
+    def test_contribution_ai_statement_junction_facts_and_team_context_render(self):
+        contribution_summaries = {
+            "en": "Contribution: 20 of 205 team commits",
+            "fi": "Panokseni: 20 tiimin 205 commitista",
+        }
+        ai_titles = {"en": "Working with AI", "fi": "Tekoälyn käyttö"}
+        localized = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fi")}
+        for lang, home_path, print_path in (
+            ("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"),
+            ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html"),
+        ):
+            with self.subTest(lang=lang):
+                home = home_path.read_text(encoding="utf-8")
+                junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
+                self.assertIsNotNone(junction_match)
+                junction = junction_match.group(0)
+                details = re.findall(r'<details class="contribution-details">.*?</details>', junction, re.DOTALL)
+                self.assertEqual(1, len(details))
+                self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
+                self.assertEqual(5, details[0].count('<div class="code-line">'))
+                self.assertIn('rel="noopener noreferrer">' + ("my commits" if lang == "en" else "omat commitit") + "</a>", junction)
+                self.assertIn('class="profile-card profile-ai"', home)
+                self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
+                ai_text = localized[lang]["profile"]["ai_use"]["text"]
+                printed = print_path.read_text(encoding="utf-8")
+                self.assertIn(ai_text, home)
+                self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{ai_text}</p></section>', printed)
+                self.assertNotIn("contribution-details", printed)
+                self.assertIn("Hybridiarena Hype", home)
+                self.assertIn("Hybridiarena Hype", printed)
+                self.assertNotIn("Hype Areena", home + printed)
+                self.assertEqual(0, sitebuilder.count_external_resources(home))
+                self.assertIn("/scrape", junction)
+                self.assertIn("Team context" if lang == "en" else "Tiimin konteksti", junction)
+        llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+        self.assertIn("Hybridiarena Hype, Kivenlahti, Espoo", llms)
+        self.assertIn("More than 2,000 participants from over 60 nationalities.", llms)
+        self.assertIn("Yli 2 000 osallistujaa yli 60 maasta.", llms)
+        for lang in ("en", "fi"):
+            self.assertIn(localized[lang]["profile"]["ai_use"]["text"], llms)
+        self.assertNotIn("Hype Areena", llms)
+        for page in (ROOT / "site").rglob("*.html"):
+            self.assertNotIn("Hype Areena", page.read_text(encoding="utf-8"))
+        self.assertEqual([], check.visible_underscore_key_check())
+        self.assertEqual([], check.external_resource_check())
+
+    def test_add_contribution_collects_bilingual_heading_and_items(self):
+        answers = ["yes", "EN heading", "Pipeline", "Built it", "", "FI heading", "Putki", "Rakensin sen", ""]
+        with patch.object(add, "ask", side_effect=answers):
+            value = add.contribution()
+        self.assertEqual({"heading": "EN heading", "items": [{"label": "Pipeline", "text": "Built it"}]}, value["en"])
+        self.assertEqual({"heading": "FI heading", "items": [{"label": "Putki", "text": "Rakensin sen"}]}, value["fi"])
+
     def test_optional_commits_link_renders_after_demo_and_repo(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         project={"type":"project","date":"2026-11","title":"Project","role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":"https://example.com/demo","code":"https://example.com/repo","commits":"https://example.com/commits","writeup":""},"media":[],"learned":{"en":"","fi":""}}

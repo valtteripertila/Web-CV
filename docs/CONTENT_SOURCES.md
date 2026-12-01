@@ -1,6 +1,6 @@
 # Content sources
 
-Checked 2026-11-28
+Checked 2026-12-02
 
 | Fact | Source |
 |---|---|
