@@ -311,6 +311,8 @@ def validate_timeline(entries, errors, site_root=SITE):
                 if kind not in ("hackathon", "project", "role"):
                         errors.append(f"timeline.json entry {number} field type: must be hackathon, project or role")
                         continue
+                if "relevance" in item and item.get("relevance") not in ("tech", "other"):
+                        errors.append(f"timeline.json entry {number} field relevance: must be tech or other")
                 if "contribution" in item:
                         if kind not in ("hackathon", "project"):
                                 errors.append(f"timeline.json entry {number} field contribution: supported only for hackathon/project entries")
@@ -382,6 +384,8 @@ def validate_timeline(entries, errors, site_root=SITE):
                         validate_iso_field(item, number, "end", False, errors)
                         if not value_present(item.get("employer")):
                                 errors.append(f"timeline.json entry {number} field employer: required")
+                        if "note" in item:
+                                validate_bilingual(item.get("note"), "timeline.json", number, "note", errors)
                 for field in bilingual_fields[kind]:
                         if field not in item:
                                 errors.append(f"timeline.json entry {number} field {field}: missing")

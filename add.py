@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Add timeline, Now, and changelog content without replacing existing entries."""
+import argparse
 import json
 import re
 import shutil
-import sys
 from datetime import date
 from pathlib import Path
 
@@ -31,12 +31,14 @@ def contribution():
         result[lang] = {"heading": heading, "items": items}
     return result
 
-def add_entry_with_contribution(entry):
+def add_entry_with_contribution(entry, relevance=None):
     value = contribution()
     if value is not None:
         entry["contribution"] = value
-    add_entry(entry)
-def add_entry(entry):
+    add_entry(entry, relevance)
+def add_entry(entry, relevance=None):
+    if relevance is not None:
+        entry["relevance"] = relevance
     path=CONTENT/"timeline.json"
     entries=json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     entries.insert(0,entry)
@@ -44,8 +46,13 @@ def add_entry(entry):
     temp.write_text(json.dumps(entries,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(path)
 
-def add_role():
-    add_entry({"type":"role","start":ask("Start (YYYY-MM or YYYY-MM-DD)"),"end":ask("End (YYYY-MM, YYYY-MM-DD, or blank for present)"),"employer":ask("Employer"),"role":bilingual("Role"),"points":{"en":_lines("Achievement EN"),"fi":_lines("Achievement FI")}})
+def add_role(relevance=None):
+    entry={"type":"role","start":ask("Start (YYYY-MM or YYYY-MM-DD)"),"end":ask("End (YYYY-MM, YYYY-MM-DD, or blank for present)"),"employer":ask("Employer"),"role":bilingual("Role")}
+    note=bilingual("Role note (blank to skip)")
+    if any(value.strip() for value in note.values()):
+        entry["note"]=note
+    entry["points"]={"en":_lines("Achievement EN"),"fi":_lines("Achievement FI")}
+    add_entry(entry,relevance)
 
 def _lines(prompt):
     print(prompt+" (blank line to finish)"); rows=[]
@@ -54,15 +61,15 @@ def _lines(prompt):
         if not row: return rows
         rows.append(row)
 
-def add_project():
-    add_entry_with_contribution({"type":"project","date":ask("Date (YYYY-MM or YYYY-MM-DD)"),"title":ask("Title"),"role":bilingual("Role"),"description":bilingual("Description"),"tags":tags(),"links":links(),"media":[],"learned":bilingual("What I learned (blank to skip)")})
+def add_project(relevance=None):
+    add_entry_with_contribution({"type":"project","date":ask("Date (YYYY-MM or YYYY-MM-DD)"),"title":ask("Title"),"role":bilingual("Role"),"description":bilingual("Description"),"tags":tags(),"links":links(),"media":[],"learned":bilingual("What I learned (blank to skip)")},relevance)
 
-def add_hackathon():
+def add_hackathon(relevance=None):
     # Optional result.short_label ({"en": ..., "fi": ...}) supplies a concise
     # hero-summary label. For separate award lines, use short_label on each
     # corresponding project.proofs row; placement words remain in result text.
     entry={"type":"hackathon","date_start":ask("Start (YYYY-MM-DD)"),"date_end":ask("End (YYYY-MM-DD or blank)") or "","event":ask("Event name"),"what":bilingual("Event and build details"),"where":bilingual("Venue"),"theme":bilingual("Theme"),"team":{"name":ask("Team name (blank to skip)"),"size":int(ask("Team size (0 if unknown)"))},"role":bilingual("My role"),"result":bilingual("Result or award (blank to skip)"),"project":{"title":ask("Project title"),"description":bilingual("Project description"),"tags":tags(),"links":links(),"media":[]},"learned":bilingual("What I learned (blank to skip)")}
-    add_entry_with_contribution(entry)
+    add_entry_with_contribution(entry,relevance)
 
 def add_media():
     entries=json.loads((CONTENT/"timeline.json").read_text(encoding="utf-8"))
@@ -101,7 +108,20 @@ def add_changelog():
     path=CONTENT/"changelog.json"; entries=json.loads(path.read_text(encoding="utf-8")); when=ask("Date (YYYY-MM-DD; blank for today)") or date.today().isoformat(); date.fromisoformat(when)
     entries.insert(0,{"date":when,**bilingual("Entry")}); path.write_text(json.dumps(entries,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+def parse_cli_args(argv=None):
+    parser=argparse.ArgumentParser(description="Add bilingual CV content")
+    parser.add_argument("action",choices=("hackathon","project","role","media","now","changelog"))
+    parser.add_argument("--relevance",choices=("tech","other"),help="timeline relevance (default: tech)")
+    args=parser.parse_args(argv)
+    if args.relevance and args.action not in ("hackathon","project","role"):
+        parser.error("--relevance applies only to hackathon, project or role entries")
+    return args
+
+
 if __name__=="__main__":
     actions={"hackathon":add_hackathon,"project":add_project,"role":add_role,"media":add_media,"now":add_now,"changelog":add_changelog}
-    if len(sys.argv)!=2 or sys.argv[1] not in actions: raise SystemExit("Usage: python add.py hackathon|project|role|media|now|changelog")
-    actions[sys.argv[1]]()
+    arguments=parse_cli_args()
+    if arguments.action in ("hackathon","project","role"):
+        actions[arguments.action](relevance=arguments.relevance)
+    else:
+        actions[arguments.action]()

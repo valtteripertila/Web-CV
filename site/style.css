@@ -136,6 +136,7 @@ footer p { margin: 0; }
 .entry-text { min-width: 0; }
 .entry-card li { max-width: 75ch; }
 .project-team { margin: 0 0 var(--space-2); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--font-small); }
+.role-note { margin: -.25rem 0 var(--space-1); color: var(--muted); font-style: italic; }
 .entry-card h3, .entry-card h4 { margin: .35rem 0 .65rem; }
 .profile-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-2); }
 .profile-card { min-width: 0; padding: var(--space-2); border: 1px solid var(--border); border-radius: .3rem; background: var(--surface); }

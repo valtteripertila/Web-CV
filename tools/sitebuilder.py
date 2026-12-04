@@ -225,9 +225,19 @@ def timeline_sort_key(pair):
     if re.fullmatch(r"\d{4}-\d{2}", str(value)):
         value += "-01"
     try:
-        return (1, date.fromisoformat(value).toordinal(), -index)
+        relevance = 0 if item.get("relevance", "tech") == "other" else 1
+        return (relevance, 1, date.fromisoformat(value).toordinal(), -index)
     except (TypeError, ValueError):
-        return (0, 0, -index)
+        relevance = 0 if item.get("relevance", "tech") == "other" else 1
+        return (relevance, 0, 0, -index)
+
+
+VISIBLE_ROLE_IDS = {"forward-forever", "art-zenter-academy"}
+
+
+def visible_timeline_items(timeline):
+    return [(index, item) for index, item in enumerate(timeline)
+            if item.get("type") != "role" or item.get("id") in VISIBLE_ROLE_IDS]
 
 
 def result_summary(items, lang):
@@ -267,9 +277,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     email = shared.get("email", "")
     subject = quote(ui["emailSubject"], safe="") if email else ""
     email_cta = f'<a class="email-cta" href="{esc("mailto:" + email + "?subject=" + subject)}">{esc(ui["emailMe"])}</a>' if email else ""
-    visible_items = [(index, item) for index, item in enumerate(timeline)
-                     if item.get("type") != "role" or item.get("employer") == "Forward Forever"]
-    items = sorted(visible_items, key=timeline_sort_key, reverse=True)
+    items = sorted(visible_timeline_items(timeline), key=timeline_sort_key, reverse=True)
     entries = [item for _, item in items]
     location = status.get("location", "")
     looking_for = status.get("looking_for", "")
@@ -338,7 +346,9 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"]),link(links.get("code"),ui["repo"]),link(links.get("commits"),ui["myCommits"]),link(links.get("writeup"),ui["writeup"]))))
         if kind=="role":
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
-            content=f'<span class="entry-kind">{esc(ui["role"])} · {esc(item.get("employer",""))}</span><h3>{esc(role)}</h3>{"<ul>"+"".join(f"<li>{esc(p)}</li>" for p in points)+"</ul>" if points else ""}'
+            note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
+            note_html=f'<p class="role-note">{esc(note)}</p>' if note else ""
+            content=f'<span class="entry-kind">{esc(ui["role"])} · {esc(item.get("employer",""))}</span><h3>{esc(role)}</h3>{note_html}{"<ul>"+"".join(f"<li>{esc(p)}</li>" for p in points)+"</ul>" if points else ""}'
             end_value=item.get("end","")
             if end_value:
                 end=display_date({"date":end_value},lang)
@@ -474,7 +484,7 @@ def print_body(lang, shared, text, timeline):
         if labels:
             skill_groups.append(f'<li><strong>{esc(group.get("group", ""))}:</strong> {esc(", ".join(labels))}</li>')
     projects = []
-    visible = [(index, item) for index, item in enumerate(timeline) if item.get("type") in ("hackathon", "project")]
+    visible = [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") in ("hackathon", "project")]
     for _, item in sorted(visible, key=timeline_sort_key, reverse=True):
         is_hackathon = item.get("type") == "hackathon"
         project = item.get("project", {}) if is_hackathon else item
@@ -512,12 +522,23 @@ def print_body(lang, shared, text, timeline):
         )))
         links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
         projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{result_html}{links_html}</article>')
-    role = next((item for item in timeline if item.get("type") == "role" and item.get("employer") == "Forward Forever"), None)
-    role_html = ""
-    if role:
+    roles = [item for _, item in sorted(
+        [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") == "role"],
+        key=timeline_sort_key, reverse=True)]
+    role_cards = []
+    for role in roles:
         points = role.get("points", {}).get(lang, [])
         role_date = display_date({"date": role.get("start", "")}, lang)
-        role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2><h3>{esc(role.get("role", {}).get(lang, ""))} · Forward Forever</h3><p class="print-role-date">{esc(role_date)}</p><ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></section>'
+        if role.get("end"):
+            if role["end"] != role.get("start", ""):
+                role_date += " – " + display_date({"date": role["end"]}, lang)
+        else:
+            role_date += " – " + ui["present"]
+        note = role.get("note", {}).get(lang, "") if isinstance(role.get("note"), dict) else ""
+        note_html = f'<p class="role-note">{esc(note)}</p>' if note else ""
+        role_cards.append(f'<article class="print-role-entry"><h3>{esc(role.get("role", {}).get(lang, ""))} · {esc(role.get("employer", ""))}</h3>'
+                          f'<p class="print-role-date">{esc(role_date)}</p>{note_html}<ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></article>')
+    role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2>{"".join(role_cards)}</section>' if role_cards else ""
     ai_use = text.get("profile", {}).get("ai_use", {})
     ai_profile = (f'<section class="print-section" id="print-profile"><h2>{esc(ai_use["title"])}</h2><p>{esc(ai_use["text"])}</p></section>'
                   if ai_use.get("title") and ai_use.get("text") else "")
@@ -742,11 +763,32 @@ def make_llms(shared, en, fi, timeline, pages, domain):
     for label, value in (("GitHub", shared.get("github")), ("LinkedIn", shared.get("linkedin"))):
         if real(value):
             lines.append(f"- {label}: {value}")
-    named = [(item.get("event") if item.get("type")=="hackathon" else localized_text(item.get("title"),"en"), item) for item in timeline]
-    named = [(name,item) for name,item in named if real(name)]
+    ordered = [item for _, item in sorted(visible_timeline_items(timeline), key=timeline_sort_key, reverse=True)]
+    named = []
+    for item in ordered:
+        if item.get("type") == "role":
+            name = f'{localized_text(item.get("role", {}), "en")} · {item.get("employer", "")}'
+            role_date = display_date({"date": item.get("start", "")}, "en")
+            if item.get("end"):
+                if item["end"] != item.get("start", ""):
+                    role_date += " – " + display_date({"date": item["end"]}, "en")
+            else:
+                role_date += " – Present"
+            name += f" ({role_date})"
+        else:
+            name = item.get("event") if item.get("type") == "hackathon" else localized_text(item.get("title"), "en")
+        if real(name):
+            named.append((name, item))
     if named:
-        lines.extend(["", "## Projects"])
+        lines.extend(["", "## Projects and roles"])
         for name, item in named:
+            if item.get("type") == "role":
+                lines.append(f"- {name}")
+                note = item.get("note", {}).get("en", "") if isinstance(item.get("note"), dict) else ""
+                if real(note):
+                    lines.append(f"  - {note}")
+                lines.extend(f"  - {point}" for point in item.get("points", {}).get("en", []))
+                continue
             links = item.get("project",{}).get("links",{}) if item.get("type")=="hackathon" else item.get("links", {})
             destinations = [links[key] for key in ("demo", "code", "commits", "writeup") if real(links.get(key))]
             suffix = " — " + ", ".join(destinations) if destinations else ""

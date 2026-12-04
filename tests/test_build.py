@@ -439,7 +439,7 @@ class BuildTests(unittest.TestCase):
     def test_add_role_and_project_write_to_timeline(self):
         with tempfile.TemporaryDirectory() as temporary:
             content=Path(temporary)
-            with patch.object(add,"CONTENT",content), patch("builtins.input",side_effect=["2025-01","","SAMPLE employer","SAMPLE role","SAMPLE rooli","SAMPLE point","","SAMPLE kohta",""]):
+            with patch.object(add,"CONTENT",content), patch("builtins.input",side_effect=["2025-01","","SAMPLE employer","SAMPLE role","SAMPLE rooli","","","SAMPLE point","","SAMPLE kohta",""]):
                 add.add_role()
             role=json.loads((content/"timeline.json").read_text(encoding="utf-8"))[0]
             self.assertEqual("role",role["type"])

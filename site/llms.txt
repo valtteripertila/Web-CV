@@ -23,7 +23,17 @@ AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espo
 - GitHub: https://github.com/valtteripertila
 - LinkedIn: https://www.linkedin.com/in/valtteri-pertil%C3%A4-43729b434/
 
-## Projects
+## Projects and roles
 - Junction 2026 — https://noise-radar.srv2159172.hstgr.cloud, https://github.com/JustinasLa/gemini-4-braincells, https://github.com/JustinasLa/gemini-4-braincells/commits?author=valtteripertila
 - This CV site — https://cv.valtteri-pertila.workers.dev/, https://github.com/valtteripertila/Web-CV
 - AaltoAI Hackathon: Data Sovereignty & Responsible AI — https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026, https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026/commits?author=valtteripertila
+- Summer worker · Forward Forever (Aug 2021)
+  - Built a working mobile application with Microsoft Power Platform tools
+  - Tested coding instructions and reported back; they were later sent to a school for teaching coding
+  - Learned Power BI in general
+- Kali Majapahit Instructor, junior class · Art Zenter Academy (Jan 2024 – Present)
+  - Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.
+  - Currently lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.
+  - Experience in teaching adults: taught junior and adult classes in parallel for one year, and cover adult classes from time to time.
+  - Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions.
+  - Began as an assistant instructor at the same academy and progressed quickly to teaching independently.

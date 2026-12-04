@@ -288,17 +288,29 @@
     "end": "",
     "employer": "Art Zenter Academy",
     "role": {
-      "en": "Junior Instructor",
-      "fi": "Junioriohjaaja"
+      "en": "Kali Majapahit Instructor, junior class",
+      "fi": "Kali Majapahit -ohjaaja, junioriryhmä"
+    },
+    "note": {
+      "en": "Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.",
+      "fi": "Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Harjoitellut lajia vuodesta 2014."
     },
     "points": {
       "en": [
-        "Independently led children's hobby activities, in English"
+        "Currently lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.",
+        "Experience in teaching adults: taught junior and adult classes in parallel for one year, and cover adult classes from time to time.",
+        "Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions.",
+        "Began as an assistant instructor at the same academy and progressed quickly to teaching independently."
       ],
       "fi": [
-        "Alaikäisten lasten harrastustoiminnan itsenäinen ohjaaminen englanniksi"
+        "Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.",
+        "Kokemusta myös aikuisten opettamisesta: pidin yhden vuoden ajan sekä juniori- että aikuisryhmiä ja sijaistan aikuisryhmissä aika ajoin.",
+        "Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta.",
+        "Aloitin saman akatemian apuohjaajana ja siirryin nopeasti itsenäiseen ohjaamiseen."
       ]
-    }
+    },
+    "id": "art-zenter-academy",
+    "relevance": "other"
   },
   {
     "type": "role",
@@ -399,6 +411,7 @@
         "Opettelin Power BI:n perusteita"
       ]
     },
-    "id": "forward-forever"
+    "id": "forward-forever",
+    "relevance": "tech"
   }
 ]
