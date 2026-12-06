@@ -132,7 +132,7 @@ footer p { margin: 0; }
 .entry-date { color: var(--muted); text-align: right; padding-top: 1rem; }
 .entry-card { min-width: 0; padding: var(--space-2); border: 1px solid var(--border); border-radius: .3rem; background: var(--surface); }
 .entry-layout { min-width: 0; }
-.entry-layout.has-media { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: start; gap: var(--space-2); }
+.entry-layout.has-media { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space-2); }
 .entry-text { min-width: 0; }
 .entry-card li { max-width: 75ch; }
 .project-team { margin: 0 0 var(--space-2); color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--font-small); }
@@ -181,7 +181,7 @@ footer p { margin: 0; }
 #timeline:has(#f-hackathon:checked) .timeline-entry:not([data-kind="hackathon"]),
 #timeline:has(#f-project:checked) .timeline-entry:not([data-kind="project"]),
 #timeline:has(#f-role:checked) .timeline-entry:not([data-kind="role"]) { display: none; }
-@media (min-width: 720px) { .entry-layout.has-media .media-gallery { grid-template-columns: 1fr; } }
+@media (min-width: 720px) { .entry-layout.has-media { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); } .entry-layout.has-media .media-gallery { grid-template-columns: 1fr; } }
 @media (max-width: 719px) { .timeline-entry { grid-template-columns: 1fr; gap: .15rem; } .entry-date { text-align: left; padding: 0 0 0 .2rem; } }
 @media (max-width: 599px) { .code-line { display: block; } .code-line::before { display: none; content: none; } .code dt, .code dd { display: block; } .code dt::after { content: ""; } .code dd { width: 100%; } }
 @media (max-width: 480px) { body { overflow-x: hidden; } .brand { max-width: 4.5rem; font-size: .8rem; } .topbar-controls { max-width: calc(100% - 4.5rem); min-width: 0; } .language-switch { width: 7.5rem; max-width: 7.5rem; min-width: 0; flex: 0 1 7.5rem; overflow: hidden; font-size: .625rem; } .language-switch a { padding: 0 .1rem; } .filters label { padding: .25rem .4rem; font-size: .82rem; } }
