@@ -214,7 +214,7 @@ footer p { margin: 0; }
   .cv-print li + li { margin-top: 0; }
   .cv-print .print-skills { columns: 2; }
   .cv-print .print-project { break-inside: avoid; margin: 0 0 .8mm; }
-  .cv-print .print-project p { display: inline; }
+  .cv-print .print-project p { display: block; margin: 0; }
   .cv-print .print-result { margin-left: 1mm; }
   .cv-print a { color: #000; }
 }
