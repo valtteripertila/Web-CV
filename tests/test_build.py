@@ -209,6 +209,16 @@ class BuildTests(unittest.TestCase):
         build.validate_timeline([legacy],legacy_errors)
         self.assertEqual([],legacy_errors)
 
+    def test_changelog_uses_its_own_page_intro_and_how_page_is_unchanged(self):
+        en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
+        fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
+        for lang,text,changelog_path,how_path in (("en",en,ROOT/"site/changelog/index.html",ROOT/"site/how-this-site-is-built/index.html"),("fi",fi,ROOT/"site/fi/muutosloki/index.html",ROOT/"site/fi/sivuston-rakenne/index.html")):
+            with self.subTest(lang=lang):
+                changelog=changelog_path.read_text(encoding="utf-8")
+                how=how_path.read_text(encoding="utf-8")
+                self.assertIn(f'<p class=page-intro>{text["ui"]["changelogIntro"]}</p>',changelog)
+                self.assertEqual(1,changelog.count(text["ui"]["changelogIntro"]))
+                self.assertIn(text["ui"]["pageIntro"],how)
     def test_seo_description_length_and_outputs_match_localized_content(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))

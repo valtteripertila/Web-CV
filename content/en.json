@@ -141,7 +141,7 @@
     "siteBytes": "uncompressed page assets",
     "contrastPass": "contrast check passed",
     "contrastFail": "contrast check did not pass",
-    "changelogIntro": "Notable changes to this site.",
+    "changelogIntro": "A dated record of what has changed on this site.",
     "nowIntro": "What I am focused on now.",
     "updated": "Updated",
     "buildChecked": "build-checked: {external} external requests on page load · {size} KB{contrast}",

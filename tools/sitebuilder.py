@@ -606,7 +606,7 @@ def changelog_body(lang, text, changelog):
         value = item.get(lang, "")
         if real(value):
             entries.append(f'<li><time datetime="{esc(item["date"])}">{esc(item["date"])}</time> — {esc(value)}</li>')
-    return f'<section id="entries"><p>{esc(ui["changelogIntro"])}</p><ol class="changelog-list">{"".join(entries)}</ol></section>'
+    return f'<section id="entries"><ol class="changelog-list">{"".join(entries)}</ol></section>'
 
 
 def now_body(lang, text, now):
@@ -718,7 +718,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
     else:
         prompt = ("SAMPLE " if sample else "") + "cat " + page
         header_h1 = esc(title)
-        page_intro = f'<p class="page-intro">{esc(ui["pageIntro"])}</p>'
+        page_intro = f'<p class="page-intro">{esc(ui["changelogIntro"] if page == "changelog" else ui["pageIntro"])}</p>'
         title_tag = f'{shared["name"]} – CV' if page == "print" else title
     if sample:
         fact = "SAMPLE " + fact
@@ -740,7 +740,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
         f'  <script defer src="{depth_path}theme.js"></script>', f'  <link rel="stylesheet" href="{depth_path}style.css">', f'  {structured_tag}',
         f'</head><body id="top"{body_class}>', f'  <a class="skip-link" href="#main">{esc(ui["skip"])}</a>',
         f'  {bar}',
-        f'  <main id="main">{("<section class=page-hero><p class=shell-prompt>$ cat "+esc(page)+"</p><h1>"+esc(title)+"</h1><p class=page-intro>"+esc(ui["pageIntro"])+"</p></section>" if page not in ("home", "print") else "")}{body}</main>', f'  {footer}', '</body></html>', ""
+        f'  <main id="main">{("<section class=page-hero><p class=shell-prompt>$ cat "+esc(page)+"</p><h1>"+esc(title)+"</h1><p class=page-intro>"+esc(ui["changelogIntro"] if page == "changelog" else ui["pageIntro"])+"</p></section>" if page not in ("home", "print") else "")}{body}</main>', f'  {footer}', '</body></html>', ""
     ])
 
 

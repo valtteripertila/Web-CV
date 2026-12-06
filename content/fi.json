@@ -141,7 +141,7 @@
     "siteBytes": "pakkaamattomat sivutiedostot",
     "contrastPass": "kontrastitarkistus läpäisty",
     "contrastFail": "kontrastitarkistus ei läpäissyt",
-    "changelogIntro": "Merkittäviä muutoksia tähän sivustoon.",
+    "changelogIntro": "Päivätty luettelo sivuston muutoksista.",
     "nowIntro": "Mihin keskityn tällä hetkellä.",
     "updated": "Päivitetty",
     "buildChecked": "build-tarkistus: {external} ulkoista resurssipyyntöä sivun latauksessa · {size} kB{contrast}",
