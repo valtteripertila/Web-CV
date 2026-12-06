@@ -708,7 +708,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
     if not sample and (root / "site" / og_image).exists():
         og = '<meta property="og:image" content="' + esc(clean_url(domain) + og_image) + '"><meta name="twitter:card" content="summary_large_image">'
     bar = top_bar(lang, page, pages, shared, text, sample)
-    fact = size_line(lang, ui, sizes[lang], sizes["external"], contrast_pass, sizes.get("quality"))
+
     title = page_title if real(page_title) else ui["navHome"]
     if page == "home":
         prompt = ""
@@ -720,10 +720,7 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
         header_h1 = esc(title)
         page_intro = f'<p class="page-intro">{esc(ui["changelogIntro"] if page == "changelog" else ui["pageIntro"])}</p>'
         title_tag = f'{shared["name"]} – CV' if page == "print" else title
-    if sample:
-        fact = "SAMPLE " + fact
     footer = (f'<footer><p>{"SAMPLE " if sample else ""}© {build_year()} {esc(shared["name"])}</p>'
-              f'<span class="build-facts">{esc(fact)}</span>'
               f'<a class="back-to-top" href="#top">{esc(ui["backToTop"])}</a></footer>')
     prefix = "SAMPLE " if sample else ""
     body_class = ' class="print-cv-page"' if page == "print" else ""
@@ -935,12 +932,8 @@ def generate(root, shared, en, fi, timeline, site_info, quality, changelog, now,
 
 
 def not_found(shared, en, fi, pages, sizes, contrast_pass, domain, sample=False):
-    en_ui, fi_ui = en["ui"], fi["ui"]
     sample_prefix = "SAMPLE " if sample else ""
     bar = top_bar("en", "home", pages, shared, en, sample)
-    facts = []
-    for lang, ui in (("en", en_ui), ("fi", fi_ui)):
-        facts.append(f'<span class="build-facts">{esc(sample_prefix + size_line(lang, ui, sizes[lang], sizes["external"], contrast_pass, sizes.get("quality")))}</span>')
     not_found_title = f'{en["ui"]["notFoundTitle"]} / {fi["ui"]["notFoundTitle"]}'
     og_image = clean_url(domain) + "og.png"
     return "\n".join(["<!doctype html>", '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#101614">',
@@ -948,4 +941,4 @@ def not_found(shared, en, fi, pages, sizes, contrast_pass, domain, sample=False)
         '<script src="theme.js"></script><link rel="stylesheet" href="style.css"></head><body id="top">',
         f'<a class="skip-link" href="#main">{esc(sample_prefix + en["ui"]["skip"])}</a>{bar}',
         f'<main id="main" class="not-found"><section class="hero"><h1>{esc(sample_prefix + en["ui"]["notFoundTitle"])} / {esc(sample_prefix + fi["ui"]["notFoundTitle"])}</h1></section><p lang="en">{esc(sample_prefix + en["ui"]["notFoundText"])}</p><p lang="fi">{esc(sample_prefix + fi["ui"]["notFoundText"])}</p></main>',
-        f'<footer><p>{sample_prefix}© {build_year()} {esc(shared["name"])}</p>{"".join(facts)}<a class="back-to-top" href="#top">{esc(sample_prefix + en["ui"]["backToTop"])}</a></footer>', '</body></html>', ""])
+        f'<footer><p>{sample_prefix}© {build_year()} {esc(shared["name"])}</p><a class="back-to-top" href="#top">{esc(sample_prefix + en["ui"]["backToTop"])}</a></footer>', '</body></html>', ""])

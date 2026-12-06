@@ -440,6 +440,20 @@ class BuildTests(unittest.TestCase):
                 build.validate(candidate,en,fi,timeline,errors)
                 self.assertTrue(any("domain: must be a lowercase https:// origin" in issue for issue in errors))
 
+    def test_footer_hides_build_facts_but_keeps_copyright_and_back_to_top(self):
+        documents=list((ROOT/"site").rglob("*.html"))
+        self.assertTrue(documents)
+        for path in documents:
+            with self.subTest(path=path.relative_to(ROOT/"site")):
+                document=path.read_text(encoding="utf-8")
+                match=re.search(r"<footer>(.*?)</footer>",document,re.DOTALL)
+                self.assertIsNotNone(match)
+                footer=match.group(1)
+                self.assertNotIn("build-facts",footer)
+                self.assertNotRegex(footer,r"build-checked|build-tarkistus|Lighthouse")
+                self.assertIn("© ",footer)
+                self.assertIn("Valtteri Pertilä",footer)
+                self.assertIn('class="back-to-top"',footer)
     def test_generated_site_urls_and_open_graph_lock_are_consistent(self):
         self.assertEqual([],check.domain_consistency_check())
         self.assertEqual([],check.og_lock_check())
@@ -464,8 +478,8 @@ class BuildTests(unittest.TestCase):
         measured = json.loads((ROOT / "content/quality.json").read_text(encoding="utf-8"))["lighthouse"]
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         self.assertTrue(sitebuilder.valid_lighthouse(measured))
-        footer = sitebuilder.size_line("en", en["ui"], 1000, 0, True, {"lighthouse": measured})
-        self.assertIn("Lighthouse EN 100/100/100/100 · FI 100/100/100/100", footer)
+        self.assertEqual(100, measured["en"]["performance"])
+        self.assertEqual(100, measured["fi"]["performance"])
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["en"]))
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["fi"]))
         self.assertEqual(3, measured["mobile_metrics"]["runs_per_language"])
