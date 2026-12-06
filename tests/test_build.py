@@ -343,8 +343,8 @@ class BuildTests(unittest.TestCase):
 
     def test_contribution_ai_statement_junction_facts_and_team_context_render(self):
         contribution_summaries = {
-            "en": "Contribution: 20 of 205 team commits",
-            "fi": "Panokseni: 20 tiimin 205 commitista",
+            "en": "My contribution",
+            "fi": "Oma panokseni",
         }
         ai_titles = {"en": "Working with AI", "fi": "Tekoälyn käyttö"}
         localized = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fi")}
@@ -362,6 +362,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(5, details[0].count('<div class="code-line">'))
                 self.assertIn('rel="noopener noreferrer">' + ("my commits" if lang == "en" else "omat commitit") + "</a>", junction)
+                self.assertIn('rel="noopener noreferrer">' + ("commits under another name" if lang == "en" else "commitit toisella nimellä") + "</a>", junction)
                 self.assertIn('class="profile-card profile-ai"', home)
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
@@ -413,7 +414,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("[Live site](https://example.com/live)",llms)
 
     def test_add_links_supports_optional_bilingual_labels(self):
-        with patch("builtins.input",side_effect=["https://example.com/live","Live site","Sivusto verkossa","","",""]):
+        with patch("builtins.input",side_effect=["https://example.com/live","Live site","Sivusto verkossa","","","",""]):
             value=add.links()
         self.assertEqual({"url":"https://example.com/live","label":{"en":"Live site","fi":"Sivusto verkossa"}},value["demo"])
     def test_optional_commits_link_renders_after_demo_and_repo(self):

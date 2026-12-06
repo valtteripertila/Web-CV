@@ -16,7 +16,7 @@ def ask(prompt): return input(prompt + ": ").strip()
 def bilingual(prompt): return {"en": ask(prompt + " EN"), "fi": ask(prompt + " FI")}
 def links():
     result = {}
-    for key, label in (("demo", "Demo"), ("code", "Code"), ("writeup", "Write-up")):
+    for key, label in (("demo", "Demo"), ("code", "Code"), ("commits", "My commits"), ("commits_other", "Other author-name commits"), ("writeup", "Write-up")):
         url = ask(label + " URL (blank to skip)")
         if not url:
             result[key] = ""

@@ -351,7 +351,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
         tags="".join(f'<span>{("SAMPLE #"+esc(t[7:] if t.startswith("SAMPLE ") else t)) if sample else "#"+esc(t)}</span>' for t in tag_values if filled(t))
-        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),ui["myCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
+        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),ui["myCommits"],lang),link(links.get("commits_other"),ui["otherCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
         if kind=="role":
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
             note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
@@ -526,6 +526,7 @@ def print_body(lang, shared, text, timeline):
             link(project_urls.get("demo"), ui["demo"], lang),
             link(project_urls.get("code"), ui["repo"], lang),
             link(project_urls.get("commits"), ui["myCommits"], lang),
+            link(project_urls.get("commits_other"), ui["otherCommits"], lang),
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
         links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
@@ -796,7 +797,7 @@ def make_llms(shared, en, fi, timeline, pages, domain):
                 continue
             links = item.get("project",{}).get("links",{}) if item.get("type")=="hackathon" else item.get("links", {})
             destinations = []
-            for key in ("demo", "code", "commits", "writeup"):
+            for key in ("demo", "code", "commits", "commits_other", "writeup"):
                 value = links.get(key)
                 url = link_url(value)
                 if real(url):

@@ -140,9 +140,9 @@ def validate_urls(links, number, errors):
         if not isinstance(links, dict):
                 errors.append(f"timeline.json entry {number} field links: must be an object")
                 return
-        for key in ("demo", "code", "commits", "writeup"):
+        for key in ("demo", "code", "commits", "commits_other", "writeup"):
                 if key not in links:
-                        if key == "commits":
+                        if key in ("commits", "commits_other"):
                                 continue
                         errors.append(f"timeline.json entry {number} field links.{key}: missing")
                         continue
