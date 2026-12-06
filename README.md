@@ -173,6 +173,3 @@ The compact sticky top bar keeps the brand, language switch, theme toggle and na
 
 Timeline screenshots remain in static galleries. Selecting a screenshot links to its local `:target` lightbox overlay; the visible close link, image area and backdrop return to the page. The overlay uses the existing bilingual alt text and caption, requires no JavaScript, and is hidden when printing. When an entry has several screenshots, the gallery stacks them in the card's image column on wider screens and wraps them on narrow screens.
 
-## Content sources
-
-See [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md) for the sources behind CV content.
