@@ -1,18 +1,31 @@
 {
   "lighthouse": {
     "en": {
-      "performance": 75,
+      "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100
     },
     "fi": {
-      "performance": 78,
+      "performance": 100,
       "accessibility": 100,
       "best_practices": 100,
       "seo": 100
     },
-    "measured_on": "2026-12-01",
-    "source": "GitHub Actions CI run 13 for commit 16f1c96"
+    "measured_on": "2026-12-06",
+    "source": "Local Lighthouse CI via @lhci/cli@0.14.0; 3 mobile runs per language (median), 2026-12-06",
+    "mobile_metrics": {
+      "en": {
+        "lcp_ms": 974.4,
+        "cls": 0.0,
+        "tbt_ms": 71.07
+      },
+      "fi": {
+        "lcp_ms": 973.18,
+        "cls": 0.0,
+        "tbt_ms": 64.0
+      },
+      "runs_per_language": 3
+    }
   }
 }

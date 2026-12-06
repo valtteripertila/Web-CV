@@ -465,7 +465,10 @@ class BuildTests(unittest.TestCase):
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         self.assertTrue(sitebuilder.valid_lighthouse(measured))
         footer = sitebuilder.size_line("en", en["ui"], 1000, 0, True, {"lighthouse": measured})
-        self.assertIn("Lighthouse EN 75/100/100/100 · FI 78/100/100/100", footer)
+        self.assertIn("Lighthouse EN 100/100/100/100 · FI 100/100/100/100", footer)
+        self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["en"]))
+        self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["fi"]))
+        self.assertEqual(3, measured["mobile_metrics"]["runs_per_language"])
 
     def test_media_validation_requires_existing_file_and_bilingual_alt(self):
         with tempfile.TemporaryDirectory() as temporary:

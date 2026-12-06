@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-06",
+    "en": "Recorded mobile Lighthouse results for English and Finnish.",
+    "fi": "Tallennettiin englannin- ja suomenkielisten sivujen Lighthouse-mobiilimittaustulokset."
+  },
+  {
+    "date": "2026-12-06",
     "en": "Updated the hosting description from Cloudflare Pages to Cloudflare Workers.",
     "fi": "Päivitettiin hosting-kuvaus Cloudflare Pagesista Cloudflare Workersiin."
   },

@@ -149,7 +149,7 @@ Run `python3 tools/check.py` locally. It runs content validation, unit tests, lo
 
 Regenerate the English and Finnish Open Graph images from the current name and headlines with `python3 tools/make_og.py`. This uses an already available headless browser; do not install one as part of the build. The tool writes `tools/og.lock`, and `tools/check.py` reports a stale image input hash with the regeneration command.
 
-The Lighthouse report is an audit result, not a score claim for this site. To record a measurement, run the `lighthouse` job in GitHub Actions and use its uploaded report artifact. In `content/quality.json`, record the `performance`, `accessibility`, `best_practices` and `seo` scores from each audited language under `lighthouse.en` and `lighthouse.fi`, together with the actual `measured_on` date and a short `source` note naming the workflow run. The footer displays both sets only when every field is valid; do not enter estimates or reuse configured minimum thresholds as results.
+The Lighthouse report is an audit result, not a score claim for this site. To record a measurement, run the `lighthouse` job in GitHub Actions and use its uploaded report artifact. In `content/quality.json`, record the `performance`, `accessibility`, `best_practices` and `seo` scores from each audited language under `lighthouse.en` and `lighthouse.fi`, together with the actual `measured_on` date and a short `source` note naming the workflow run. Record median mobile LCP (milliseconds), CLS and TBT (milliseconds) under `lighthouse.mobile_metrics` when available. The footer displays both sets only when every score field is valid; do not enter estimates or reuse configured minimum thresholds as results.
 
 ## Cloudflare Workers deployment
 
