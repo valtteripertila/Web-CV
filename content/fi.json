@@ -179,7 +179,7 @@
     "profileEducationLanguages": "Koulutus ja kielet",
     "printProjects": "Projektit",
     "printExperience": "Työkokemus",
-    "printAiStatement": "Käytän koodin kirjoittamiseen GitHub Copilotia ja Codexia sekä Claudea suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen AI agentti ristiintarkistaa sen.",
+    "printAiStatement": "Käytän koodin kirjoittamiseen GitHub Copilotia ja Codexia sekä Claudea suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.",
     "teamLabel": "Tiimi",
     "fieldLabels": {
       "location": "Sijainti",
