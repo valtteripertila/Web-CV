@@ -14,7 +14,7 @@
       var light = root.dataset.theme === "light";
       button.setAttribute("aria-pressed", light ? "true" : "false");
       button.setAttribute("aria-label", light ? button.getAttribute("data-dark-aria") : button.getAttribute("data-light-aria"));
-      button.textContent = light ? button.getAttribute("data-light-label") : button.getAttribute("data-dark-label");
+      button.textContent = light ? button.getAttribute("data-dark-label") : button.getAttribute("data-light-label");
     }
     button.addEventListener("click", function () {
       root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";

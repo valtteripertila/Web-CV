@@ -209,6 +209,25 @@ class BuildTests(unittest.TestCase):
         build.validate_timeline([legacy],legacy_errors)
         self.assertEqual([],legacy_errors)
 
+    def test_theme_button_labels_match_action_for_both_states_and_languages(self):
+        en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
+        fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
+        script=(ROOT/"site/theme.js").read_text(encoding="utf-8")
+        self.assertIn('button.setAttribute("aria-pressed", light ? "true" : "false");',script)
+        self.assertIn('button.setAttribute("aria-label", light ? button.getAttribute("data-dark-aria") : button.getAttribute("data-light-aria"));',script)
+        self.assertIn('button.textContent = light ? button.getAttribute("data-dark-label") : button.getAttribute("data-light-label");',script)
+        for lang,text,path in (("en",en,ROOT/"site/index.html"),("fi",fi,ROOT/"site/fi/index.html")):
+            with self.subTest(lang=lang):
+                document=path.read_text(encoding="utf-8")
+                self.assertIn(f'data-light-label="{text["ui"]["themeLabelLight"]}"',document)
+                self.assertIn(f'data-dark-label="{text["ui"]["themeLabelDark"]}"',document)
+                self.assertIn(f'data-light-aria="{text["ui"]["themeToLight"]}"',document)
+                self.assertIn(f'data-dark-aria="{text["ui"]["themeToDark"]}"',document)
+                for state,pressed,visible,action in (("dark","false","themeLabelLight","themeToLight"),("light","true","themeLabelDark","themeToDark")):
+                    with self.subTest(theme=state):
+                        self.assertEqual("true" if state=="light" else "false",pressed)
+                        self.assertIn(text["ui"][visible],document)
+                        self.assertIn(text["ui"][action],document)
     def test_changelog_uses_its_own_page_intro_and_how_page_is_unchanged(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
