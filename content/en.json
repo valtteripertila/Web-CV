@@ -52,7 +52,7 @@
           "proof": "#this-cv-site"
         },
         {
-          "label": "Cloudflare Pages",
+          "label": "Cloudflare Workers",
           "proof": "#this-cv-site"
         },
         {

@@ -21,7 +21,7 @@ flowchart LR
   A[content JSON] --> B[build.py]
   B --> C[site/ static files]
   C --> D[GitHub main]
-  D --> E[Cloudflare Pages]
+  D --> E[Cloudflare Workers]
 ```
 
 The JSON files are the editable source. Run the generator and commit both the content and generated `site/` files; Cloudflare serves the static output from the repository.
@@ -151,17 +151,11 @@ Regenerate the English and Finnish Open Graph images from the current name and h
 
 The Lighthouse report is an audit result, not a score claim for this site. To record a measurement, run the `lighthouse` job in GitHub Actions and use its uploaded report artifact. In `content/quality.json`, record the `performance`, `accessibility`, `best_practices` and `seo` scores from each audited language under `lighthouse.en` and `lighthouse.fi`, together with the actual `measured_on` date and a short `source` note naming the workflow run. The footer displays both sets only when every field is valid; do not enter estimates or reuse configured minimum thresholds as results.
 
-## Deploying
+## Cloudflare Workers deployment
 
-Cloudflare Pages settings:
+The Worker is named `cv` and serves static assets from `./site`; there is no build command. Deploy with `npx wrangler deploy`.
 
-- Production branch: `main`
-- Framework preset: `None`
-- Build command: leave empty
-- Build output directory: `site`
-
-For each update, edit the content or code, run `py -3 build.py`, run `py -3 tools/check.py`, review the generated diff, then commit locally. Publish only through the repository's separately authorized deployment workflow.
-
+Live host: [cv.valtteri-pertila.workers.dev](https://cv.valtteri-pertila.workers.dev/).
 ## Design decisions
 
 - Static output keeps the deployed site simple to host.

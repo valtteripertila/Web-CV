@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-06",
+    "en": "Updated the hosting description from Cloudflare Pages to Cloudflare Workers.",
+    "fi": "Päivitettiin hosting-kuvaus Cloudflare Pagesista Cloudflare Workersiin."
+  },
+  {
+    "date": "2026-12-06",
     "en": "Updated the CV site link label to Live site.",
     "fi": "Päivitettiin CV-sivuston linkin nimeksi Sivusto verkossa."
   },

@@ -169,14 +169,14 @@
       "fi": "Suunnittelin sisältömallin, ulkoasun ja laatutarkistukset; toteutus tehtiin tekoälyavustajilla."
     },
     "description": {
-      "en": "A bilingual (EN/FI) static CV generated from structured JSON by a dependency-free Python script. Automated checks cover links, language parity, colour contrast and external requests, and the site is deployed to Cloudflare Pages through GitHub.",
-      "fi": "Kaksikielinen (EN/FI) staattinen CV, jonka riippuvuudeton Python-skripti generoi rakenteisesta JSON-sisällöstä. Automaattiset tarkistukset kattavat linkit, kieliversioiden vastaavuuden, värikontrastin ja ulkoiset pyynnöt, ja sivusto julkaistaan GitHubin kautta Cloudflare Pagesiin."
+      "en": "A bilingual (EN/FI) static CV generated from structured JSON by a dependency-free Python script. Automated checks cover links, language parity, colour contrast and external requests, and the site is deployed to Cloudflare Workers through GitHub.",
+      "fi": "Kaksikielinen (EN/FI) staattinen CV, jonka riippuvuudeton Python-skripti generoi rakenteisesta JSON-sisällöstä. Automaattiset tarkistukset kattavat linkit, kieliversioiden vastaavuuden, värikontrastin ja ulkoiset pyynnöt, ja sivusto julkaistaan GitHubin kautta Cloudflare Workerseihin."
     },
     "tags": [
       "Python",
       "HTML/CSS",
       "GitHub Actions",
-      "Cloudflare Pages",
+      "Cloudflare Workers",
       {
         "en": "Accessibility",
         "fi": "Saavutettavuus"

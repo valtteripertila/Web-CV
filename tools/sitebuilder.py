@@ -560,7 +560,7 @@ def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass
     ui = text["ui"]
     labels = ui
     intro = site_info.get("intro", {}).get(lang, "")
-    architecture_lines = ["content/*.json", "  -> build.py", "  -> site/", "  -> GitHub main", "  -> Cloudflare Pages"]
+    architecture_lines = ["content/*.json", "  -> build.py", "  -> site/", "  -> GitHub main", "  -> Cloudflare Workers"]
     if sample:
         architecture_lines = ["SAMPLE " + line for line in architecture_lines]
     diagram = "\n".join(architecture_lines)
