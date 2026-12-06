@@ -27,9 +27,10 @@
       "group": "Ohjelmointikielet",
       "items": [
         {
-          "label": "Python",
+          "label": "Python (yliopisto, lukio)",
           "proof": "#junction-2026"
         },
+        "Scala (yliopisto)",
         {
           "label": "TypeScript / JavaScript",
           "proof": "#junction-2026"
@@ -187,7 +188,7 @@
       "where": "Missä",
       "theme": "Teema",
       "team": "Tiimin koko",
-      "my_role": "Oma rooli",
+      "my_role": "Roolini",
       "track": "Kilpailuraita",
       "team_context": "Tiimin konteksti",
       "skill_group_1": "Ohjelmointikielet",
@@ -210,7 +211,7 @@
       },
       {
         "key": "looking_for",
-        "value": "Kesätyö tai harjoittelu ohjelmistokehityksessä"
+        "value": "Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä"
       },
       {
         "key": "availability",

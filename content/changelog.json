@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-06",
+    "en": "Clarified Junction and tRACE contributions and updated the Forward Forever role.",
+    "fi": "TÃ¤smensin Junctionin ja tRACEn panoskuvauksia sekÃ¤ pÃ¤ivitin Forward Forever -roolin tietoja."
+  },
+  {
+    "date": "2026-12-06",
     "en": "Recorded mobile Lighthouse results for English and Finnish.",
     "fi": "Tallennettiin englannin- ja suomenkielisten sivujen Lighthouse-mobiilimittaustulokset."
   },

@@ -373,7 +373,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             size=item.get("team",{}).get("size")
             if size: info.append(("team",ui["teamSize"].format(count=size)))
             role=item.get("role",{}).get(lang,"")
-            if role: info.append(("my_role",role))
+            role_lines=[line.strip() for line in role.splitlines() if line.strip()]
+            role_html=(f'<section class="hackathon-role"><h4>{esc(ui["fieldLabels"]["my_role"])}</h4><ul>{"".join(f"<li>{esc(line)}</li>" for line in role_lines)}</ul></section>' if len(role_lines)>1 else "")
             resultval=item.get("result",{}).get(lang,"")
             result_lines=[line.strip() for line in resultval.splitlines() if line.strip()] if isinstance(resultval,str) else []
             proofs=p.get("proofs",[])
@@ -401,8 +402,10 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             contribution_items = contribution.get("items", [])
             contribution_rows = [(entry.get("label", ""), entry.get("text", "")) for entry in contribution_items if isinstance(entry, dict)]
             contribution_heading = contribution.get("heading", "")
+            contribution_note = contribution.get("note", "")
+            contribution_note_html = f'<p class="contribution-note">{esc(contribution_note)}</p>' if contribution_note else ""
             contribution_html = (f'<details class="contribution-details"><summary>{esc(ui["contributionSummary"])}</summary>'
-                                 f'<p><strong>{esc(contribution_heading)}</strong></p>{code_panel(contribution_rows,"contribution-code",ui)}</details>'
+                                 f'<p><strong>{esc(contribution_heading)}</strong></p>{contribution_note_html}{code_panel(contribution_rows,"contribution-code",ui)}</details>'
                                  if contribution_heading and contribution_rows else "")
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
@@ -417,7 +420,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             if team_name: team_parts.append(team_name)
             if size: team_parts.append(ui["teamSize"].format(count=size))
             team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{contribution_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             learned_value=item.get("learned",{}).get(lang,"")
@@ -511,8 +514,14 @@ def print_body(lang, shared, text, timeline):
             event_html = (f'<p class="print-event">{esc(item.get("event", ""))} · {esc(display_date(item, lang))} · {esc(where)}</p>'
                           f'<p class="print-event-details">{esc(what)}</p>')
         role_text = item.get("role", {}).get(lang, "")
-        role_html = f'<p class="print-role"><strong>{esc(ui["printMyRole"])}:</strong> {esc(role_text)}</p>' if role_text else ""
+        role_lines = [line.strip() for line in role_text.splitlines() if line.strip()]
+        if len(role_lines) > 1:
+            role_html = f'<div class="print-role"><strong>{esc(ui["printMyRole"])}:</strong><ul>{"".join(f"<li>{esc(line)}</li>" for line in role_lines)}</ul></div>'
+        else:
+            role_html = f'<p class="print-role"><strong>{esc(ui["printMyRole"])}:</strong> {esc(role_text)}</p>' if role_text else ""
         result_lines = [line.strip() for line in item.get("result", {}).get(lang, "").splitlines() if line.strip()] if is_hackathon else []
+        contribution_note = item.get("contribution", {}).get(lang, {}).get("note", "") if is_hackathon else ""
+        contribution_note_html = f'<p class="print-contribution-note">{esc(contribution_note)}</p>' if contribution_note else ""
         proofs = project.get("proofs", []) if is_hackathon else []
         proof_prefix = "../" if lang == "en" else "../../"
         result_items = []
@@ -530,7 +539,7 @@ def print_body(lang, shared, text, timeline):
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
         links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
-        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{result_html}{links_html}</article>')
+        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{contribution_note_html}{result_html}{links_html}</article>')
     roles = [item for _, item in sorted(
         [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") == "role"],
         key=timeline_sort_key, reverse=True)]
@@ -749,18 +758,50 @@ def make_llms(shared, en, fi, timeline, pages, domain):
             lines.append(text["headline"])
         if real(text.get("summary")):
             lines.append(text["summary"])
+        for group in text.get("skills", []):
+            labels = [item.get("label", "") if isinstance(item, dict) else item for item in group.get("items", [])]
+            labels = [label for label in labels if real(label)]
+            if labels:
+                lines.append(f'{group.get("group", "")}: {", ".join(labels)}')
         meta_description = text.get("ui", {}).get("meta_description", "")
         if real(meta_description):
             lines.append(meta_description)
         ai_use = text.get("profile", {}).get("ai_use", {})
         if real(ai_use.get("text")):
             lines.append(ai_use["text"])
-        availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
-        if real(availability):
-            lines.append(("Availability: " if lang == "en" else "Saatavuus: ") + availability)
+        status_labels = text.get("ui", {}).get("fieldLabels", {})
+        status = {row.get("key", ""): row.get("value", "") for row in text.get("hero", {}).get("status", [])}
+        location, looking_for = status.get("location", ""), status.get("looking_for", "")
+        if real(location) and real(looking_for):
+            intro = f"Based in {location}. Looking for {looking_for}." if lang == "en" else f"Sijainti: {location}. Haussa: {looking_for}."
+            lines.append(intro)
+        for row in text.get("hero", {}).get("status", []):
+            key, value = row.get("key", ""), row.get("value", "")
+            if key == "availability" and real(value):
+                lines.append(f'{status_labels.get(key, key)}: {value}')
         for event in timeline:
             if event.get("type") == "hackathon" and real(event.get("where", {}).get(lang)):
                 lines.append(f'{event.get("event", "")}: {event["where"][lang]}. {event.get("what", {}).get(lang, "")}')
+                role_lines = [line.strip() for line in event.get("role", {}).get(lang, "").splitlines() if line.strip()]
+                if role_lines:
+                    lines.append(("My role:" if lang == "en" else "Roolini:") )
+                    lines.extend(f"- {line}" for line in role_lines)
+                contribution_note = event.get("contribution", {}).get(lang, {}).get("note", "")
+                if real(contribution_note):
+                    lines.append(contribution_note)
+            elif event.get("type") == "role":
+                role_title = localized_text(event.get("role", {}), lang)
+                role_date = display_date({"date": event.get("start", "")}, lang)
+                if event.get("end"):
+                    if event["end"] != event.get("start", ""):
+                        role_date += " – " + display_date({"date": event["end"]}, lang)
+                else:
+                    role_date += " – " + ("Present" if lang == "en" else "nykyhetki")
+                lines.append(f'{role_title} · {event.get("employer", "")} ({role_date})')
+                note = localized_text(event.get("note", {}), lang)
+                if real(note):
+                    lines.append(f"- {note}")
+                lines.extend(f"- {point}" for point in event.get("points", {}).get(lang, []))
         lines.append(f"- [{lang.upper()} CV]({page_url(domain, pages['home'][lang])})")
         lines.append(f"- [{text['ui']['navHow']}]({page_url(domain, pages['how'][lang])})")
         lines.append(f"- [{text['ui']['navChangelog']}]({page_url(domain, pages['changelog'][lang])})")
@@ -773,28 +814,13 @@ def make_llms(shared, en, fi, timeline, pages, domain):
     named = []
     for item in ordered:
         if item.get("type") == "role":
-            name = f'{localized_text(item.get("role", {}), "en")} · {item.get("employer", "")}'
-            role_date = display_date({"date": item.get("start", "")}, "en")
-            if item.get("end"):
-                if item["end"] != item.get("start", ""):
-                    role_date += " – " + display_date({"date": item["end"]}, "en")
-            else:
-                role_date += " – Present"
-            name += f" ({role_date})"
-        else:
-            name = item.get("event") if item.get("type") == "hackathon" else localized_text(item.get("title"), "en")
+            continue
+        name = item.get("event") if item.get("type") == "hackathon" else localized_text(item.get("title"), "en")
         if real(name):
             named.append((name, item))
     if named:
-        lines.extend(["", "## Projects and roles"])
+        lines.extend(["", "## Projects"])
         for name, item in named:
-            if item.get("type") == "role":
-                lines.append(f"- {name}")
-                note = item.get("note", {}).get("en", "") if isinstance(item.get("note"), dict) else ""
-                if real(note):
-                    lines.append(f"  - {note}")
-                lines.extend(f"  - {point}" for point in item.get("points", {}).get("en", []))
-                continue
             links = item.get("project",{}).get("links",{}) if item.get("type")=="hackathon" else item.get("links", {})
             destinations = []
             for key in ("demo", "code", "commits", "commits_other", "writeup"):

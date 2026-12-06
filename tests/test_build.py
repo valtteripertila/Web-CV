@@ -1,4 +1,5 @@
 import contextlib
+import html
 import html.parser
 import io
 import json
@@ -306,7 +307,7 @@ class BuildTests(unittest.TestCase):
         timeline=json.loads((ROOT/"content/timeline.json").read_text(encoding="utf-8"))
         en_html=sitebuilder.home_sections("en",{},en,timeline,en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,timeline,fi["ui"])
-        self.assertIn('href="#junction-2026" aria-label="See proof for Python"',en_html)
+        self.assertIn('href="#junction-2026" aria-label="See proof for Python (university, high school)"',en_html)
         self.assertIn('href="#trace" aria-label="Katso näyttö taidosta Datasettien valmistelu"',fi_html)
         self.assertIn('href="#forward-forever" aria-label="See proof for Power BI"',en_html)
         self.assertIn('id="junction-2026"',en_html)
@@ -322,7 +323,7 @@ class BuildTests(unittest.TestCase):
         fi_html=sitebuilder.home_sections("fi",{},fi,[trace],fi["ui"])
         self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Team: 5 people</p><p class=\"project-subtitle\">AI-powered continuous behavioral biometrics</p>",en_html)
         self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Tiimi: 5 henkilöä</p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
-        self.assertIn("two pull requests",en_html)
+        self.assertIn("Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.",html.unescape(en_html))
         self.assertNotIn("I built the model",en_html)
 
     def test_junction_challenges_render_bilingually_in_a_code_panel(self):
@@ -363,10 +364,14 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(5, details[0].count('<div class="code-line">'))
                 self.assertIn('rel="noopener noreferrer">' + ("my commits" if lang == "en" else "omat commitit") + "</a>", junction)
                 self.assertIn('rel="noopener noreferrer">' + ("commits under another name" if lang == "en" else "commitit toisella nimellä") + "</a>", junction)
+                self.assertIn("Some commits were made under a second author name." if lang == "en" else "Osa committeista on tehty toisella tekijänimellä.", details[0])
+                self.assertIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
                 self.assertIn('class="profile-card profile-ai"', home)
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
                 printed = print_path.read_text(encoding="utf-8")
+                self.assertIn("Some commits were made under a second author name." if lang == "en" else "Osa committeista on tehty toisella tekijänimellä.", printed)
+                self.assertIn("commits under another name" if lang == "en" else "commitit toisella nimellä", printed)
                 self.assertIn(ai_text, home)
                 self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{ai_text}</p></section>', printed)
                 self.assertNotIn("contribution-details", printed)
@@ -378,15 +383,65 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("Team context" if lang == "en" else "Tiimin konteksti", junction)
         llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
         self.assertIn("Hybridiarena Hype, Kivenlahti, Espoo", llms)
-        self.assertIn("More than 2,000 participants from over 60 nationalities.", llms)
-        self.assertIn("Yli 2 000 osallistujaa yli 60 maasta.", llms)
+        self.assertIn("48-hour hackathon.", llms)
+        self.assertIn("48 tunnin hackathon.", llms)
+        self.assertNotIn("More than 2,000 participants", llms)
+        self.assertNotIn("100,000 in prizes", llms)
         for lang in ("en", "fi"):
             self.assertIn(localized[lang]["profile"]["ai_use"]["text"], llms)
+        self.assertIn("Scala (university)", llms)
+        self.assertIn("Python (university, high school)", llms)
+        self.assertIn("Scala (yliopisto)", llms)
+        self.assertIn("Python (yliopisto, lukio)", llms)
         self.assertNotIn("Hype Areena", llms)
         for page in (ROOT / "site").rglob("*.html"):
             self.assertNotIn("Hype Areena", page.read_text(encoding="utf-8"))
         self.assertEqual([], check.visible_underscore_key_check())
         self.assertEqual([], check.external_resource_check())
+
+    def test_exact_content_rewrite_rendered_in_site_print_and_llms(self):
+        languages = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fi")}
+        exact = {
+            "en": {
+                "junction": [
+                    "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.",
+                    "Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.",
+                    "Built the evidence dashboard and fixed lookups for Bluesky posts.",
+                ],
+                "trace": [
+                    "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.",
+                    "Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
+                ],
+                "forward": "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
+            },
+            "fi": {
+                "junction": [
+                    "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.",
+                    "Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.",
+                    "Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.",
+                ],
+                "trace": [
+                    "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.",
+                    "Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.",
+                ],
+                "forward": "Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.",
+            },
+        }
+        for lang in ("en", "fi"):
+            with self.subTest(lang=lang):
+                home = (ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")).read_text(encoding="utf-8")
+                printed = (ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")).read_text(encoding="utf-8")
+                for phrase in [*exact[lang]["junction"], *exact[lang]["trace"], exact[lang]["forward"]]:
+                    self.assertIn(phrase, html.unescape(home))
+                    self.assertIn(phrase, html.unescape(printed))
+                    self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                self.assertIn("Python (university, high school)" if lang == "en" else "Python (yliopisto, lukio)", home + printed)
+                self.assertIn("Scala (university)" if lang == "en" else "Scala (yliopisto)", home + printed)
+                intro = "Based in Espoo. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."
+                self.assertIn(intro, html.unescape(home))
+                self.assertIn(intro, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                self.assertNotIn("Learned Power BI", home + printed)
+                self.assertNotIn("Opettelin Power BI:n perusteita", home + printed)
 
     def test_add_contribution_collects_bilingual_heading_and_items(self):
         answers = ["yes", "EN heading", "Pipeline", "Built it", "", "FI heading", "Putki", "Rakensin sen", ""]

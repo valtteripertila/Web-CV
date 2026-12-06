@@ -27,9 +27,10 @@
       "group": "Programming languages",
       "items": [
         {
-          "label": "Python",
+          "label": "Python (university, high school)",
           "proof": "#junction-2026"
         },
+        "Scala (university)",
         {
           "label": "TypeScript / JavaScript",
           "proof": "#junction-2026"
@@ -206,11 +207,11 @@
     "status": [
       {
         "key": "location",
-        "value": "Espoo, Finland"
+        "value": "Espoo"
       },
       {
         "key": "looking_for",
-        "value": "Summer job or internship in software development"
+        "value": "a summer 2027 job or internship in software development"
       },
       {
         "key": "availability",

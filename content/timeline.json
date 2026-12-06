@@ -5,8 +5,8 @@
     "date_end": "2026-11-15",
     "event": "Junction 2026",
     "what": {
-      "en": "48-hour hackathon; €100,000 in prizes. More than 2,000 participants from over 60 nationalities.",
-      "fi": "48 tunnin hackathon; 100 000 euron palkinnot. Yli 2 000 osallistujaa yli 60 maasta."
+      "en": "48-hour hackathon.",
+      "fi": "48 tunnin hackathon."
     },
     "where": {
       "en": "Hybridiarena Hype, Kivenlahti, Espoo",
@@ -21,8 +21,8 @@
       "size": 4
     },
     "role": {
-      "en": "Built the media-evidence pipeline (a Nemotron vision-model client and background worker, with tests), the evidence dashboard, mobile layout fixes and a lookup fix for Bluesky posts. Several of my commits were co-authored with GitHub Copilot.",
-      "fi": "Rakensin mediatodisteiden analyysiputken (Nemotron-näkökielimallin asiakas ja taustatyöntekijä testeineen), todisteiden näyttöpaneelin, mobiilinäkymän korjauksia sekä Bluesky-julkaisujen hakutoiminnon korjauksen. Useat commitini tein GitHub Copilotin avustuksella."
+      "en": "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.\nBuilt the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.\nBuilt the evidence dashboard and fixed lookups for Bluesky posts.",
+      "fi": "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.\nRakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.\nRakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun."
     },
     "result": {
       "en": "Hostinger main track — 3rd place\nOxylabs tech track — 1st place",
@@ -31,8 +31,8 @@
     "project": {
       "title": "Shill or Chill",
       "description": {
-        "en": "Traces memes back to their earliest source and spots coordinated spreading. Images and screenshots are read by NVIDIA's Nemotron vision-language model, and a Gemini-based agent searches the web and explains each verdict with sources. The demo URL (noise-radar.srv2159172.hstgr.cloud) was auto-generated and supplied by a sponsor; its name is not related to the project.",
-        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-näkökielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä. Demo-URL-osoite (noise-radar.srv2159172.hstgr.cloud) luotiin automaattisesti, ja sponsori toimitti sen; nimellä ei ole yhteyttä projektiin."
+        "en": "Traces memes back to their earliest source and spots coordinated spreading. Images and screenshots are read by NVIDIA's Nemotron vision-language model, and a Gemini-based agent searches the web and explains each verdict with sources.",
+        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-näkökielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä."
       },
       "tags": [
         "Python",
@@ -138,6 +138,7 @@
     "contribution": {
       "en": {
         "heading": "My contribution",
+        "note": "Some commits were made under a second author name.",
         "items": [
           {"label": "Media evidence pipeline", "text": "built the Nemotron media analysis client, integrated it with the media worker and wrote an end-to-end test."},
           {"label": "Evidence dashboard", "text": "implemented views for live evidence, metrics and media analysis results, and for showing the origin of each piece of evidence."},
@@ -148,6 +149,7 @@
       },
       "fi": {
         "heading": "Oma panokseni",
+        "note": "Osa committeista on tehty toisella tekijänimellä.",
         "items": [
           {"label": "Mediatodisteiden käsittely", "text": "toteutin Nemotron-media-analyysiasiakkaan, integroin sen mediatyöprosessiin ja kirjoitin päästä päähän -testin."},
           {"label": "Todisteiden käyttöliittymä", "text": "toteutin näkymät reaaliaikaisille todisteille, mittareille ja media-analyysin tuloksille sekä todisteiden alkuperän esittämiselle."},
@@ -223,14 +225,14 @@
       "size": 5
     },
     "role": {
-      "en": "Data engineering and research in a team of five. Added the mouse-movement and keystroke training datasets to the team repository (two pull requests).",
-      "fi": "Data engineering ja tutkimus viiden hengen tiimissä. Lisäsin hiiren liikkeen ja näppäilyn opetusdatat tiimin repositorioon (kaksi pull request -pyyntöä)."
+      "en": "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.\nCleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
+      "fi": "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.\nPuhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon."
     },
     "result": {
       "en": "IBM Best Use of IBM Bob — Winner · Winning project: tRACE",
       "fi": "IBM Best Use of IBM Bob — Voittaja · Voittava projekti: tRACE",
       "short_label": {
-        "en": "IBM Bob prize, AaltoAI",
+        "en": "IBM Bob award, AaltoAI",
         "fi": "IBM Bob -palkinto, AaltoAI"
       }
     },
@@ -408,14 +410,12 @@
     },
     "points": {
       "en": [
-        "Built a working mobile application with Microsoft Power Platform tools",
-        "Tested coding instructions and reported back; they were later sent to a school for teaching coding",
-        "Learned Power BI in general"
+        "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
+        "Tested coding instructions and reported back; they were later sent to a school for teaching coding"
       ],
       "fi": [
-        "Rakensin toimivan mobiilisovelluksen Microsoft Power Platform -työkaluilla",
-        "Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen",
-        "Opettelin Power BI:n perusteita"
+        "Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.",
+        "Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen"
       ]
     },
     "id": "forward-forever",
