@@ -14,7 +14,16 @@ SITE = ROOT / "site"
 
 def ask(prompt): return input(prompt + ": ").strip()
 def bilingual(prompt): return {"en": ask(prompt + " EN"), "fi": ask(prompt + " FI")}
-def links(): return {key: ask(label + " URL (blank to skip)") for key,label in (("demo","Demo"),("code","Code"),("writeup","Write-up"))}
+def links():
+    result = {}
+    for key, label in (("demo", "Demo"), ("code", "Code"), ("writeup", "Write-up")):
+        url = ask(label + " URL (blank to skip)")
+        if not url:
+            result[key] = ""
+            continue
+        override = bilingual(label + " link label (leave blank to use default)")
+        result[key] = {"url": url, "label": override} if any(value.strip() for value in override.values()) else url
+    return result
 def tags(): return [v.strip() for v in ask("Tags (comma-separated)").split(",") if v.strip()]
 def contribution():
     if ask("Add contribution details? (y/N)").lower() not in ("y", "yes"):

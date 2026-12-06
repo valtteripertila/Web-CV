@@ -365,6 +365,28 @@ class BuildTests(unittest.TestCase):
         self.assertEqual({"heading": "EN heading", "items": [{"label": "Pipeline", "text": "Built it"}]}, value["en"])
         self.assertEqual({"heading": "FI heading", "items": [{"label": "Putki", "text": "Rakensin sen"}]}, value["fi"])
 
+    def test_localized_link_labels_render_on_home_print_and_llms(self):
+        en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
+        fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
+        shared=json.loads((ROOT/"content/shared.json").read_text(encoding="utf-8"))
+        project={"type":"project","date":"2026-11","title":{"en":"This CV site","fi":"Tämä CV-sivusto"},"role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":{"url":"https://example.com/live","label":{"en":"Live site","fi":"Sivusto verkossa"}},"code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
+        errors=[]
+        build.validate_timeline([project],errors)
+        self.assertEqual([],errors)
+        for lang,text,label in (("en",en,"Live site"),("fi",fi,"Sivusto verkossa")):
+            with self.subTest(lang=lang):
+                home=sitebuilder.home_sections(lang,shared,text,[project],text["ui"])
+                printed=sitebuilder.print_body(lang,shared,text,[project])
+                self.assertIn(f'href="https://example.com/live" rel="noopener noreferrer">{label}</a>',home)
+                self.assertIn(f'href="https://example.com/live" rel="noopener noreferrer">{label}</a>',printed)
+        pages=sitebuilder.page_dirs(en,fi,False)
+        llms=sitebuilder.make_llms(shared,en,fi,[project],pages,shared["domain"])
+        self.assertIn("[Live site](https://example.com/live)",llms)
+
+    def test_add_links_supports_optional_bilingual_labels(self):
+        with patch("builtins.input",side_effect=["https://example.com/live","Live site","Sivusto verkossa","","",""]):
+            value=add.links()
+        self.assertEqual({"url":"https://example.com/live","label":{"en":"Live site","fi":"Sivusto verkossa"}},value["demo"])
     def test_optional_commits_link_renders_after_demo_and_repo(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         project={"type":"project","date":"2026-11","title":"Project","role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":"https://example.com/demo","code":"https://example.com/repo","commits":"https://example.com/commits","writeup":""},"media":[],"learned":{"en":"","fi":""}}

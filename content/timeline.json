@@ -183,7 +183,13 @@
       }
     ],
     "links": {
-      "demo": "https://cv.valtteri-pertila.workers.dev/",
+            "demo": {
+        "url": "https://cv.valtteri-pertila.workers.dev/",
+        "label": {
+          "en": "Live site",
+          "fi": "Sivusto verkossa"
+        }
+      },
       "code": "https://github.com/valtteripertila/Web-CV",
       "writeup": ""
     },

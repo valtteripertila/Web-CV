@@ -54,7 +54,15 @@ def build_year():
     return os.environ.get("CV_BUILD_YEAR", str(date.today().year))
 
 
-def link(url, label):
+def link_url(value):
+    return value.get("url", "") if isinstance(value, dict) else value
+
+
+def link(url, label, lang=None):
+    if isinstance(url, dict):
+        override = localized_text(url.get("label", {}), lang) if lang else ""
+        label = override or label
+        url = link_url(url)
     if not url:
         return ""
     external = str(url).startswith(("http://", "https://"))
@@ -343,7 +351,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
         tags="".join(f'<span>{("SAMPLE #"+esc(t[7:] if t.startswith("SAMPLE ") else t)) if sample else "#"+esc(t)}</span>' for t in tag_values if filled(t))
-        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"]),link(links.get("code"),ui["repo"]),link(links.get("commits"),ui["myCommits"]),link(links.get("writeup"),ui["writeup"]))))
+        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),ui["myCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
         if kind=="role":
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
             note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
@@ -515,10 +523,10 @@ def print_body(lang, shared, text, timeline):
         result_html = "".join(result_items)
         project_urls = project.get("links", {})
         project_links = " · ".join(filter(None, (
-            link(project_urls.get("demo"), ui["demo"]),
-            link(project_urls.get("code"), ui["repo"]),
-            link(project_urls.get("commits"), ui["myCommits"]),
-            link(project_urls.get("writeup"), ui["writeup"])
+            link(project_urls.get("demo"), ui["demo"], lang),
+            link(project_urls.get("code"), ui["repo"], lang),
+            link(project_urls.get("commits"), ui["myCommits"], lang),
+            link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
         links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
         projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{result_html}{links_html}</article>')
@@ -790,7 +798,13 @@ def make_llms(shared, en, fi, timeline, pages, domain):
                 lines.extend(f"  - {point}" for point in item.get("points", {}).get("en", []))
                 continue
             links = item.get("project",{}).get("links",{}) if item.get("type")=="hackathon" else item.get("links", {})
-            destinations = [links[key] for key in ("demo", "code", "commits", "writeup") if real(links.get(key))]
+            destinations = []
+            for key in ("demo", "code", "commits", "writeup"):
+                value = links.get(key)
+                url = link_url(value)
+                if real(url):
+                    label = localized_text(value.get("label", {}), "en") if isinstance(value, dict) else ""
+                    destinations.append(f"[{label}]({url})" if real(label) else url)
             suffix = " — " + ", ".join(destinations) if destinations else ""
             lines.append(f"- {name}{suffix}")
     return "\n".join(lines) + "\n"

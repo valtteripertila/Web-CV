@@ -137,7 +137,7 @@ The following JSON snippets are README-only illustrations with invented example 
 }
 ```
 
-Project titles and individual tags accept either a string (used in both languages) or an `{ "en": "...", "fi": "..." }` object. `links.commits` is optional; when present, it renders after the demo and repository links as “my commits” / “omat commitit”. Demo and repository links are labelled “Demo” and “Koodi” in Finnish.
+Project titles and individual tags accept either a string (used in both languages) or an `{ "en": "...", "fi": "..." }` object. `links.commits` is optional; when present, it renders after the demo and repository links as “my commits” / “omat commitit”. Each link may be a URL string or an object `{ "url": "...", "label": { "en": "...", "fi": "..." } }` for a localized label override. `add.py` prompts for optional bilingual link labels; leave both blank to use the shared default labels such as “Demo” and “Koodi”.
 
 Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a closed-by-default native disclosure, and the print page omits it.
 

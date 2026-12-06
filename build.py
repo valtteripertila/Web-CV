@@ -147,8 +147,15 @@ def validate_urls(links, number, errors):
                         errors.append(f"timeline.json entry {number} field links.{key}: missing")
                         continue
                 value = links[key]
+                if isinstance(value, dict):
+                        extra = set(value) - {"url", "label"}
+                        if extra:
+                                errors.append(f"timeline.json entry {number} field links.{key}: unsupported fields {sorted(extra)}")
+                        if "label" in value:
+                                validate_bilingual(value["label"], "timeline.json", number, f"links.{key}.label", errors)
+                        value = value.get("url")
                 if not isinstance(value, str):
-                        errors.append(f"timeline.json entry {number} field links.{key}: must be a string")
+                        errors.append(f"timeline.json entry {number} field links.{key}: must be a URL string or an object with url and optional bilingual label")
                         continue
                 if value and (urlsplit(value).scheme not in ("http", "https") or not urlsplit(value).netloc):
                         errors.append(f"timeline.json entry {number} field links.{key}: must start with http:// or https:// and include a host")
