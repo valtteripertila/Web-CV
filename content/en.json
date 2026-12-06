@@ -179,6 +179,7 @@
     "profileEducationLanguages": "Education and languages",
     "printProjects": "Projects",
     "printExperience": "Experience",
+    "printAiStatement": "I use GitHub Copilot and Codex to write code, and Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.",
     "teamLabel": "Team",
     "fieldLabels": {
       "location": "Location",

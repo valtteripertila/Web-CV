@@ -480,6 +480,11 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
 def print_body(lang, shared, text, timeline):
     ui = text["ui"]
     availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
+    status = {row.get("key", ""): row.get("value", "") for row in text.get("hero", {}).get("status", [])}
+    location, looking_for = status.get("location", ""), status.get("looking_for", "")
+    intro_facts = (f"Based in {location}. Looking for {looking_for}." if lang == "en"
+                   else f"Sijainti: {location}. Haussa: {looking_for}.")
+    intro_html = f'<p class="print-headline">{esc(text.get("headline", ""))}</p><p class="print-intro-facts">{esc(intro_facts)}</p>'
     contact = [link("mailto:" + shared.get("email", ""), shared.get("email", ""))]
     contact.extend(filter(None, (link(shared.get("github"), ui["github"]), link(shared.get("linkedin"), ui["linkedin"]))))
     contact_html = " · ".join(value for value in contact if value)
@@ -545,26 +550,25 @@ def print_body(lang, shared, text, timeline):
         key=timeline_sort_key, reverse=True)]
     role_cards = []
     for role in roles:
-        points = role.get("points", {}).get(lang, [])
         role_date = display_date({"date": role.get("start", "")}, lang)
         if role.get("end"):
             if role["end"] != role.get("start", ""):
                 role_date += " – " + display_date({"date": role["end"]}, lang)
         else:
             role_date += " – " + ui["present"]
-        note = role.get("note", {}).get(lang, "") if isinstance(role.get("note"), dict) else ""
-        note_html = f'<p class="role-note">{esc(note)}</p>' if note else ""
-        role_cards.append(f'<article class="print-role-entry"><h3>{esc(role.get("role", {}).get(lang, ""))} · {esc(role.get("employer", ""))}</h3>'
-                          f'<p class="print-role-date">{esc(role_date)}</p>{note_html}<ul>{"".join(f"<li>{esc(point)}</li>" for point in points)}</ul></article>')
+        role_title = localized_text(role.get("role", {}), lang)
+        employer = role.get("employer", "")
+        role_cards.append(f'<p class="print-role-compact"><strong>{esc(role_title)} · {esc(employer)}</strong> · {esc(role_date)}</p>')
     role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2>{"".join(role_cards)}</section>' if role_cards else ""
     ai_use = text.get("profile", {}).get("ai_use", {})
-    ai_profile = (f'<section class="print-section" id="print-profile"><h2>{esc(ai_use["title"])}</h2><p>{esc(ai_use["text"])}</p></section>'
-                  if ai_use.get("title") and ai_use.get("text") else "")
-    return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1><p class="print-contact">{contact_html}</p>'
+    ai_statement = ui["printAiStatement"]
+    ai_profile = (f'<section class="print-section" id="print-profile"><h2>{esc(ai_use["title"])}</h2><p>{esc(ai_statement)}</p></section>'
+                  if ai_use.get("title") and ai_statement else "")
+    return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1>{intro_html}<p class="print-contact">{contact_html}</p>'
             f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {esc(availability)}</p></header>'
+            f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}'
             f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in education)}</ul></section>'
-            f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>{ai_profile}'
-            f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}</div>')
+            f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>{ai_profile}</div>')
 
 def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass, root, sample=False):
     ui = text["ui"]

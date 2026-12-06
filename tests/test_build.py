@@ -373,10 +373,15 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("Some commits were made under a second author name." if lang == "en" else "Osa committeista on tehty toisella tekijänimellä.", printed)
                 self.assertIn("commits under another name" if lang == "en" else "commitit toisella nimellä", printed)
                 self.assertIn(ai_text, home)
-                self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{ai_text}</p></section>', printed)
+                print_ai = localized[lang]["ui"]["printAiStatement"]
+                self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{html.escape(print_ai, quote=True)}</p></section>', printed)
+                self.assertNotEqual(ai_text, print_ai)
                 self.assertNotIn("contribution-details", printed)
                 self.assertIn("Hybridiarena Hype", home)
                 self.assertIn("Hybridiarena Hype", printed)
+                self.assertLess(printed.index('id="print-projects"'), printed.index('id="print-experience"'))
+                self.assertLess(printed.index('id="print-experience"'), printed.index('id="print-education"'))
+                self.assertLess(printed.index('id="print-skills"'), printed.index('id="print-profile"'))
                 self.assertNotIn("Hype Areena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
                 self.assertIn("/scrape", junction)
@@ -431,10 +436,13 @@ class BuildTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 home = (ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")).read_text(encoding="utf-8")
                 printed = (ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")).read_text(encoding="utf-8")
-                for phrase in [*exact[lang]["junction"], *exact[lang]["trace"], exact[lang]["forward"]]:
+                for phrase in [*exact[lang]["junction"], *exact[lang]["trace"]]:
                     self.assertIn(phrase, html.unescape(home))
                     self.assertIn(phrase, html.unescape(printed))
                     self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                self.assertIn(exact[lang]["forward"], html.unescape(home))
+                self.assertIn(exact[lang]["forward"], (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                self.assertIn("Summer worker · Forward Forever</strong> · Aug 2021" if lang == "en" else "Kesätyöntekijä · Forward Forever</strong> · 08/2021", html.unescape(printed))
                 self.assertIn("Python (university, high school)" if lang == "en" else "Python (yliopisto, lukio)", home + printed)
                 self.assertIn("Scala (university)" if lang == "en" else "Scala (yliopisto)", home + printed)
                 intro = "Based in Espoo. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."
