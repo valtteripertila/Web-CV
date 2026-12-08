@@ -509,7 +509,8 @@ def print_body(lang, shared, text, timeline):
         description = project.get("description", {}).get(lang, "")
         summary = subtitle or (description.split(". ", 1)[0].rstrip(".") + "." if description else "")
         if item.get("id") == "trace":
-            summary += " Prototype, not validated." if lang == "en" else " Prototyyppi, jota ei ole validoitu."
+            summary = ("AI-powered continuous behavioral biometrics prototype. Not validated."
+                       if lang == "en" else "Tekoälypohjainen jatkuvan käyttäytymisbiometriikan prototyyppi. Ei validoitu.")
         if not title:
             continue
         event_html = ""
