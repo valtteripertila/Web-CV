@@ -9,7 +9,7 @@ Computer Science student at Aalto building with Python and AI; Junction 2026: tw
 I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.
 Based in Espoo. Looking for a summer 2027 job or internship in software development.
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time
-Junction 2026: Hybridiarena Hype, Kivenlahti, Espoo. 48-hour hackathon.
+Junction 2026: Hype Areena, Kivenlahti, Espoo. 48-hour hackathon.
 My role:
 - Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.
 - Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.
@@ -51,7 +51,7 @@ Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n k
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.
 Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
 Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle
-Junction 2026: Hybridiarena Hype, Kivenlahti, Espoo. 48 tunnin hackathon.
+Junction 2026: Hype Areena, Kivenlahti, Espoo. 48 tunnin hackathon.
 Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.
 - Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.
