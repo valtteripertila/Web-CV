@@ -351,7 +351,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
         tags="".join(f'<span>{("SAMPLE #"+esc(t[7:] if t.startswith("SAMPLE ") else t)) if sample else "#"+esc(t)}</span>' for t in tag_values if filled(t))
-        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),ui["myCommits"],lang),link(links.get("commits_other"),ui["otherCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
+        commits_label = ("my commits (linked to my account)" if lang == "en" else "omat commitit (tiliini yhdistetty)") if item.get("id") == "junction-2026" else ui["myCommits"]
+        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),commits_label,lang),link(links.get("commits_other"),ui["otherCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
         if kind=="role":
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
             note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
@@ -401,12 +402,11 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             contribution = item.get("contribution", {}).get(lang, {})
             contribution_items = contribution.get("items", [])
             contribution_rows = [(entry.get("label", ""), entry.get("text", "")) for entry in contribution_items if isinstance(entry, dict)]
-            contribution_heading = contribution.get("heading", "")
             contribution_note = contribution.get("note", "")
             contribution_note_html = f'<p class="contribution-note">{esc(contribution_note)}</p>' if contribution_note else ""
             contribution_html = (f'<details class="contribution-details"><summary>{esc(ui["contributionSummary"])}</summary>'
-                                 f'<p><strong>{esc(contribution_heading)}</strong></p>{contribution_note_html}{code_panel(contribution_rows,"contribution-code",ui)}</details>'
-                                 if contribution_heading and contribution_rows else "")
+                                 f'{contribution_note_html}{code_panel(contribution_rows,"contribution-code",ui)}</details>'
+                                 if contribution_rows else "")
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
             title_html=f"<h4>{esc(project_title)}</h4>" if project_title else ""
@@ -537,10 +537,11 @@ def print_body(lang, shared, text, timeline):
             result_items.append(f'<p class="print-result"><strong>{esc(result_line)}</strong> {proof_link}</p>')
         result_html = "".join(result_items)
         project_urls = project.get("links", {})
+        commits_label = ("my commits (linked to my account)" if lang == "en" else "omat commitit (tiliini yhdistetty)") if item.get("id") == "junction-2026" else ui["myCommits"]
         project_links = " · ".join(filter(None, (
             link(project_urls.get("demo"), ui["demo"], lang),
             link(project_urls.get("code"), ui["repo"], lang),
-            link(project_urls.get("commits"), ui["myCommits"], lang),
+            link(project_urls.get("commits"), commits_label, lang),
             link(project_urls.get("commits_other"), ui["otherCommits"], lang),
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))

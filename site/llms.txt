@@ -14,7 +14,7 @@ My role:
 - Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.
 - Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.
 - Built the evidence dashboard and fixed lookups for Bluesky posts.
-Some commits were made under a second author name.
+Authored 20 of the team's 205 commits on 13–15 November 2026 (11 linked to my GitHub account, 9 under a second author name).
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint.
 My role:
 - Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.
@@ -56,7 +56,7 @@ Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.
 - Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.
 - Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.
-Osa committeista on tehty toisella tekijänimellä.
+Tein 20 tiimin 205 commitista 13.–15. marraskuuta 2026 (11 näkyy GitHub-tililläni, 9 toisella tekijänimellä).
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti.
 Roolini:
 - Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.

@@ -90,8 +90,14 @@
         {
           "file": "shill-or-chill/demo.png",
           "responsive": [
-            {"file": "shill-or-chill/demo-320.jpg", "width": 320},
-            {"file": "shill-or-chill/demo-640.jpg", "width": 640}
+            {
+              "file": "shill-or-chill/demo-320.jpg",
+              "width": 320
+            },
+            {
+              "file": "shill-or-chill/demo-640.jpg",
+              "width": 640
+            }
           ],
           "alt": {
             "en": "Shill or Chill screenshot showing the simulated coordinated-spread verdict and 91% confidence.",
@@ -124,10 +130,10 @@
           "en": "Oxylabs · Best agentic use case",
           "fi": "Oxylabs · paras agenttinen käyttötapaus"
         },
-          "team_context": {
-            "en": "Oxylabs Web API: /search finds where a claim or text appears; /scrape (markdown and AI extraction) reads pages that block bots and runs reverse image search on TinEye and Yandex.",
-            "fi": "Oxylabs Web API: /search etsii, missä väite tai teksti esiintyy; /scrape (markdown ja tekoälyuutto) lukee botit estäviä sivuja ja tekee käänteisen kuvahaun TinEyellä ja Yandexilla."
-          },
+        "team_context": {
+          "en": "Oxylabs Web API: /search finds where a claim or text appears; /scrape (markdown and AI extraction) reads pages that block bots and runs reverse image search on TinEye and Yandex.",
+          "fi": "Oxylabs Web API: /search etsii, missä väite tai teksti esiintyy; /scrape (markdown ja tekoälyuutto) lukee botit estäviä sivuja ja tekee käänteisen kuvahaun TinEyellä ja Yandexilla."
+        },
         "description": {
           "en": "Use the Oxylabs Web API at runtime to search current sources, read pages, and answer with citations instead of stale training data. The submission reused the team's repository and demo and included a short note explaining which API endpoints were used and why. In the source code, Oxylabs Web API /search finds web sources and /scrape fetches pages and extracts facts for citations.",
           "fi": "Käytä Oxylabs Web API:a ajon aikana ajantasaisten lähteiden etsimiseen ja lukemiseen sekä vastaa lähdeviitteiden kanssa vanhentuneen koulutusdatan sijaan. Palautus hyödynsi tiimin repositoriota ja demoa sekä sisälsi lyhyen selvityksen käytetyistä API-päätepisteistä ja niiden valintaperusteista. Lähdekoodissa Oxylabs Web API:n /search hakee verkkolähteitä ja /scrape noutaa sivuja sekä poimii niistä lähteisiin perustuvia tietoja."
@@ -138,24 +144,54 @@
     "contribution": {
       "en": {
         "heading": "My contribution",
-        "note": "Some commits were made under a second author name.",
+        "note": "Authored 20 of the team's 205 commits on 13–15 November 2026 (11 linked to my GitHub account, 9 under a second author name).",
         "items": [
-          {"label": "Media evidence pipeline", "text": "built the Nemotron media analysis client, integrated it with the media worker and wrote an end-to-end test."},
-          {"label": "Evidence dashboard", "text": "implemented views for live evidence, metrics and media analysis results, and for showing the origin of each piece of evidence."},
-          {"label": "Mobile interface", "text": "fixed touch targets and overlapping controls, and added a direct input route for the judges."},
-          {"label": "Bluesky lookup", "text": "fixed the matching of a Bluesky post to a monitored cluster."},
-          {"label": "Documentation", "text": "documented the technology stack and the smoke-test data set."}
+          {
+            "label": "Media evidence pipeline",
+            "text": "built the Nemotron media analysis client, integrated it with the media worker and wrote an end-to-end test."
+          },
+          {
+            "label": "Evidence dashboard",
+            "text": "implemented views for live evidence, metrics and media analysis results, and for showing the origin of each piece of evidence."
+          },
+          {
+            "label": "Mobile interface",
+            "text": "fixed touch targets and overlapping controls, and added a direct input route for the judges."
+          },
+          {
+            "label": "Bluesky lookup",
+            "text": "fixed the matching of a Bluesky post to a monitored cluster."
+          },
+          {
+            "label": "Documentation",
+            "text": "documented the technology stack and the smoke-test data set."
+          }
         ]
       },
       "fi": {
         "heading": "Oma panokseni",
-        "note": "Osa committeista on tehty toisella tekijänimellä.",
+        "note": "Tein 20 tiimin 205 commitista 13.–15. marraskuuta 2026 (11 näkyy GitHub-tililläni, 9 toisella tekijänimellä).",
         "items": [
-          {"label": "Mediatodisteiden käsittely", "text": "toteutin Nemotron-media-analyysiasiakkaan, integroin sen mediatyöprosessiin ja kirjoitin päästä päähän -testin."},
-          {"label": "Todisteiden käyttöliittymä", "text": "toteutin näkymät reaaliaikaisille todisteille, mittareille ja media-analyysin tuloksille sekä todisteiden alkuperän esittämiselle."},
-          {"label": "Mobiilikäyttöliittymä", "text": "korjasin kosketuskohteet ja päällekkäiset ohjaimet sekä lisäsin tuomareille suoran syöttöpolun."},
-          {"label": "Bluesky-haku", "text": "korjasin Bluesky-julkaisun yhdistämisen seurattuun klusteriin."},
-          {"label": "Dokumentaatio", "text": "dokumentoin teknologiapinon ja savutestiaineiston."}
+          {
+            "label": "Mediatodisteiden käsittely",
+            "text": "toteutin Nemotron-media-analyysiasiakkaan, integroin sen mediatyöprosessiin ja kirjoitin päästä päähän -testin."
+          },
+          {
+            "label": "Todisteiden käyttöliittymä",
+            "text": "toteutin näkymät reaaliaikaisille todisteille, mittareille ja media-analyysin tuloksille sekä todisteiden alkuperän esittämiselle."
+          },
+          {
+            "label": "Mobiilikäyttöliittymä",
+            "text": "korjasin kosketuskohteet ja päällekkäiset ohjaimet sekä lisäsin tuomareille suoran syöttöpolun."
+          },
+          {
+            "label": "Bluesky-haku",
+            "text": "korjasin Bluesky-julkaisun yhdistämisen seurattuun klusteriin."
+          },
+          {
+            "label": "Dokumentaatio",
+            "text": "dokumentoin teknologiapinon ja savutestiaineiston."
+          }
         ]
       }
     }
@@ -186,7 +222,7 @@
       }
     ],
     "links": {
-            "demo": {
+      "demo": {
         "url": "https://cv.valtteri-pertila.workers.dev/",
         "label": {
           "en": "Live site",
@@ -267,8 +303,14 @@
         {
           "file": "trace/demo.webp",
           "responsive": [
-            {"file": "trace/demo-320.jpg", "width": 320},
-            {"file": "trace/demo-640.jpg", "width": 640}
+            {
+              "file": "trace/demo-320.jpg",
+              "width": 320
+            },
+            {
+              "file": "trace/demo-640.jpg",
+              "width": 640
+            }
           ],
           "alt": {
             "en": "MyCourses page showing the tRACE step-up challenge at 48/100.",
