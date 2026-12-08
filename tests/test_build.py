@@ -375,7 +375,7 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(5, details[0].count('<div class="code-line">'))
                 self.assertIn('rel="noopener noreferrer">' + ("my commits (linked to my account)" if lang == "en" else "omat commitit (tiliini yhdistetty)") + "</a>", junction)
                 self.assertIn('rel="noopener noreferrer">' + ("commits under another name" if lang == "en" else "commitit toisella nimellä") + "</a>", junction)
-                count_sentence = ("Authored 20 of the team's 205 commits on 13–15 November 2026 (11 linked to my GitHub account, 9 under a second author name)." if lang == "en" else "Tein 20 tiimin 205 commitista 13.–15. marraskuuta 2026 (11 näkyy GitHub-tililläni, 9 toisella tekijänimellä).")
+                count_sentence = ("Authored 20 of the team's 205 commits on 13–14 November 2026 (11 linked to my GitHub account, 9 under a second author name)." if lang == "en" else "Tein 20 tiimin 205 commitista 13.–14. marraskuuta 2026 (11 näkyy GitHub-tililläni, 9 toisella tekijänimellä).")
                 self.assertIn(count_sentence, html.unescape(details[0]))
                 self.assertEqual(1, html.unescape(details[0]).count(count_sentence))
                 self.assertIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
