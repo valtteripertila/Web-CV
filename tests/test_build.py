@@ -336,10 +336,12 @@ class BuildTests(unittest.TestCase):
         en_html=sitebuilder.home_sections("en",{},en,[junction],en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,[junction],fi["ui"])
         self.assertIn('class="code challenge-code"',en_html)
-        self.assertIn("Hostinger main track",en_html)
-        self.assertIn("Oxylabs tech track",en_html)
-        self.assertIn("Hostingerin pääkilpailuraidalla",fi_html)
-        self.assertIn("Oxylabsin teknologiaraidalla",fi_html)
+        self.assertIn("Hostinger's Decode the Noise challenge — 3rd place",html.unescape(en_html))
+        self.assertIn("Oxylabs Web API challenge, Best agentic use case — 1st place",html.unescape(en_html))
+        self.assertIn("Hostingerin Decode the Noise -haaste — 3. sija",html.unescape(fi_html))
+        self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus — 1. sija",html.unescape(fi_html))
+        self.assertNotIn("main track",en_html.lower())
+        self.assertNotIn("tech track",en_html.lower())
         self.assertNotIn("serp",en_html.lower())
 
     def test_contribution_ai_statement_junction_facts_and_team_context_render(self):

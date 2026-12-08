@@ -25,8 +25,8 @@
       "fi": "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.\nRakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.\nRakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun."
     },
     "result": {
-      "en": "Hostinger main track — 3rd place\nOxylabs tech track — 1st place",
-      "fi": "Hostingerin pääkilpailuraidalla — 3. sija\nOxylabsin teknologiaraidalla — 1. sija"
+      "en": "Hostinger's Decode the Noise challenge — 3rd place\nOxylabs Web API challenge, Best agentic use case — 1st place",
+      "fi": "Hostingerin Decode the Noise -haaste — 3. sija\nOxylabs Web API -haaste, paras agenttinen käyttötapaus — 1. sija"
     },
     "project": {
       "title": "Shill or Chill",
@@ -57,12 +57,12 @@
       "proofs": [
         {
           "short_label": {
-            "en": "Hostinger track, Junction",
-            "fi": "Hostingerin rata, Junction"
+            "en": "Hostinger: Decode the Noise",
+            "fi": "Hostinger: Decode the Noise"
           },
           "result": {
-            "en": "Hostinger main track — 3rd place",
-            "fi": "Hostingerin pääkilpailuraidalla — 3. sija"
+            "en": "Hostinger's Decode the Noise challenge — 3rd place",
+            "fi": "Hostingerin Decode the Noise -haaste — 3. sija"
           },
           "file": "proofs/junction-2026-hostinger-3rd-place.pdf",
           "label": {
@@ -72,12 +72,12 @@
         },
         {
           "short_label": {
-            "en": "Oxylabs tech track, Junction",
-            "fi": "Oxylabsin teknologiarata, Junction"
+            "en": "Oxylabs: Best agentic use case",
+            "fi": "Oxylabs: paras agenttinen käyttötapaus"
           },
           "result": {
-            "en": "Oxylabs tech track — 1st place",
-            "fi": "Oxylabsin teknologiaraidalla — 1. sija"
+            "en": "Oxylabs Web API challenge, Best agentic use case — 1st place",
+            "fi": "Oxylabs Web API -haaste, paras agenttinen käyttötapaus — 1. sija"
           },
           "file": "proofs/junction-2026-oxylabs-1st-place.pdf",
           "label": {
@@ -111,8 +111,8 @@
     "challenges": [
       {
         "track": {
-          "en": "Hostinger main track",
-          "fi": "Hostingerin pääkilpailuraidalla"
+          "en": "Hostinger · Decode the Noise",
+          "fi": "Hostinger · Decode the Noise"
         },
         "description": {
           "en": "Build a live tool on Hostinger with a public URL to detect coordinated propaganda, bot-driven amplification, or other bad-actor behavior. Judges prioritized sound detection and honest false-positive handling over interface polish. The Hostinger demo URL currently runs simulated proof-of-concept demos; the main solution is offline.",
@@ -121,8 +121,8 @@
       },
       {
         "track": {
-          "en": "Oxylabs tech track",
-          "fi": "Oxylabsin teknologiaraidalla"
+          "en": "Oxylabs · Best agentic use case",
+          "fi": "Oxylabs · paras agenttinen käyttötapaus"
         },
           "team_context": {
             "en": "Oxylabs Web API: /search finds where a claim or text appears; /scrape (markdown and AI extraction) reads pages that block bots and runs reverse image search on TinEye and Yandex.",
