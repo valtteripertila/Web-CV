@@ -383,7 +383,8 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
                 printed = print_path.read_text(encoding="utf-8")
-                self.assertIn(count_sentence, html.unescape(printed))
+                print_count_sentence = ("Authored 20 of the team's 205 commits (11 under my GitHub account, 9 under a second author name)." if lang == "en" else "Tein 20 tiimin 205 commitista (11 GitHub-tililläni, 9 toisella tekijänimellä).")
+                self.assertIn(print_count_sentence, html.unescape(printed))
                 self.assertIn("commits under another name" if lang == "en" else "commitit toisella nimellä", printed)
                 self.assertIn(ai_text, home)
                 print_ai = localized[lang]["ui"]["printAiStatement"]

@@ -526,7 +526,8 @@ def print_body(lang, shared, text, timeline):
         else:
             role_html = f'<p class="print-role"><strong>{esc(ui["printMyRole"])}:</strong> {esc(role_text)}</p>' if role_text else ""
         result_lines = [line.strip() for line in item.get("result", {}).get(lang, "").splitlines() if line.strip()] if is_hackathon else []
-        contribution_note = item.get("contribution", {}).get(lang, {}).get("note", "") if is_hackathon else ""
+        contribution_data = item.get("contribution", {}).get(lang, {}) if is_hackathon else {}
+        contribution_note = contribution_data.get("print_note", contribution_data.get("note", ""))
         contribution_note_html = f'<p class="print-contribution-note">{esc(contribution_note)}</p>' if contribution_note else ""
         proofs = project.get("proofs", []) if is_hackathon else []
         proof_prefix = "../" if lang == "en" else "../../"

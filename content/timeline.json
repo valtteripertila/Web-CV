@@ -145,6 +145,7 @@
       "en": {
         "heading": "My contribution",
         "note": "Authored 20 of the team's 205 commits on 13–15 November 2026 (11 linked to my GitHub account, 9 under a second author name).",
+        "print_note": "Authored 20 of the team's 205 commits (11 under my GitHub account, 9 under a second author name).",
         "items": [
           {
             "label": "Media evidence pipeline",
@@ -171,6 +172,7 @@
       "fi": {
         "heading": "Oma panokseni",
         "note": "Tein 20 tiimin 205 commitista 13.–15. marraskuuta 2026 (11 näkyy GitHub-tililläni, 9 toisella tekijänimellä).",
+        "print_note": "Tein 20 tiimin 205 commitista (11 GitHub-tililläni, 9 toisella tekijänimellä).",
         "items": [
           {
             "label": "Mediatodisteiden käsittely",
