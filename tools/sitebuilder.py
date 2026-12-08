@@ -560,7 +560,18 @@ def print_body(lang, shared, text, timeline):
             role_date += " – " + ui["present"]
         role_title = localized_text(role.get("role", {}), lang)
         employer = role.get("employer", "")
-        role_cards.append(f'<p class="print-role-compact"><strong>{esc(role_title)} · {esc(employer)}</strong> · {esc(role_date)}</p>')
+        role_label = f"{role_title} · {employer}"
+        if role.get("id") == "art-zenter-academy":
+            role_label = ("Kali Majapahit Instructor (martial arts), junior class, Art Zenter Academy"
+                          if lang == "en" else "Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä, Art Zenter Academy")
+            role_date = "Jan 2024 – present" if lang == "en" else "tammikuu 2024 – nyt"
+        if role.get("id") == "forward-forever" and lang == "en":
+            role_date = "Aug 2021"
+        role_points = role.get("points", {}).get(lang, [])
+        if role.get("id") in {"forward-forever", "art-zenter-academy"}:
+            role_points = role_points[:2]
+        bullets = f'<ul>{"".join(f"<li>{esc(point)}</li>" for point in role_points)}</ul>' if role_points else ""
+        role_cards.append(f'<div class="print-role-compact"><p><strong>{esc(role_label)}</strong> · {esc(role_date)}</p>{bullets}</div>')
     role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2>{"".join(role_cards)}</section>' if role_cards else ""
     ai_use = text.get("profile", {}).get("ai_use", {})
     ai_statement = ui["printAiStatement"]

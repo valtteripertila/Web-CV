@@ -394,6 +394,15 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("Hype Areena, Kivenlahti, Espoo", printed)
                 self.assertLess(printed.index('id="print-projects"'), printed.index('id="print-experience"'))
                 self.assertLess(printed.index('id="print-experience"'), printed.index('id="print-education"'))
+                printed_text = html.unescape(printed)
+                if lang == "en":
+                    self.assertIn("Summer worker · Forward Forever</strong> · Aug 2021", printed_text)
+                    self.assertIn("Built a mobile application with Microsoft Power Platform to track work hours and activity.", printed_text)
+                    self.assertIn("Kali Majapahit Instructor (martial arts), junior class, Art Zenter Academy</strong> · Jan 2024 – present", printed_text)
+                else:
+                    self.assertIn("Kesätyöntekijä · Forward Forever</strong> · 08/2021", printed_text)
+                    self.assertIn("Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", printed_text)
+                    self.assertIn("Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä, Art Zenter Academy</strong> · tammikuu 2024 – nyt", printed_text)
                 self.assertLess(printed.index('id="print-skills"'), printed.index('id="print-profile"'))
                 self.assertNotIn("Hybridiarena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
