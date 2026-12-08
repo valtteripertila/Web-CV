@@ -17,7 +17,7 @@ My role:
 Authored 20 of the team's 205 commits on 13–15 November 2026 (11 linked to my GitHub account, 9 under a second author name).
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint.
 My role:
-- Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.
+- Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.
 - Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.
 Kali Majapahit Instructor, junior class · Art Zenter Academy (Jan 2024 – Present)
 - Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.

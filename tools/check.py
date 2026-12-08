@@ -89,6 +89,30 @@ def visible_underscore_key_check(site_root=SITE):
             errors.append(f"{page.relative_to(site_root)}: visible underscore-joined text: {', '.join(keys)}")
     return errors
 
+
+def english_spelling_check(site_root=SITE):
+    errors = []
+    british_forms = re.compile(
+        r"\b(?:recognis(?:e|es|ed|ing)|analys(?:e|es|ed|ing)|behaviour(?:s|al)?|"
+        r"colour(?:s|ed|ing)?|organis(?:e|es|ed|ing|ation|ations|ational)|"
+        r"centre(?:s|d|ing)?|licence(?:s)?|catalogue(?:s|d|ing)?|programme(?:s)?|grey)\b",
+        re.IGNORECASE,
+    )
+    for page in sorted(Path(site_root).rglob("*.html")):
+        relative = page.relative_to(site_root)
+        if relative.parts and relative.parts[0].lower() == "fi":
+            continue
+        parser = VisibleText()
+        try:
+            parser.feed(page.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{relative}: cannot read HTML: {error}")
+            continue
+        matches = sorted(set(match.group(0) for match in british_forms.finditer(" ".join(parser.parts))))
+        if matches:
+            errors.append(f"{relative}: British spelling in English page: {', '.join(matches)}")
+    return errors
+
 def link_errors(site_root, page_path):
     errors = []
     page = Path(page_path)
@@ -604,6 +628,7 @@ CHECKS = [
     ("content", "Build content validation passes.", "Sisällön muodostustarkistus läpäisee.", check_build),
     ("tests", "Unit tests pass.", "Yksikkötestit läpäisevät.", check_unittests),
     ("visible-labels", "Rendered visible text has no underscore-joined keys.", "Näkyvässä tekstissä ei ole alaviivalla yhdistettyjä avaimia.", visible_underscore_key_check),
+    ("english-spelling", "English pages use American spelling.", "Englanninkieliset sivut noudattavat amerikanenglantia.", english_spelling_check),
     ("links", "Internal links, fragments and assets resolve.", "Sisäiset linkit, kohdat ja resurssit löytyvät.", internal_link_check),
     ("language", "English and Finnish pages and translations stay in parity.", "Englannin- ja suomenkieliset sivut ja käännökset pysyvät rinnakkain.", language_parity_check),
     ("html", "HTML tags, ids, headings and language attributes are valid.", "HTML-tunnisteet, tunnisteet, pääotsikot ja kielimerkinnät ovat kelvollisia.", html_sanity_check),

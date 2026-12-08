@@ -210,7 +210,7 @@
       "fi": "Suunnittelin sisältömallin, ulkoasun ja laatutarkistukset; toteutus tehtiin tekoälyavustajilla."
     },
     "description": {
-      "en": "A bilingual (EN/FI) static CV generated from structured JSON by a dependency-free Python script. Automated checks cover links, language parity, colour contrast and external requests, and the site is deployed to Cloudflare Workers through GitHub.",
+      "en": "A bilingual (EN/FI) static CV generated from structured JSON by a dependency-free Python script. Automated checks cover links, language parity, color contrast and external requests, and the site is deployed to Cloudflare Workers through GitHub.",
       "fi": "Kaksikielinen (EN/FI) staattinen CV, jonka riippuvuudeton Python-skripti generoi rakenteisesta JSON-sisällöstä. Automaattiset tarkistukset kattavat linkit, kieliversioiden vastaavuuden, värikontrastin ja ulkoiset pyynnöt, ja sivusto julkaistaan GitHubin kautta Cloudflare Workerseihin."
     },
     "tags": [
@@ -263,7 +263,7 @@
       "size": 5
     },
     "role": {
-      "en": "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.\nCleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
+      "en": "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.\nCleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
       "fi": "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.\nPuhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon."
     },
     "result": {
@@ -280,7 +280,7 @@
         "fi": "tRACE"
       },
       "description": {
-        "en": "Prototype of a continuous authentication system that recognises a user by how they move the mouse and type. Browser telemetry becomes 32 statistical features, a Siamese neural network encodes them, and a LightGBM model scores anomalies that can trigger 2FA or lockout. This is a prototype, not validated.",
+        "en": "Prototype of a continuous authentication system that recognizes a user by how they move the mouse and type. Browser telemetry becomes 32 statistical features, a Siamese neural network encodes them, and a LightGBM model scores anomalies that can trigger 2FA or lockout. This is a prototype, not validated.",
         "fi": "Prototyyppi jatkuvasta tunnistautumisesta, joka tunnistaa käyttäjän hiiren liikkeen ja kirjoitustavan perusteella. Selaimen telemetriasta lasketaan 32 tilastollista piirrettä, Siamese-neuroverkko koodaa ne ja LightGBM-malli pisteyttää poikkeamat, jotka voivat laukaista kaksivaiheisen tunnistuksen tai lukituksen. Prototyyppiä ei ole validoitu."
       },
       "tags": [

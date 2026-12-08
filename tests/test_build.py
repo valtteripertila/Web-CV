@@ -331,7 +331,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("AI-powered continuous behavioral biometrics prototype. Not validated.",html.unescape(en_print))
         self.assertIn("Tekoälypohjainen jatkuvan käyttäytymisbiometriikan prototyyppi. Ei validoitu.",html.unescape(fi_print))
         self.assertNotIn("10 000",html.unescape(fi_print))
-        self.assertIn("Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.",html.unescape(en_html))
+        self.assertIn("Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",html.unescape(en_html))
         self.assertNotIn("I built the model",en_html)
 
     def test_junction_challenges_render_bilingually_in_a_code_panel(self):
@@ -428,6 +428,7 @@ class BuildTests(unittest.TestCase):
             if "Junction 2026" in rendered:
                 self.assertIn("Hype Areena, Kivenlahti, Espoo", rendered)
         self.assertEqual([], check.visible_underscore_key_check())
+        self.assertEqual([], check.english_spelling_check())
         self.assertEqual([], check.external_resource_check())
 
     def test_exact_content_rewrite_rendered_in_site_print_and_llms(self):
@@ -440,7 +441,7 @@ class BuildTests(unittest.TestCase):
                     "Built the evidence dashboard and fixed lookups for Bluesky posts.",
                 ],
                 "trace": [
-                    "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analysed the most promising ones.",
+                    "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",
                     "Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
                 ],
                 "forward": "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
