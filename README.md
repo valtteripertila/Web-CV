@@ -78,6 +78,8 @@ Every timeline entry may include `relevance: "tech"` or `relevance: "other"`; ab
 
 For the home-page results line, keep placement words such as `3rd`, `1st` or `Winner` in the localized `result` text. Add an optional localized `short_label` to `result` for a single award, or to the matching `project.proofs` row when one hackathon has multiple award lines. The generator pairs each placement with that concise label; it derives a fallback label from the result line and event name when none is supplied.
 
+Timeline links may use a localized object with `url` and bilingual `label` values instead of a URL string. A link group may include bilingual `commits_label` and `commits_note` fields to label an author-name commit search and explain it beside its link.
+
 The following JSON snippets are README-only illustrations with invented example values. Replace every example value with verified information before adding an entry to the real content files.
 
 **Role example**

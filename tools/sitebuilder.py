@@ -351,8 +351,11 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         tagrows=item.get("project",{}).get("tags",[]) if kind=="hackathon" else item.get("tags",[])
         tag_values=[localized_text(tag,lang) for tag in tagrows]
         tags="".join(f'<span>{("SAMPLE #"+esc(t[7:] if t.startswith("SAMPLE ") else t)) if sample else "#"+esc(t)}</span>' for t in tag_values if filled(t))
-        commits_label = ("my commits (linked to my account)" if lang == "en" else "omat commitit (tiliini yhdistetty)") if item.get("id") == "junction-2026" else ui["myCommits"]
-        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),link(links.get("commits"),commits_label,lang),link(links.get("commits_other"),ui["otherCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
+        commits_label = localized_text(links.get("commits_label", {}), lang) or ui["myCommits"]
+        commit_link = link(links.get("commits"), commits_label, lang)
+        commit_note = localized_text(links.get("commits_note", {}), lang)
+        commit_item = f'{commit_link} <span class="commit-search-note">{esc(commit_note)}</span>' if commit_link and commit_note else commit_link
+        linkrows=" ".join(filter(None,(link(links.get("demo"),ui["demo"],lang),link(links.get("code"),ui["repo"],lang),commit_item,link(links.get("commits_other"),ui["otherCommits"],lang),link(links.get("writeup"),ui["writeup"],lang))))
         if kind=="role":
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
             note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
@@ -538,11 +541,10 @@ def print_body(lang, shared, text, timeline):
             result_items.append(f'<p class="print-result"><strong>{esc(result_line)}</strong> {proof_link}</p>')
         result_html = "".join(result_items)
         project_urls = project.get("links", {})
-        commits_label = ("my commits (linked to my account)" if lang == "en" else "omat commitit (tiliini yhdistetty)") if item.get("id") == "junction-2026" else ui["myCommits"]
         project_links = " · ".join(filter(None, (
             link(project_urls.get("demo"), ui["demo"], lang),
             link(project_urls.get("code"), ui["repo"], lang),
-            link(project_urls.get("commits"), commits_label, lang),
+            link(project_urls.get("commits"), localized_text(project_urls.get("commits_label", {}), lang) or ui["myCommits"], lang),
             link(project_urls.get("commits_other"), ui["otherCommits"], lang),
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
@@ -807,6 +809,9 @@ def make_llms(shared, en, fi, timeline, pages, domain):
                 contribution_note = event.get("contribution", {}).get(lang, {}).get("note", "")
                 if real(contribution_note):
                     lines.append(contribution_note)
+                commit_note = localized_text(event.get("project", {}).get("links", {}).get("commits_note", {}), lang)
+                if real(commit_note):
+                    lines.append(commit_note)
             elif event.get("type") == "role":
                 role_title = localized_text(event.get("role", {}), lang)
                 role_date = display_date({"date": event.get("start", "")}, lang)
