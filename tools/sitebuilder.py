@@ -214,6 +214,13 @@ def code_panel(lines, cls="", ui=None):
     return f'<div class="code {cls}"><dl>{"".join(rows)}</dl></div>'
 
 
+def mobile_fold(content, summary, cls=""):
+    if not content:
+        return ""
+    class_attr = f" {cls}" if cls else ""
+    return f'<details class="mobile-fold{class_attr}" open><summary>{esc(summary)}</summary>{content}</details>'
+
+
 def display_date(item, lang):
     value = item.get("date_start") or item.get("start") or item.get("date", "")
     end = item.get("date_end", "")
@@ -400,15 +407,14 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 challenge_rows.append((localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, "")))
                 if challenge.get("team_context"):
                     challenge_rows.append(("team_context", localized_text(challenge["team_context"], lang)))
-            challenge_panel = code_panel(challenge_rows, "challenge-code", ui)
+            challenge_panel = mobile_fold(code_panel(challenge_rows, "challenge-code", ui), ui["mobileFoldDetails"])
             challenges_html = f'<details class="challenge-details"><summary>{esc(ui["fullChallengeDescriptions"])}</summary>{challenge_panel}</details>' if challenge_rows else ""
             contribution = item.get("contribution", {}).get(lang, {})
             contribution_items = contribution.get("items", [])
             contribution_rows = [(entry.get("label", ""), entry.get("text", "")) for entry in contribution_items if isinstance(entry, dict)]
             contribution_note = contribution.get("note", "")
             contribution_note_html = f'<p class="contribution-note">{esc(contribution_note)}</p>' if contribution_note else ""
-            contribution_html = (f'<details class="contribution-details"><summary>{esc(ui["contributionSummary"])}</summary>'
-                                 f'{contribution_note_html}{code_panel(contribution_rows,"contribution-code",ui)}</details>'
+            contribution_html = (mobile_fold(f'{contribution_note_html}{code_panel(contribution_rows,"contribution-code",ui)}', ui["mobileFoldContribution"], "contribution-details")
                                  if contribution_rows else "")
             project_title=localized_text(p.get("title", ""),lang); project_description=p.get("description",{}).get(lang,"")
             project_subtitle=p.get("subtitle",{}).get(lang,"") if isinstance(p.get("subtitle"),dict) else ""
@@ -423,7 +429,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             if team_name: team_parts.append(team_name)
             if size: team_parts.append(ui["teamSize"].format(count=size))
             team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{code_panel(info,"hackathon-code",ui)}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{mobile_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             learned_value=item.get("learned",{}).get(lang,"")

@@ -122,6 +122,7 @@ footer p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: .2rem .55rem; padding: 0; border: 0; margin: 0 0 var(--space-2); }
 .filters legend { width: 100%; padding: 0; color: var(--muted); }
+.filters legend.sr-only { width: 1px; }
 .filters input { position: absolute; opacity: 0; }
 .filters label { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .4rem; border-bottom: 2px solid transparent; cursor: pointer; }
 .filters input:checked + label { border-bottom-color: var(--accent); color: var(--accent); }
@@ -150,6 +151,13 @@ footer p { margin: 0; }
 .timeline-entry[data-kind="hackathon"] .entry-card h4 { font-size: 1.5rem; font-weight: 700; }
 .entry-card details { margin-top: var(--space-2); border-top: 1px solid var(--border); padding-top: var(--space-1); }
 .entry-card summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.entry-card details.mobile-fold:not(.contribution-details) { margin-top: 0; border-top: 0; padding-top: 0; }
+.mobile-fold > summary { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; list-style: none; }
+.mobile-fold > summary::-webkit-details-marker { display: none; }
+.mobile-fold > summary::before { content: "▸" / ""; margin-right: .4rem; }
+.mobile-fold[open] > summary::before { content: "▾" / ""; }
+.mobile-fold > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (pointer: coarse) { .mobile-fold > summary { display: flex; align-items: center; min-height: 44px; } }
 .entry-card .challenge-details > summary { list-style: none; }
 .entry-card .challenge-details > summary::-webkit-details-marker { display: none; }
 .entry-card .challenge-details > summary::before { content: "▸" / ""; margin-right: .4rem; }

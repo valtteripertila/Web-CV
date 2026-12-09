@@ -61,6 +61,46 @@ class HomeLayout(html.parser.HTMLParser):
                 break
 
 
+class MobileFoldAudit(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.details = []
+        self.stack = []
+        self.code_without_fold = []
+        self.role_inside_fold = False
+        self.summaries = []
+        self.in_summary = 0
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        classes = set(data.get("class", "").split())
+        if tag == "details":
+            is_fold = "mobile-fold" in classes
+            if is_fold:
+                self.details.append(("open" in data, "contribution-details" in classes))
+            self.stack.append((tag, is_fold))
+        elif tag == "summary":
+            self.in_summary += 1
+        elif tag == "div" and "code" in classes:
+            if not any(is_fold for parent_tag, is_fold in self.stack if parent_tag == "details"):
+                self.code_without_fold.append(classes)
+        elif tag == "section" and "hackathon-role" in classes:
+            if any(is_fold for parent_tag, is_fold in self.stack if parent_tag == "details"):
+                self.role_inside_fold = True
+
+    def handle_endtag(self, tag):
+        if tag == "summary" and self.in_summary:
+            self.in_summary -= 1
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if self.in_summary:
+            self.summaries.append(data)
+
+
 class BuildTests(unittest.TestCase):
     def test_validation_reports_missing_required_fields(self):
         errors = []
@@ -354,8 +394,8 @@ class BuildTests(unittest.TestCase):
 
     def test_contribution_ai_statement_junction_facts_and_team_context_render(self):
         contribution_summaries = {
-            "en": "My contribution",
-            "fi": "Oma panokseni",
+            "en": "Contribution: 20 of 205 commits",
+            "fi": "Panokseni: 20 tiimin 205 commitista",
         }
         ai_titles = {"en": "Working with AI", "fi": "Tekoälyn käyttö"}
         localized = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fi")}
@@ -368,7 +408,7 @@ class BuildTests(unittest.TestCase):
                 junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
                 self.assertIsNotNone(junction_match)
                 junction = junction_match.group(0)
-                details = re.findall(r'<details class="contribution-details">.*?</details>', junction, re.DOTALL)
+                details = re.findall(r'<details class="mobile-fold contribution-details" open>.*?</details>', junction, re.DOTALL)
                 self.assertEqual(1, len(details))
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(1, html.unescape(details[0]).count(contribution_summaries[lang]))
@@ -620,6 +660,24 @@ class BuildTests(unittest.TestCase):
             self.assertEqual("hackathon",item["type"])
             self.assertEqual("SAMPLE event",item["event"])
             self.assertEqual("SAMPLE build",item["project"]["title"])
+
+    def test_mobile_fold_markup_wraps_panels_and_keeps_role_visible(self):
+        expected = {
+            "en": ("Details", "Contribution: 20 of 205 commits"),
+            "fi": ("Tiedot", "Panokseni: 20 tiimin 205 commitista"),
+        }
+        for lang, labels in expected.items():
+            with self.subTest(lang=lang):
+                path = ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")
+                audit = MobileFoldAudit()
+                audit.feed(path.read_text(encoding="utf-8"))
+                self.assertGreaterEqual(len(audit.details), 4)
+                self.assertTrue(all(is_open for is_open, _ in audit.details))
+                self.assertEqual([], audit.code_without_fold)
+                self.assertFalse(audit.role_inside_fold)
+                self.assertIn(labels[0], audit.summaries)
+                self.assertIn(labels[1], audit.summaries)
+                self.assertEqual(1, sum(is_contribution for _, is_contribution in audit.details))
 
     def test_media_cli_copies_without_overwriting(self):
         with tempfile.TemporaryDirectory() as temporary:
