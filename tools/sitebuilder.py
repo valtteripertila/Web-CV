@@ -218,7 +218,7 @@ def mobile_fold(content, summary, cls=""):
     if not content:
         return ""
     class_attr = f" {cls}" if cls else ""
-    return f'<details class="mobile-fold{class_attr}"><summary>{esc(summary)}</summary>{content}</details>'
+    return f'<details class="mobile-fold{class_attr}" open><summary>{esc(summary)}</summary>{content}</details>'
 
 
 def display_date(item, lang):
@@ -400,6 +400,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 result_items.append("<li class=\"result-panel\">"+esc(line)+proof_html+"</li>")
             result_items="".join(result_items)
             results_html=f'<ul class="result-panels">{result_items}</ul>' if result_lines else ""
+            mobile_summary=localized_text(item.get("summary", ""),lang)
+            summary_html=f'<p class="entry-summary">{esc(mobile_summary)}</p>' if mobile_summary else ""
             challenge_rows = []
             for challenge in item.get("challenges", []):
                 if not isinstance(challenge, dict):
@@ -429,12 +431,14 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             if team_name: team_parts.append(team_name)
             if size: team_parts.append(ui["teamSize"].format(count=size))
             team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{mobile_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
+            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{summary_html}{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{mobile_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
+            mobile_summary=localized_text(item.get("summary", ""),lang)
+            summary_html=f'<p class="entry-summary">{esc(mobile_summary)}</p>' if mobile_summary else ""
             learned_value=item.get("learned",{}).get(lang,"")
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
-            content=f'<span class="entry-kind">{ui["project"]}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{learned_html}'
+            content=f'<span class="entry-kind">{ui["project"]}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{summary_html}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{learned_html}'
         content+=f'<p class="project-tags">{tags}</p>' if tags else ""
         content+=f'<p class="project-links">{linkrows}</p>' if linkrows else ""
         entry_id = f' id="{esc(item["id"])}"' if item.get("id") else ""

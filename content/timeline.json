@@ -148,6 +148,10 @@
       }
     ],
     "id": "junction-2026",
+    "summary": {
+      "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration.",
+      "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta."
+    },
     "contribution": {
       "en": {
         "heading": "My contribution",
@@ -340,7 +344,11 @@
       "en": "",
       "fi": ""
     },
-    "id": "trace"
+    "id": "trace",
+    "summary": {
+      "en": "Chose and cleaned the training datasets and added the mouse-movement and keystroke data.",
+      "fi": "Valitsin ja puhdistin koulutusaineistot ja lisäsin hiiren liike- ja näppäilydatan."
+    }
   },
   {
     "type": "role",

@@ -408,7 +408,7 @@ class BuildTests(unittest.TestCase):
                 junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
                 self.assertIsNotNone(junction_match)
                 junction = junction_match.group(0)
-                details = re.findall(r'<details class="mobile-fold contribution-details">.*?</details>', junction, re.DOTALL)
+                details = re.findall(r'<details class="mobile-fold contribution-details" open>.*?</details>', junction, re.DOTALL)
                 self.assertEqual(1, len(details))
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(1, html.unescape(details[0]).count(contribution_summaries[lang]))
@@ -690,15 +690,43 @@ class BuildTests(unittest.TestCase):
                 audit = MobileFoldAudit()
                 audit.feed(path.read_text(encoding="utf-8"))
                 self.assertGreaterEqual(len(audit.details), 4)
-                self.assertTrue(all(not is_open for is_open, _ in audit.details))
+                self.assertTrue(all(is_open for is_open, _ in audit.details))
                 self.assertEqual([], audit.code_without_fold)
                 self.assertFalse(audit.role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
                 self.assertIn(labels[1], audit.summaries)
                 self.assertEqual(1, sum(is_contribution for _, is_contribution in audit.details))
                 theme = (ROOT / "site/theme.js").read_text(encoding="utf-8")
-                self.assertIn('folds.forEach(function (fold) { fold.open = false; });', theme)
+                self.assertIn('window.matchMedia("(max-width: 719px)")', theme)
+                self.assertIn('fold.open = !media.matches', theme)
                 self.assertIn('window.addEventListener("beforeprint"', theme)
+
+    def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
+        expected = {
+            "junction-2026": {
+                "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration.",
+                "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta.",
+            },
+            "trace": {
+                "en": "Chose and cleaned the training datasets and added the mouse-movement and keystroke data.",
+                "fi": "Valitsin ja puhdistin koulutusaineistot ja lisäsin hiiren liike- ja näppäilydatan.",
+            },
+        }
+        content = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
+            rendered = page.read_text(encoding="utf-8")
+            summaries = {item.get("id"): item["summary"][lang] for item in content if "summary" in item}
+            self.assertEqual({key: value[lang] for key, value in expected.items()}, summaries)
+            for entry_id, values in expected.items():
+                match = re.search(rf'<article id="{entry_id}".*?</article>', rendered, re.DOTALL)
+                self.assertIsNotNone(match)
+                entry = html.unescape(match.group(0))
+                summary = values[lang]
+                self.assertIn(f'<p class="entry-summary">{summary}</p>', entry)
+                self.assertLess(entry.index(f'<p class="entry-summary">{summary}</p>'), entry.index('<ul class="result-panels">'))
+            css = (ROOT / "site/style.css").read_text(encoding="utf-8")
+            self.assertRegex(css, r"\.entry-summary\s*\{\s*display:\s*none;")
+            self.assertRegex(css, r"@media\s*\(max-width:\s*719px\)\s*\{\s*\.entry-summary\s*\{\s*display:\s*block;")
 
     def test_media_cli_copies_without_overwriting(self):
         with tempfile.TemporaryDirectory() as temporary:

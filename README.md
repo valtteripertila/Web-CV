@@ -112,6 +112,7 @@ The following JSON snippets are README-only illustrations with invented example 
   "team": {"name": "SAMPLE team", "size": 0},
   "role": {"en": "SAMPLE role", "fi": "SAMPLE tehtävä"},
   "result": {"en": "", "fi": ""},
+  "summary": {"en": "SAMPLE mobile summary", "fi": "SAMPLE mobiiliyhteenveto"},
   "project": {
     "title": {"en": "SAMPLE build", "fi": "SAMPLE toteutus"},
     "description": {"en": "SAMPLE description", "fi": "SAMPLE kuvaus"},
@@ -132,6 +133,7 @@ The following JSON snippets are README-only illustrations with invented example 
   "title": {"en": "SAMPLE project", "fi": "SAMPLE projekti"},
   "role": {"en": "", "fi": ""},
   "description": {"en": "SAMPLE description", "fi": "SAMPLE kuvaus"},
+  "summary": {"en": "SAMPLE mobile summary", "fi": "SAMPLE mobiiliyhteenveto"},
   "tags": [{"en": "SAMPLE tag", "fi": "SAMPLE tunniste"}],
   "links": {"demo": "", "code": "", "commits": "", "writeup": ""},
   "media": [],
@@ -141,7 +143,9 @@ The following JSON snippets are README-only illustrations with invented example 
 
 Project titles and individual tags accept either a string (used in both languages) or an `{ "en": "...", "fi": "..." }` object. `links.commits` and `links.commits_other` are optional; when present, they render after the demo and repository links. Each link may be a URL string or an object `{ "url": "...", "label": { "en": "...", "fi": "..." } }` for a localized label override. `add.py` prompts for optional bilingual link labels; leave both blank to use the shared default labels.
 
-Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a closed-by-default native disclosure, and the print page omits it.
+Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a native disclosure that starts closed below 720px and stays open at wider sizes, and the print page omits it.
+
+Hackathon and personal-project entries may also include an optional top-level `summary` object with short `en` and `fi` strings. `add.py hackathon` and `add.py project` offer an optional prompt for it. The summary appears above awards on screens narrower than 720px only; it is not shown on wider screens or the print page. Timeline `details.mobile-fold` elements include the `open` attribute for no-JavaScript access; the site script closes them below 720px and keeps them open at wider sizes and when printing.
 
 Each language file may include `profile.ai_use` with localized `title` and `text` strings. The title and statement render as a full-width card on the home page and as a profile section on the print page; the statement is also included in `site/llms.txt`.
 

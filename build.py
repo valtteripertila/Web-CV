@@ -319,6 +319,10 @@ def validate_timeline(entries, errors, site_root=SITE):
                 if kind not in ("hackathon", "project", "role"):
                         errors.append(f"timeline.json entry {number} field type: must be hackathon, project or role")
                         continue
+                if "summary" in item:
+                        if kind not in ("hackathon", "project"):
+                                errors.append(f"timeline.json entry {number} field summary: supported only for hackathon/project entries")
+                        validate_bilingual(item["summary"], "timeline.json", number, "summary", errors)
                 if "relevance" in item and item.get("relevance") not in ("tech", "other"):
                         errors.append(f"timeline.json entry {number} field relevance: must be tech or other")
                 if "contribution" in item:
