@@ -426,8 +426,10 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
                 printed = print_path.read_text(encoding="utf-8")
-                print_count_sentence = ("Authored 20 of the team's 205 commits (11 under my GitHub account, 9 under a second author name)." if lang == "en" else "Tein 20 tiimin 205 commitista (11 GitHub-tililläni, 9 toisella tekijänimellä).")
+                print_count_sentence = ("Authored 20 of the team's 205 commits on 13–14 November 2026." if lang == "en" else "Tein 20 tiimin 205 commitista 13.–14.11.2026.")
                 self.assertIn(print_count_sentence, html.unescape(printed))
+                self.assertEqual(1, html.unescape(printed).count(print_count_sentence))
+                self.assertNotIn("under a second author name", html.unescape(printed))
                 self.assertIn("all my commits (20)" if lang == "en" else "kaikki commitini (20)", printed)
                 self.assertNotIn("commits under another name", printed)
                 self.assertIn(ai_text, home)
@@ -474,6 +476,22 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([], check.visible_underscore_key_check())
         self.assertEqual([], check.english_spelling_check())
         self.assertEqual([], check.external_resource_check())
+
+    def test_print_bullets_and_project_descriptions_end_with_full_stops(self):
+        for path in (ROOT / "site/cv-print/index.html", ROOT / "site/fi/cv-print/index.html"):
+            with self.subTest(path=path):
+                printed = path.read_text(encoding="utf-8")
+                bullets = re.findall(r"<li(?:\s[^>]*)?>(.*?)</li>", printed, re.DOTALL)
+                self.assertTrue(bullets)
+                for bullet in bullets:
+                    text = html.unescape(re.sub(r"<[^>]+>", "", bullet)).strip()
+                    self.assertTrue(text.endswith("."), f"Print bullet lacks a full stop: {text}")
+                projects = re.findall(r'<article class="print-project">(.*?)</article>', printed, re.DOTALL)
+                for project in projects:
+                    descriptions = re.findall(r"<p>(.*?)</p>", project, re.DOTALL)
+                    for description in descriptions:
+                        text = html.unescape(re.sub(r"<[^>]+>", "", description)).strip()
+                        self.assertTrue(text.endswith("."), f"Print project description lacks a full stop: {text}")
 
     def test_exact_content_rewrite_rendered_in_site_print_and_llms(self):
         languages = {lang: json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fi")}

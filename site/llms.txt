@@ -39,7 +39,7 @@ Kitchen assistant (work-experience placement) · Ravintola Madison (Sep 2021 –
 - Kept the restaurant clean
 Summer worker · Forward Forever (Aug 2021)
 - Built a mobile application with Microsoft Power Platform to track work hours and activity.
-- Tested coding instructions and reported back; they were later sent to a school for teaching coding
+- Tested coding instructions and reported back; they were later sent to a school for teaching coding.
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
@@ -82,7 +82,7 @@ Keittiöapulainen (TET-harjoittelu) · Ravintola Madison (09/2021 – 10/2021)
 - Ravintolan puhtaanapito
 Kesätyöntekijä · Forward Forever (08/2021)
 - Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.
-- Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen
+- Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen.
 - [FI CV](https://cv.valtteri-pertila.workers.dev/fi/)
 - [Sivuston rakenne](https://cv.valtteri-pertila.workers.dev/fi/sivuston-rakenne/)
 - [Muutosloki](https://cv.valtteri-pertila.workers.dev/fi/muutosloki/)

@@ -487,6 +487,10 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
 
 
 def print_body(lang, shared, text, timeline):
+    def sentence_end(value):
+        value = str(value).strip()
+        return value if value.endswith(".") else value + "."
+
     ui = text["ui"]
     availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
     status = {row.get("key", ""): row.get("value", "") for row in text.get("hero", {}).get("status", [])}
@@ -501,13 +505,13 @@ def print_body(lang, shared, text, timeline):
     for item in text.get("education", []):
         parts = [item.get(key, "") for key in ("degree", "school", "years") if filled(item.get(key))]
         if parts:
-            education.append(" · ".join(parts))
+            education.append(sentence_end(" · ".join(parts)))
     skill_groups = []
     for group in text.get("skills", []):
         labels = [item.get("label", "") if isinstance(item, dict) else item for item in group.get("items", [])]
         labels = [label for label in labels if filled(label)]
         if labels:
-            skill_groups.append(f'<li><strong>{esc(group.get("group", ""))}:</strong> {esc(", ".join(labels))}</li>')
+            skill_groups.append(f'<li><strong>{esc(group.get("group", ""))}:</strong> {esc(sentence_end(", ".join(labels)))}</li>')
     projects = []
     visible = [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") in ("hackathon", "project")]
     for _, item in sorted(visible, key=timeline_sort_key, reverse=True):
@@ -555,7 +559,7 @@ def print_body(lang, shared, text, timeline):
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
         links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
-        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(summary)}</p>{role_html}{contribution_note_html}{result_html}{links_html}</article>')
+        projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(sentence_end(summary))}</p>{role_html}{contribution_note_html}{result_html}{links_html}</article>')
     roles = [item for _, item in sorted(
         [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") == "role"],
         key=timeline_sort_key, reverse=True)]
@@ -579,7 +583,7 @@ def print_body(lang, shared, text, timeline):
         role_points = role.get("points", {}).get(lang, [])
         if role.get("id") in {"forward-forever", "art-zenter-academy"}:
             role_points = role_points[:2]
-        bullets = f'<ul>{"".join(f"<li>{esc(point)}</li>" for point in role_points)}</ul>' if role_points else ""
+        bullets = f'<ul>{"".join(f"<li>{esc(sentence_end(point))}</li>" for point in role_points)}</ul>' if role_points else ""
         role_cards.append(f'<div class="print-role-compact"><p><strong>{esc(role_label)}</strong> · {esc(role_date)}</p>{bullets}</div>')
     role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2>{"".join(role_cards)}</section>' if role_cards else ""
     ai_use = text.get("profile", {}).get("ai_use", {})
