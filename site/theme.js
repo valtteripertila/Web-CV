@@ -42,18 +42,7 @@
   try {
     document.addEventListener("DOMContentLoaded", function () {
       var folds = Array.prototype.slice.call(document.querySelectorAll("details.mobile-fold"));
-      var breakpoint = window.matchMedia("(max-width: 719px)");
-      var compact = breakpoint.matches || window.innerWidth < 720;
-      function updateFolds() {
-        var next = breakpoint.matches || window.innerWidth < 720;
-        if (next === compact) return;
-        compact = next;
-        folds.forEach(function (fold) { fold.open = !compact; });
-      }
-      folds.forEach(function (fold) { fold.open = !compact; });
-      if (breakpoint.addEventListener) breakpoint.addEventListener("change", updateFolds);
-      else breakpoint.addListener(updateFolds);
-      window.addEventListener("resize", updateFolds);
+      folds.forEach(function (fold) { fold.open = false; });
       window.addEventListener("beforeprint", function () { folds.forEach(function (fold) { fold.open = true; }); });
     });
   } catch (ignore) {}

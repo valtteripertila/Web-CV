@@ -408,7 +408,7 @@ class BuildTests(unittest.TestCase):
                 junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
                 self.assertIsNotNone(junction_match)
                 junction = junction_match.group(0)
-                details = re.findall(r'<details class="mobile-fold contribution-details" open>.*?</details>', junction, re.DOTALL)
+                details = re.findall(r'<details class="mobile-fold contribution-details">.*?</details>', junction, re.DOTALL)
                 self.assertEqual(1, len(details))
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(1, html.unescape(details[0]).count(contribution_summaries[lang]))
@@ -672,12 +672,15 @@ class BuildTests(unittest.TestCase):
                 audit = MobileFoldAudit()
                 audit.feed(path.read_text(encoding="utf-8"))
                 self.assertGreaterEqual(len(audit.details), 4)
-                self.assertTrue(all(is_open for is_open, _ in audit.details))
+                self.assertTrue(all(not is_open for is_open, _ in audit.details))
                 self.assertEqual([], audit.code_without_fold)
                 self.assertFalse(audit.role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
                 self.assertIn(labels[1], audit.summaries)
                 self.assertEqual(1, sum(is_contribution for _, is_contribution in audit.details))
+                theme = (ROOT / "site/theme.js").read_text(encoding="utf-8")
+                self.assertIn('folds.forEach(function (fold) { fold.open = false; });', theme)
+                self.assertIn('window.addEventListener("beforeprint"', theme)
 
     def test_media_cli_copies_without_overwriting(self):
         with tempfile.TemporaryDirectory() as temporary:
