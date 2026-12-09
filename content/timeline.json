@@ -50,7 +50,7 @@
       "links": {
         "demo": "https://noise-radar.srv2159172.hstgr.cloud",
         "code": "https://github.com/JustinasLa/gemini-4-braincells",
-        "commits": "https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+author-name%3AValtteri+merge%3Afalse&type=commits",
+        "commits": "https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits",
         "commits_label": {
           "en": "all my commits (20)",
           "fi": "kaikki commitini (20)"
@@ -178,7 +178,7 @@
       },
       "fi": {
         "heading": "Oma panokseni",
-        "note": "Tein 20 tiimin 205 commitista 13.–14. marraskuuta 2026.",
+        "note": "Tein 20 tiimin 205 commitista 13.–14.11.2026.",
         "print_note": "Tein 20 tiimin 205 commitista (11 GitHub-tililläni, 9 toisella tekijänimellä).",
         "items": [
           {

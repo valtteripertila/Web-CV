@@ -57,7 +57,7 @@ Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.
 - Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.
 - Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.
-Tein 20 tiimin 205 commitista 13.–14. marraskuuta 2026.
+Tein 20 tiimin 205 commitista 13.–14.11.2026.
 Commit-haku tekijänimellä; GitHubin tilisuodatin näyttää näistä vain 11, koska 9 on tehty toisella tekijänimellä.
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti.
 Roolini:
@@ -90,6 +90,6 @@ Kesätyöntekijä · Forward Forever (08/2021)
 - LinkedIn: https://www.linkedin.com/in/valtteri-pertil%C3%A4-43729b434/
 
 ## Projects
-- Junction 2026 — https://noise-radar.srv2159172.hstgr.cloud, https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+author-name%3AValtteri+merge%3Afalse&type=commits
+- Junction 2026 — https://noise-radar.srv2159172.hstgr.cloud, https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
 - This CV site — [Live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
 - AaltoAI Hackathon: Data Sovereignty & Responsible AI — https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026, https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026/commits?author=valtteripertila
