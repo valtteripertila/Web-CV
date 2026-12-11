@@ -221,7 +221,7 @@ def mobile_fold(content, summary, cls=""):
     if not content:
         return ""
     class_attr = f" {cls}" if cls else ""
-    return f'<details class="mobile-fold{class_attr}"><summary>{esc(summary)}</summary>{content}</details>'
+    return f'<details class="mobile-fold{class_attr}" open><summary>{esc(summary)}</summary>{content}</details>'
 
 
 def display_date(item, lang):
@@ -389,6 +389,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             role=item.get("role",{}).get(lang,"")
             role_lines=[line.strip() for line in role.splitlines() if line.strip()]
             role_html=(f'<section class="hackathon-role"><h4>{esc(ui["fieldLabels"]["my_role"])}</h4><ul>{"".join(f"<li>{esc(line)}</li>" for line in role_lines)}</ul></section>' if len(role_lines)>1 else "")
+            if role_html and item.get("summary"):
+                role_html=mobile_fold(role_html,ui["fieldLabels"]["my_role"])
             resultval=item.get("result",{}).get(lang,"")
             result_lines=[line.strip() for line in resultval.splitlines() if line.strip()] if isinstance(resultval,str) else []
             proofs=p.get("proofs",[])

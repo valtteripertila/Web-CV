@@ -68,6 +68,9 @@ class MobileFoldAudit(html.parser.HTMLParser):
         self.stack = []
         self.code_without_fold = []
         self.role_inside_fold = False
+        self.role_count = 0
+        self.folded_role_count = 0
+        self.project_role_inside_fold = False
         self.summaries = []
         self.in_summary = 0
 
@@ -85,8 +88,13 @@ class MobileFoldAudit(html.parser.HTMLParser):
             if not any(is_fold for parent_tag, is_fold in self.stack if parent_tag == "details"):
                 self.code_without_fold.append(classes)
         elif tag == "section" and "hackathon-role" in classes:
+            self.role_count += 1
             if any(is_fold for parent_tag, is_fold in self.stack if parent_tag == "details"):
                 self.role_inside_fold = True
+                self.folded_role_count += 1
+        elif tag == "p" and "project-role" in classes:
+            if any(is_fold for parent_tag, is_fold in self.stack if parent_tag == "details"):
+                self.project_role_inside_fold = True
 
     def handle_endtag(self, tag):
         if tag == "summary" and self.in_summary:
@@ -427,7 +435,7 @@ class BuildTests(unittest.TestCase):
                 junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
                 self.assertIsNotNone(junction_match)
                 junction = junction_match.group(0)
-                details = re.findall(r'<details class="mobile-fold contribution-details">.*?</details>', junction, re.DOTALL)
+                details = re.findall(r'<details class="mobile-fold contribution-details" open>.*?</details>', junction, re.DOTALL)
                 self.assertEqual(1, len(details))
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(1, html.unescape(details[0]).count(contribution_summaries[lang]))
@@ -698,7 +706,7 @@ class BuildTests(unittest.TestCase):
             self.assertEqual("SAMPLE event",item["event"])
             self.assertEqual("SAMPLE build",item["project"]["title"])
 
-    def test_mobile_fold_markup_wraps_panels_and_keeps_role_visible(self):
+    def test_mobile_fold_markup_wraps_selected_roles_and_panels(self):
         expected = {
             "en": ("Details", "Contribution: 20 of 205 commits"),
             "fi": ("Tiedot", "Panokseni: 20 tiimin 205 commitista"),
@@ -709,15 +717,19 @@ class BuildTests(unittest.TestCase):
                 audit = MobileFoldAudit()
                 audit.feed(path.read_text(encoding="utf-8"))
                 self.assertGreaterEqual(len(audit.details), 4)
-                self.assertTrue(all(not is_open for is_open, _ in audit.details))
+                self.assertTrue(all(is_open for is_open, _ in audit.details))
                 self.assertEqual([], audit.code_without_fold)
-                self.assertFalse(audit.role_inside_fold)
+                self.assertEqual(2, audit.role_count)
+                self.assertEqual(2, audit.folded_role_count)
+                self.assertTrue(audit.role_inside_fold)
+                self.assertFalse(audit.project_role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
                 self.assertIn(labels[1], audit.summaries)
                 self.assertEqual(1, sum(is_contribution for _, is_contribution in audit.details))
                 theme = (ROOT / "site/theme.js").read_text(encoding="utf-8")
-                self.assertNotIn('window.matchMedia("(max-width: 719px)")', theme)
-                self.assertNotIn('fold.open = !media.matches', theme)
+                self.assertIn('window.matchMedia("(max-width: 719px)")', theme)
+                self.assertIn('fold.open = !media.matches', theme)
+                self.assertIn('media.addEventListener("change", syncFolds)', theme)
                 self.assertIn('window.addEventListener("beforeprint"', theme)
 
     def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
