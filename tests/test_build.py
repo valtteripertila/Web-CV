@@ -287,6 +287,25 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([],check.seo_description_check())
         self.assertEqual([],check.og_lock_check())
 
+    def test_hero_results_are_list_items_without_inter_item_separators(self):
+        for lang in ("en", "fi"):
+            text = json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8"))
+            timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+            rendered = sitebuilder.home_sections(lang, {}, text, timeline, text["ui"])
+            match = re.search(r'<ul class="hero-results">(.*?)</ul>', rendered, re.DOTALL)
+            self.assertIsNotNone(match)
+            items = match.group(1)
+            self.assertEqual(3, items.count('<li class="hero-result">'))
+            self.assertNotIn(" · ", items)
+            self.assertNotIn('aria-hidden="true"> · ', items)
+
+            junction = re.search(r'<article id="junction-2026".*?</article>', rendered, re.DOTALL).group(0)
+            self.assertNotIn(" · ", re.search(r'<p class="project-team">.*?</p>', junction).group(0))
+            self.assertIn("<span>Team:", junction if lang == "en" else junction.replace("Tiimi:", "Team:"))
+            printed = sitebuilder.print_body(lang, {}, text, timeline)
+            for link_list in re.findall(r'<div class="print-links">(.*?)</div>', printed, re.DOTALL):
+                self.assertNotIn(" · ", link_list)
+
     def test_print_cv_routes_include_localized_noindex_content_and_menu_links(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
@@ -361,8 +380,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([],errors)
         en_html=sitebuilder.home_sections("en",{},en,[trace],en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,[trace],fi["ui"])
-        self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Team: 5 people</p><p class=\"project-subtitle\">AI-powered continuous behavioral biometrics</p>",en_html)
-        self.assertIn("<h4>tRACE</h4><p class=\"project-team\">Tiimi: 5 henkilöä</p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
+        self.assertIn("<h4>tRACE</h4><p class=\"project-team\"><span>Team: 5 people</span></p><p class=\"project-subtitle\">AI-powered continuous behavioral biometrics</p>",en_html)
+        self.assertIn("<h4>tRACE</h4><p class=\"project-team\"><span>Tiimi: 5 henkilöä</span></p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
         self.assertIn("This is a prototype, not validated.",html.unescape(en_html))
         self.assertIn("Prototyyppiä ei ole validoitu.",html.unescape(fi_html))
         self.assertNotIn("10,000",en_html + fi_html)
@@ -443,13 +462,13 @@ class BuildTests(unittest.TestCase):
                 self.assertLess(printed.index('id="print-experience"'), printed.index('id="print-education"'))
                 printed_text = html.unescape(printed)
                 if lang == "en":
-                    self.assertIn("Summer worker · Forward Forever</strong> · Aug 2021", printed_text)
+                    self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>", printed_text)
                     self.assertIn("Built a mobile application with Microsoft Power Platform to track work hours and activity.", printed_text)
-                    self.assertIn("Kali Majapahit Instructor (martial arts), junior class, Art Zenter Academy</strong> · Jan 2024 – present", printed_text)
+                    self.assertIn("Kali Majapahit Instructor (martial arts), junior class</strong> <span>Art Zenter Academy</span> <span>Jan 2024 – present</span>", printed_text)
                 else:
-                    self.assertIn("Kesätyöntekijä · Forward Forever</strong> · 08/2021", printed_text)
+                    self.assertIn("Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", printed_text)
                     self.assertIn("Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", printed_text)
-                    self.assertIn("Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä, Art Zenter Academy</strong> · tammikuu 2024 – nyt", printed_text)
+                    self.assertIn("Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä</strong> <span>Art Zenter Academy</span> <span>tammikuu 2024 – nyt</span>", printed_text)
                 self.assertLess(printed.index('id="print-skills"'), printed.index('id="print-profile"'))
                 self.assertNotIn("Hybridiarena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
@@ -531,7 +550,7 @@ class BuildTests(unittest.TestCase):
                     self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
                 self.assertIn(exact[lang]["forward"], html.unescape(home))
                 self.assertIn(exact[lang]["forward"], (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
-                self.assertIn("Summer worker · Forward Forever</strong> · Aug 2021" if lang == "en" else "Kesätyöntekijä · Forward Forever</strong> · 08/2021", html.unescape(printed))
+                self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>" if lang == "en" else "Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", html.unescape(printed))
                 self.assertIn("Python (university, high school)" if lang == "en" else "Python (yliopisto, lukio)", home + printed)
                 self.assertIn("Scala (university)" if lang == "en" else "Scala (yliopisto)", home + printed)
                 intro = "Based in Espoo. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."

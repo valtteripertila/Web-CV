@@ -570,11 +570,27 @@ def print_cv_check():
         if '<meta name="robots" content="noindex">' not in document:
             errors.append(f"{path.relative_to(SITE)}: missing noindex")
         required = [shared["name"], data["hero"]["status"][-1]["value"]]
-        required.extend(" · ".join(item.get(key, "") for key in ("degree", "school", "years") if item.get(key)) for item in data.get("education", []))
         required.extend(skill.get("label", "") if isinstance(skill, dict) else skill for group in data.get("skills", []) for skill in group.get("items", []))
         for value in required:
             if value and value not in document:
                 errors.append(f"{path.relative_to(SITE)}: missing content {value}")
+        education_blocks = re.findall(r'<li class="print-education-item">(.*?)</li>', document, re.DOTALL)
+        expected_education = [
+            [item.get(key, "") for key in ("degree", "school", "years") if item.get(key)]
+            for item in data.get("education", [])
+        ]
+        if len(education_blocks) != len(expected_education):
+            errors.append(f"{path.relative_to(SITE)}: print education entries do not match source")
+        for index, parts in enumerate(expected_education):
+            if index < len(education_blocks):
+                block = education_blocks[index]
+                cursor = 0
+                for value in parts:
+                    position = block.find(value, cursor)
+                    if position < 0:
+                        errors.append(f"{path.relative_to(SITE)}: missing education content {value}")
+                        break
+                    cursor = position + len(value)
     return errors
 
 

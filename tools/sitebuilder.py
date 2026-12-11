@@ -199,6 +199,9 @@ def code_panel(lines, cls="", ui=None):
     rows = []
     for key, vals in lines:
         label = (ui or {}).get("fieldLabels", {}).get(key, str(key).replace("_", " "))
+        parts = str(label).split(" · ")
+        label_html = (f'<span class="code-label-parts">{"".join(f"<span>{esc(part)}</span>" for part in parts)}</span>'
+                      if len(parts) > 1 else esc(label))
         if isinstance(vals, list):
             items = []
             for value in vals:
@@ -208,9 +211,9 @@ def code_panel(lines, cls="", ui=None):
                     items.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
                 else:
                     items.append(f"<li>{esc(value.get('label', '') if isinstance(value, dict) else value)}</li>")
-            rows.append(f'<div class="code-line"><dt>{esc(label)}</dt><dd class="array"><ul>{"".join(items)}</ul></dd></div>')
+            rows.append(f'<div class="code-line"><dt>{label_html}</dt><dd class="array"><ul>{"".join(items)}</ul></dd></div>')
         else:
-            rows.append(f'<div class="code-line"><dt>{esc(label)}</dt><dd>{esc(vals)}</dd></div>')
+            rows.append(f'<div class="code-line"><dt>{label_html}</dt><dd>{esc(vals)}</dd></div>')
     return f'<div class="code {cls}"><dl>{"".join(rows)}</dl></div>'
 
 
@@ -310,9 +313,9 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             contact_links.append(f'<a href="{esc(url)}" rel="noopener noreferrer">{esc(label)}<span aria-hidden="true"> ↗</span></a>')
     contact_link_html = f'<div class="intro-contact-links">{"".join(contact_links)}</div>' if contact_links else ""
     result_items = result_summary(entries, lang)
-    result_html = '<p class="hero-results">' + '<span aria-hidden="true"> · </span>'.join(
-        f'<span class="hero-result"><span class="result-word">{esc(word)}</span> <span class="result-label">{esc(label)}</span></span>'
-        for word, label in result_items) + '</p>' if result_items else ""
+    result_html = '<ul class="hero-results">' + "".join(
+        f'<li class="hero-result"><span class="result-word">{esc(word)}</span> <span class="result-label">{esc(label).replace(" · ", "&#160;·&#160;")}</span></li>'
+        for word, label in result_items) + '</ul>' if result_items else ""
     result.append(f'<section class="intro"><div class="hero"><h1>{esc(shared.get("name", ""))}</h1><p class="headline">{esc(text.get("headline", ""))}</p><p class="intro-facts">{intro_facts}</p>{result_html}</div><div class="contact"><p class="availability">{availability_html}</p>{email_cta}{contact_link_html}</div></section>')
     kinds = [k for k in ("hackathon", "project", "role") if any(x.get("type")==k for x in entries)]
     filters = ""
@@ -367,7 +370,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             points=item.get("points",{}).get(lang,[]); role=item.get("role",{}).get(lang,"")
             note=item.get("note",{}).get(lang,"") if isinstance(item.get("note"),dict) else ""
             note_html=f'<p class="role-note">{esc(note)}</p>' if note else ""
-            content=f'<span class="entry-kind">{esc(ui["role"])} · {esc(item.get("employer",""))}</span><h3>{esc(role)}</h3>{note_html}{"<ul>"+"".join(f"<li>{esc(p)}</li>" for p in points)+"</ul>" if points else ""}'
+            content=f'<span class="entry-kind"><span>{esc(ui["role"])}</span> <span>{esc(item.get("employer",""))}</span></span><h3>{esc(role)}</h3>{note_html}{"<ul>"+"".join(f"<li>{esc(p)}</li>" for p in points)+"</ul>" if points else ""}'
             end_value=item.get("end","")
             if end_value:
                 end=display_date({"date":end_value},lang)
@@ -397,7 +400,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                     href=("../" if lang=="fi" else "")+proof.get("file","")
                     label=localized_text(proof.get("label",{}),lang)
                     if label: proof_html=f'<a class="result-proof" href="{esc(href)}">{esc(label)}</a>'
-                result_items.append("<li class=\"result-panel\">"+esc(line)+proof_html+"</li>")
+                result_items.append('<li class="result-panel">'+esc(line).replace(" · ", "&#160;·&#160;")+proof_html+"</li>")
             result_items="".join(result_items)
             results_html=f'<ul class="result-panels">{result_items}</ul>' if result_lines else ""
             mobile_summary=localized_text(item.get("summary", ""),lang)
@@ -428,9 +431,11 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
             what_built=("SAMPLE // "+esc(ui["whatBuilt"][7:])) if sample and ui["whatBuilt"].startswith("SAMPLE ") else "// "+esc(ui["whatBuilt"])
             team_parts=[]
-            if team_name: team_parts.append(team_name)
-            if size: team_parts.append(ui["teamSize"].format(count=size))
-            team_html=f'<p class="project-team">{esc(ui["teamLabel"])}: {esc(" · ".join(team_parts))}</p>' if team_parts else ""
+            if team_name: team_parts.append(f'{ui["teamLabel"]}: {team_name}')
+            if size:
+                size_label=ui["teamSize"].format(count=size)
+                team_parts.append(size_label if team_name else f'{ui["teamLabel"]}: {size_label}')
+            team_html=f'<p class="project-team">{" ".join(f"<span>{esc(part)}</span>" for part in team_parts)}</p>' if team_parts else ""
             content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{summary_html}{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{mobile_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
@@ -471,10 +476,11 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
     if tool_groups:
         for group, values in tool_groups:
             profile_cards.append(f'<article class="profile-card"><h3>{esc(group.get("group", ""))}</h3>{profile_items(values)}</article>')
-    education = [" · ".join(str(x.get(k, "")) for k in ("degree", "school", "years") if filled(x.get(k))) for x in text.get("education", [])]
+    education_parts = [[str(x.get(k, "")) for k in ("degree", "school", "years") if filled(x.get(k))] for x in text.get("education", [])]
     certs = [value for value in text.get("certifications", []) if filled(value)]
     langs = [value for value in text.get("languages", []) if filled(value)]
-    education_content = f'<div class="profile-subgroup"><h4>{esc(ui["printEducation"])}</h4>{profile_items(education)}</div>' if any(education) else ""
+    education_items = "".join(f'<li class="education-parts">{" ".join(f"<span>{esc(part)}</span>" for part in parts)}</li>' for parts in education_parts if parts)
+    education_content = f'<div class="profile-subgroup"><h4>{esc(ui["printEducation"])}</h4><ul>{education_items}</ul></div>' if education_items else ""
     cert_content = f'<div class="profile-subgroup"><h4>{esc(ui["fieldLabels"]["certifications"])}</h4>{profile_items(certs)}</div>' if certs else ""
     language_content = f'<div class="profile-subgroup"><h4>{esc(ui["fieldLabels"]["spoken"])}</h4>{profile_items(langs)}</div>' if langs else ""
     if education_content or cert_content or language_content:
@@ -497,6 +503,8 @@ def print_body(lang, shared, text, timeline):
 
     ui = text["ui"]
     availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
+    availability_parts = availability.split(" · ", 1)
+    availability_html = " ".join(f'<span>{esc(part)}</span>' for part in availability_parts if filled(part))
     status = {row.get("key", ""): row.get("value", "") for row in text.get("hero", {}).get("status", [])}
     location, looking_for = status.get("location", ""), status.get("looking_for", "")
     intro_facts = (f"Based in {location}. Looking for {looking_for}." if lang == "en"
@@ -504,12 +512,13 @@ def print_body(lang, shared, text, timeline):
     intro_html = f'<p class="print-headline">{esc(text.get("headline", ""))}</p><p class="print-intro-facts">{esc(intro_facts)}</p>'
     contact = [link("mailto:" + shared.get("email", ""), shared.get("email", ""))]
     contact.extend(filter(None, (link(shared.get("github"), ui["github"]), link(shared.get("linkedin"), ui["linkedin"]))))
-    contact_html = " · ".join(value for value in contact if value)
+    contact_html = " ".join(value for value in contact if value)
     education = []
     for item in text.get("education", []):
         parts = [item.get(key, "") for key in ("degree", "school", "years") if filled(item.get(key))]
         if parts:
-            education.append(sentence_end(" · ".join(parts)))
+            education.append(parts)
+    education_html = "".join(f'<li class="print-education-item">{" ".join(f"<span>{esc(sentence_end(part) if index == len(parts) - 1 else part)}</span>" for index, part in enumerate(parts))}</li>' for parts in education)
     skill_groups = []
     for group in text.get("skills", []):
         labels = [item.get("label", "") if isinstance(item, dict) else item for item in group.get("items", [])]
@@ -534,7 +543,7 @@ def print_body(lang, shared, text, timeline):
         if is_hackathon:
             where = item.get("where", {}).get(lang, "")
             what = item.get("what", {}).get(lang, "")
-            event_html = (f'<p class="print-event">{esc(item.get("event", ""))} · {esc(display_date(item, lang))} · {esc(where)}</p>'
+            event_html = (f'<p class="print-event"><span>{esc(item.get("event", ""))}</span> <span>{esc(display_date(item, lang))}</span> <span>{esc(where)}</span></p>'
                           f'<p class="print-event-details">{esc(what)}</p>')
         role_text = item.get("role", {}).get(lang, "")
         role_lines = [line.strip() for line in role_text.splitlines() if line.strip()]
@@ -552,17 +561,17 @@ def print_body(lang, shared, text, timeline):
         for result_line in result_lines:
             proof = next((row for row in proofs if localized_text(row.get("result", {}), lang) == result_line), None)
             proof_link = link(proof_prefix + proof.get("file", ""), localized_text(proof.get("label", {}), lang)) if proof else ""
-            result_items.append(f'<p class="print-result"><strong>{esc(result_line)}</strong> {proof_link}</p>')
+            result_items.append(f'<p class="print-result"><strong>{esc(result_line).replace(" · ", "&#160;·&#160;")}</strong> {proof_link}</p>')
         result_html = "".join(result_items)
         project_urls = project.get("links", {})
-        project_links = " · ".join(filter(None, (
+        project_links = " ".join(filter(None, (
             link(project_urls.get("demo"), ui["demo"], lang),
             link(project_urls.get("code"), ui["repo"], lang),
             link(project_urls.get("commits"), localized_text(project_urls.get("commits_label", {}), lang) or ui["myCommits"], lang),
             link(project_urls.get("commits_other"), ui["otherCommits"], lang),
             link(project_urls.get("writeup"), ui["writeup"], lang)
         )))
-        links_html = f'<p class="print-links">{project_links}</p>' if project_links else ""
+        links_html = f'<div class="print-links">{project_links}</div>' if project_links else ""
         projects.append(f'<article class="print-project"><h3>{esc(title)}</h3>{event_html}<p>{esc(sentence_end(summary))}</p>{role_html}{contribution_note_html}{result_html}{links_html}</article>')
     roles = [item for _, item in sorted(
         [(index, item) for index, item in visible_timeline_items(timeline) if item.get("type") == "role"],
@@ -577,10 +586,10 @@ def print_body(lang, shared, text, timeline):
             role_date += " – " + ui["present"]
         role_title = localized_text(role.get("role", {}), lang)
         employer = role.get("employer", "")
-        role_label = f"{role_title} · {employer}"
+        role_label = role_title
         if role.get("id") == "art-zenter-academy":
-            role_label = ("Kali Majapahit Instructor (martial arts), junior class, Art Zenter Academy"
-                          if lang == "en" else "Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä, Art Zenter Academy")
+            role_label = ("Kali Majapahit Instructor (martial arts), junior class"
+                          if lang == "en" else "Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä")
             role_date = "Jan 2024 – present" if lang == "en" else "tammikuu 2024 – nyt"
         if role.get("id") == "forward-forever" and lang == "en":
             role_date = "Aug 2021"
@@ -588,16 +597,16 @@ def print_body(lang, shared, text, timeline):
         if role.get("id") in {"forward-forever", "art-zenter-academy"}:
             role_points = role_points[:2]
         bullets = f'<ul>{"".join(f"<li>{esc(sentence_end(point))}</li>" for point in role_points)}</ul>' if role_points else ""
-        role_cards.append(f'<div class="print-role-compact"><p><strong>{esc(role_label)}</strong> · {esc(role_date)}</p>{bullets}</div>')
+        role_cards.append(f'<div class="print-role-compact"><p class="print-role-heading"><strong>{esc(role_label)}</strong> <span>{esc(employer)}</span> <span>{esc(role_date)}</span></p>{bullets}</div>')
     role_html = f'<section class="print-section" id="print-experience"><h2>{esc(ui["printExperience"])}</h2>{"".join(role_cards)}</section>' if role_cards else ""
     ai_use = text.get("profile", {}).get("ai_use", {})
     ai_statement = ui["printAiStatement"]
     ai_profile = (f'<section class="print-section" id="print-profile"><h2>{esc(ai_use["title"])}</h2><p>{esc(ai_statement)}</p></section>'
                   if ai_use.get("title") and ai_statement else "")
-    return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1>{intro_html}<p class="print-contact">{contact_html}</p>'
-            f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {esc(availability)}</p></header>'
+    return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1>{intro_html}<div class="print-contact">{contact_html}</div>'
+            f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {availability_html}</p></header>'
             f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}'
-            f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{"".join(f"<li>{esc(item)}</li>" for item in education)}</ul></section>'
+            f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{education_html}</ul></section>'
             f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>{ai_profile}</div>')
 
 def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass, root, sample=False):
