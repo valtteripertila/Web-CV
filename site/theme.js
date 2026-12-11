@@ -42,11 +42,6 @@
   try {
     document.addEventListener("DOMContentLoaded", function () {
       var folds = Array.prototype.slice.call(document.querySelectorAll("details.mobile-fold"));
-      var media = window.matchMedia("(max-width: 719px)");
-      function syncFolds() { folds.forEach(function (fold) { fold.open = !media.matches; }); }
-      syncFolds();
-      if (media.addEventListener) media.addEventListener("change", syncFolds);
-      else media.addListener(syncFolds);
       window.addEventListener("beforeprint", function () { folds.forEach(function (fold) { fold.open = true; }); });
     });
   } catch (ignore) {}

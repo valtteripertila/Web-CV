@@ -218,7 +218,7 @@ def mobile_fold(content, summary, cls=""):
     if not content:
         return ""
     class_attr = f" {cls}" if cls else ""
-    return f'<details class="mobile-fold{class_attr}" open><summary>{esc(summary)}</summary>{content}</details>'
+    return f'<details class="mobile-fold{class_attr}"><summary>{esc(summary)}</summary>{content}</details>'
 
 
 def display_date(item, lang):
