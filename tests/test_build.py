@@ -723,8 +723,8 @@ class BuildTests(unittest.TestCase):
     def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
         expected = {
             "junction-2026": {
-                "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration.",
-                "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta.",
+                "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration, using AI coding agents.",
+                "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta tekoälykoodausagenteilla.",
             },
             "trace": {
                 "en": "Chose and cleaned the training datasets and added the mouse-movement and keystroke data.",
