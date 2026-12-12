@@ -13,16 +13,16 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 SITE = ROOT / "site"
 UI_KEYS = [
-        "skip", "contact", "present", "demo", "repo", "myCommits", "writeup", "github", "linkedin", "backToTop",
-        "themeToLight", "themeToDark", "themeLabelLight", "themeLabelDark", "meta_title", "meta_description", "notFoundTitle", "notFoundText",
-        "navNow", "navHome", "navHow", "navChangelog", "languageNav", "mainNav", "navMenu", "menuAbout",
-        "menuMore", "overview", "architecture", "contentModel", "automatedChecks", "constraints", "source",
-        "aiAssisted", "pageIntro", "contentDescriptions", "contentFile", "contentHolds", "cspLabel", "buildFacts",
-        "externalRequests", "siteBytes", "contrastPass", "contrastFail", "changelogIntro", "nowIntro", "updated",
-        "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
-        "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
-        "mobileFoldDetails", "mobileFoldContribution",
-        "project", "role", "teamSize", "proofSkill", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
+    "skip", "contact", "present", "demo", "repo", "myCommits", "writeup", "github", "linkedin", "backToTop",
+    "themeToLight", "themeToDark", "themeLabelLight", "themeLabelDark", "meta_title", "meta_description", "notFoundTitle", "notFoundText",
+    "navNow", "navHome", "navHow", "navChangelog", "languageNav", "mainNav", "navMenu", "menuAbout",
+    "menuMore", "overview", "architecture", "contentModel", "automatedChecks", "constraints", "source",
+    "aiAssisted", "pageIntro", "contentDescriptions", "contentFile", "contentHolds", "cspLabel", "buildFacts",
+    "externalRequests", "siteBytes", "contrastPass", "contrastFail", "changelogIntro", "nowIntro", "updated",
+    "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
+    "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
+    "mobileFoldDetails", "mobileFoldContribution",
+    "project", "role", "teamSize", "proofSkill", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
 ]
 
 
