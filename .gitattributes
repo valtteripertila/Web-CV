@@ -1,2 +1,9 @@
 * text=auto eol=lf
 *.pdf binary
+site/** linguist-generated=true
+site/proofs/** -linguist-generated
+site/img/** -linguist-generated
+site/style.css -linguist-generated
+site/theme.js -linguist-generated
+site/_headers -linguist-generated
+site/og*.png -linguist-generated
