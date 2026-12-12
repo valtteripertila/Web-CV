@@ -65,6 +65,7 @@ class MobileFoldAudit(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.details = []
+        self.secondary_details = []
         self.stack = []
         self.code_without_fold = []
         self.role_inside_fold = False
@@ -78,9 +79,11 @@ class MobileFoldAudit(html.parser.HTMLParser):
         data = dict(attrs)
         classes = set(data.get("class", "").split())
         if tag == "details":
-            is_fold = "mobile-fold" in classes
+            is_fold = bool(classes & {"mobile-fold", "fold-closed"})
             if is_fold:
-                self.details.append(("open" in data, "contribution-details" in classes))
+                self.details.append(("mobile-fold" in classes, "open" in data, "contribution-details" in classes))
+            if "fold-closed" in classes:
+                self.secondary_details.append(("open" in data, classes))
             self.stack.append((tag, is_fold))
         elif tag == "summary":
             self.in_summary += 1
@@ -365,7 +368,7 @@ class BuildTests(unittest.TestCase):
                 for item in challenge_entries:
                     article = re.search(rf'<article id="{re.escape(item["id"])}".*?</article>', document, re.DOTALL)
                     self.assertIsNotNone(article)
-                    self.assertIn('class="challenge-details"', article.group(0))
+                    self.assertIn('class="fold-closed challenge-details" open', article.group(0))
                 self.assertEqual(0, sitebuilder.count_external_resources(document))
 
     def test_evidence_skills_link_to_existing_timeline_anchors_with_localized_aria(self):
@@ -435,7 +438,7 @@ class BuildTests(unittest.TestCase):
                 junction_match = re.search(r'<article id="junction-2026".*?</article>', home, re.DOTALL)
                 self.assertIsNotNone(junction_match)
                 junction = junction_match.group(0)
-                details = re.findall(r'<details class="mobile-fold contribution-details" open>.*?</details>', junction, re.DOTALL)
+                details = re.findall(r'<details class="fold-closed contribution-details" open>.*?</details>', junction, re.DOTALL)
                 self.assertEqual(1, len(details))
                 self.assertIn(f'<summary>{contribution_summaries[lang]}</summary>', details[0])
                 self.assertEqual(1, html.unescape(details[0]).count(contribution_summaries[lang]))
@@ -720,7 +723,9 @@ class BuildTests(unittest.TestCase):
                 audit = MobileFoldAudit()
                 audit.feed(path.read_text(encoding="utf-8"))
                 self.assertGreaterEqual(len(audit.details), 4)
-                self.assertTrue(all(is_open for is_open, _ in audit.details))
+                self.assertTrue(all(is_open for is_mobile, is_open, _ in audit.details))
+                self.assertGreaterEqual(len(audit.secondary_details), 4)
+                self.assertTrue(all(is_open for is_open, _ in audit.secondary_details))
                 self.assertEqual([], audit.code_without_fold)
                 self.assertEqual(2, audit.role_count)
                 self.assertEqual(2, audit.folded_role_count)
@@ -728,12 +733,25 @@ class BuildTests(unittest.TestCase):
                 self.assertFalse(audit.project_role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
                 self.assertIn(labels[1], audit.summaries)
-                self.assertEqual(1, sum(is_contribution for _, is_contribution in audit.details))
+                self.assertEqual(1, sum(is_contribution for _, _, is_contribution in audit.details))
                 theme = (ROOT / "site/theme.js").read_text(encoding="utf-8")
                 self.assertIn('window.matchMedia("(max-width: 719px)")', theme)
                 self.assertIn('fold.open = !media.matches', theme)
-                self.assertIn('media.addEventListener("change", syncFolds)', theme)
+                self.assertIn('media.addEventListener("change", syncMobileFolds)', theme)
+                self.assertIn('fold.open = false', theme)
                 self.assertIn('window.addEventListener("beforeprint"', theme)
+                self.assertIn('window.addEventListener("afterprint"', theme)
+
+                timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+                for entry in timeline:
+                    entry_id = entry.get("id")
+                    if not entry_id:
+                        continue
+                    match = re.search(rf'<article id="{re.escape(entry_id)}".*?</article>', path.read_text(encoding="utf-8"), re.DOTALL)
+                    self.assertIsNotNone(match, entry_id)
+                    article = match.group(0)
+                    has_role_summary = bool(entry.get("summary"))
+                    self.assertEqual(has_role_summary, bool(re.search(r'<details class="mobile-fold" open><summary>(?:My role|Roolini)</summary>', article)), entry_id)
 
     def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
         expected = {

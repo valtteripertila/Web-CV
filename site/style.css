@@ -155,13 +155,13 @@ footer p { margin: 0; }
 .timeline-entry[data-kind="hackathon"] .entry-card h4 { font-size: 1.5rem; font-weight: 700; }
 .entry-card details { margin-top: var(--space-2); border-top: 1px solid var(--border); padding-top: var(--space-1); }
 .entry-card summary { color: var(--accent); cursor: pointer; font-weight: 600; }
-.entry-card details.mobile-fold:not(.contribution-details) { margin-top: 0; border-top: 0; padding-top: 0; }
-.mobile-fold > summary { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; list-style: none; }
-.mobile-fold > summary::-webkit-details-marker { display: none; }
-.mobile-fold > summary::before { content: "▸" / ""; margin-right: .4rem; }
-.mobile-fold[open] > summary::before { content: "▾" / ""; }
-.mobile-fold > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-@media (pointer: coarse) { .mobile-fold > summary { display: flex; align-items: center; min-height: 44px; } }
+.entry-card details.mobile-fold:not(.contribution-details), .entry-card details.fold-closed:not(.contribution-details) { margin-top: 0; border-top: 0; padding-top: 0; }
+.mobile-fold > summary, .fold-closed > summary { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; list-style: none; }
+.mobile-fold > summary::-webkit-details-marker, .fold-closed > summary::-webkit-details-marker { display: none; }
+.mobile-fold > summary::before, .fold-closed > summary::before { content: "▸" / ""; margin-right: .4rem; }
+.mobile-fold[open] > summary::before, .fold-closed[open] > summary::before { content: "▾" / ""; }
+.mobile-fold > summary:focus-visible, .fold-closed > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (pointer: coarse) { .mobile-fold > summary, .fold-closed > summary { display: flex; align-items: center; min-height: 44px; } }
 .entry-card .challenge-details > summary { list-style: none; }
 .entry-card .challenge-details > summary::-webkit-details-marker { display: none; }
 .entry-card .challenge-details > summary::before { content: "▸" / ""; margin-right: .4rem; }

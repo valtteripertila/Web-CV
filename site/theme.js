@@ -41,13 +41,29 @@
 
   try {
     document.addEventListener("DOMContentLoaded", function () {
-      var folds = Array.prototype.slice.call(document.querySelectorAll("details.mobile-fold"));
+      var mobileFolds = Array.prototype.slice.call(document.querySelectorAll("details.mobile-fold"));
+      var closedFolds = Array.prototype.slice.call(document.querySelectorAll("details.fold-closed"));
       var media = window.matchMedia("(max-width: 719px)");
-      function syncFolds() { folds.forEach(function (fold) { fold.open = !media.matches; }); }
-      syncFolds();
-      if (media.addEventListener) media.addEventListener("change", syncFolds);
-      else if (media.addListener) media.addListener(syncFolds);
-      window.addEventListener("beforeprint", function () { folds.forEach(function (fold) { fold.open = true; }); });
+      var printFolds = [];
+      var printStates = [];
+      function syncMobileFolds() { mobileFolds.forEach(function (fold) { fold.open = !media.matches; }); }
+      function closeSecondaryFolds() { closedFolds.forEach(function (fold) { fold.open = false; }); }
+      syncMobileFolds();
+      closeSecondaryFolds();
+      if (media.addEventListener) media.addEventListener("change", syncMobileFolds);
+      else if (media.addListener) media.addListener(syncMobileFolds);
+      window.addEventListener("beforeprint", function () {
+        printFolds = Array.prototype.slice.call(document.querySelectorAll("details:not(.menu-wrap)"));
+        printStates = printFolds.map(function (fold) { return fold.open; });
+        printFolds.forEach(function (fold) { fold.open = true; });
+      });
+      window.addEventListener("afterprint", function () {
+        printFolds.forEach(function (fold, index) { fold.open = printStates[index]; });
+        syncMobileFolds();
+        closeSecondaryFolds();
+        printFolds = [];
+        printStates = [];
+      });
     });
   } catch (ignore) {}
 }());
