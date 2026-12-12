@@ -56,8 +56,8 @@
           "fi": "kaikki commitini (20)"
         },
         "commits_note": {
-          "en": "Commit search by author name; GitHub's account filter shows only 11 of these because 9 were committed under a second author name.",
-          "fi": "Commit-haku tekijänimellä; GitHubin tilisuodatin näyttää näistä vain 11, koska 9 on tehty toisella tekijänimellä."
+          "en": "Includes commits under a second author name.",
+          "fi": "Sisältää commitit, jotka näkyvät toisella tekijänimellä."
         },
         "writeup": ""
       },
