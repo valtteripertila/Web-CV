@@ -43,7 +43,13 @@ def rel_dir(source, target):
 
 
 def page_file(base, directory):
-    return base / directory / "index.html" if directory else base / "index.html"
+    base = Path(base)
+    target = base / directory / "index.html" if directory else base / "index.html"
+    try:
+        target.resolve().relative_to(base.resolve())
+    except ValueError as error:
+        raise ValueError(f"generated page path escapes output directory: {directory!r}") from error
+    return target
 
 
 def clean_url(value):
@@ -70,7 +76,7 @@ def link(url, label, lang=None):
     return f'<a href="{esc(url)}"{attrs}>{esc(label)}</a>'
 
 
-def heading(title, ignored=None):
+def heading(title):
     return f'<h2>{esc(title)}</h2>'
 
 
@@ -445,14 +451,14 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
                 size_label=ui["teamSize"].format(count=size)
                 team_parts.append(size_label if team_name else f'{ui["teamLabel"]}: {size_label}')
             team_html=f'<p class="project-team">{" ".join(f"<span>{esc(part)}</span>" for part in team_parts)}</p>' if team_parts else ""
-            content=f'<span class="entry-kind">{ui["hackathon"]}</span><h3>{event}</h3>{summary_html}{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{closed_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
+            content=f'<span class="entry-kind">{esc(ui["hackathon"])}</span><h3>{event}</h3>{summary_html}{results_html}{title_html}{team_html}{subtitle_html}{description_html}{role_html}{contribution_html}{closed_fold(code_panel(info,"hackathon-code",ui),ui["mobileFoldDetails"])}{challenges_html}<p class="what-built">{what_built}</p>{learned_html}'
         else:
             title=localized_text(item.get("title", ""),lang); role=item.get("role",{}).get(lang,""); desc=item.get("description",{}).get(lang,"")
             mobile_summary=localized_text(item.get("summary", ""),lang)
             summary_html=f'<p class="entry-summary">{esc(mobile_summary)}</p>' if mobile_summary else ""
             learned_value=item.get("learned",{}).get(lang,"")
             learned_html=f'<details><summary>{esc(ui["learned"])}</summary><p>{esc(learned_value)}</p></details>' if learned_value else ""
-            content=f'<span class="entry-kind">{ui["project"]}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{summary_html}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{learned_html}'
+            content=f'<span class="entry-kind">{esc(ui["project"])}</span>{f"<h3>{esc(title)}</h3>" if title else ""}{summary_html}{f"<p class=project-role>{esc(role)}</p>" if role else ""}{f"<p>{esc(desc)}</p>" if desc else ""}{learned_html}'
         content+=f'<p class="project-tags">{tags}</p>' if tags else ""
         content+=f'<p class="project-links">{linkrows}</p>' if linkrows else ""
         entry_id = f' id="{esc(item["id"])}"' if item.get("id") else ""
@@ -647,22 +653,21 @@ def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass
             sections.append(prefix + ", ".join(f"{name.replace('_', ' ')} {values[name]}" for name in ("performance", "accessibility", "best_practices", "seo")))
         fact_text += " " + ui["lighthouseLabel"] + ": " + "; ".join(sections) + f" ({score['measured_on']})."
     sections = [
-        f'<section id="overview">{heading(labels["overview"], ui["overview"])}<p>{esc(intro)}</p></section>',
-        f'<section id="architecture">{heading(labels["architecture"], ui["architecture"])}<pre aria-label="{esc(ui["architecture"])}">{esc(diagram)}</pre></section>',
-        f'<section id="content-model">{heading(labels["contentModel"], ui["contentModel"])}{files_table}</section>',
-        f'<section id="automated-checks">{heading(labels["automatedChecks"], ui["automatedChecks"])}{checks}</section>',
-        f'<section id="constraints">{heading(labels["constraints"], ui["constraints"])}<h3>{esc(ui["cspLabel"])}</h3><pre>{esc(csp)}</pre><h3>{esc(ui["buildFacts"])}</h3><p>{esc(fact_text)}</p></section>'
+        f'<section id="overview">{heading(labels["overview"])}<p>{esc(intro)}</p></section>',
+        f'<section id="architecture">{heading(labels["architecture"])}<pre aria-label="{esc(ui["architecture"])}">{esc(diagram)}</pre></section>',
+        f'<section id="content-model">{heading(labels["contentModel"])}{files_table}</section>',
+        f'<section id="automated-checks">{heading(labels["automatedChecks"])}{checks}</section>',
+        f'<section id="constraints">{heading(labels["constraints"])}<h3>{esc(ui["cspLabel"])}</h3><pre>{esc(csp)}</pre><h3>{esc(ui["buildFacts"])}</h3><p>{esc(fact_text)}</p></section>'
     ]
     if real(shared.get("repo")) and urlparse(shared["repo"]).scheme in ("http", "https"):
-        sections.append(f'<section id="source">{heading(labels["source"], ui["source"])}<p>{link(shared["repo"], ui["source"])}</p></section>')
+        sections.append(f'<section id="source">{heading(labels["source"])}<p>{link(shared["repo"], ui["source"])}</p></section>')
     note = site_info.get("ai_note", {}).get(lang, "")
     if real(note):
-        sections.append(f'<section id="ai-assisted">{heading(labels["aiAssisted"], ui["aiAssisted"])}<p>{esc(note)}</p></section>')
+        sections.append(f'<section id="ai-assisted">{heading(labels["aiAssisted"])}<p>{esc(note)}</p></section>')
     return "".join(sections)
 
 
 def changelog_body(lang, text, changelog):
-    ui = text["ui"]
     entries = []
     for item in changelog:
         value = item.get(lang, "")
@@ -758,7 +763,6 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
     page_title = shared["name"] if page == "home" else ui["navHow"] if page == "how" else ui["navChangelog"] if page == "changelog" else ui["printVersion"] if page == "print" else ui["navNow"]
     description = text.get("ui", {}).get("meta_description", "")
     canonical = page_url(domain, directory)
-    counterpart = page_url(domain, pages[page]["fi" if lang == "en" else "en"])
     lang_alts = (f'<link rel="alternate" hreflang="en" href="{esc(page_url(domain, pages[page]["en"]))}">'
                  f'<link rel="alternate" hreflang="fi" href="{esc(page_url(domain, pages[page]["fi"]))}">'
                  f'<link rel="alternate" hreflang="x-default" href="{esc(page_url(domain, pages[page]["en"]))}">')
@@ -773,18 +777,11 @@ def render_document(page, lang, shared, text, body, pages, domain, sizes, contra
 
     title = page_title if real(page_title) else ui["navHome"]
     if page == "home":
-        prompt = ""
-        header_h1 = ""
-        page_intro = ""
         title_tag = text.get("ui", {}).get("meta_title", title)
     else:
-        prompt = ("SAMPLE " if sample else "") + "cat " + page
-        header_h1 = esc(title)
-        page_intro = f'<p class="page-intro">{esc(ui["changelogIntro"] if page == "changelog" else ui["pageIntro"])}</p>'
         title_tag = f'{shared["name"]} – CV' if page == "print" else title
     footer = (f'<footer><p>{"SAMPLE " if sample else ""}© {build_year()} {esc(shared["name"])}</p>'
               f'<a class="back-to-top" href="#top">{esc(ui["backToTop"])}</a></footer>')
-    prefix = "SAMPLE " if sample else ""
     body_class = ' class="print-cv-page"' if page == "print" else ""
     return "\n".join([
         "<!doctype html>", f'<html lang="{esc(lang)}"><head>',
@@ -831,7 +828,8 @@ def make_llms(shared, en, fi, timeline, pages, domain):
             key, value = row.get("key", ""), row.get("value", "")
             if key == "availability" and real(value):
                 lines.append(f'{status_labels.get(key, key)}: {value}')
-        for event in timeline:
+        ordered_timeline = [item for _, item in sorted(visible_timeline_items(timeline), key=timeline_sort_key, reverse=True)]
+        for event in ordered_timeline:
             if event.get("type") == "hackathon" and real(event.get("where", {}).get(lang)):
                 lines.append(f'{event.get("event", "")}: {event["where"][lang]}. {event.get("what", {}).get(lang, "")}')
                 role_lines = [line.strip() for line in event.get("role", {}).get(lang, "").splitlines() if line.strip()]

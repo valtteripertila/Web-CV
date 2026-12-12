@@ -143,9 +143,9 @@ The following JSON snippets are README-only illustrations with invented example 
 
 Project titles and individual tags accept either a string (used in both languages) or an `{ "en": "...", "fi": "..." }` object. `links.commits` and `links.commits_other` are optional; when present, they render after the demo and repository links. Each link may be a URL string or an object `{ "url": "...", "label": { "en": "...", "fi": "..." } }` for a localized label override. `add.py` prompts for optional bilingual link labels; leave both blank to use the shared default labels.
 
-Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a native disclosure that starts closed at every screen size, and the print page omits it.
+Hackathon and personal-project entries may include an optional top-level `contribution` object. It contains `en` and `fi` objects, each with a `heading` string and an `items` list of `{ "label": "...", "text": "..." }` objects. `add.py hackathon` and `add.py project` offer an optional prompt for this field; on the site it appears in a native disclosure. Like other `details.mobile-fold` disclosures, it is closed below 720px and open at wider sizes after the site script runs; the print page omits it.
 
-Hackathon and personal-project entries may also include an optional top-level `summary` object with short `en` and `fi` strings. `add.py hackathon` and `add.py project` offer an optional prompt for it. The summary appears above awards on screens narrower than 720px only; it is not shown on wider screens or the print page. Timeline `details.mobile-fold` disclosures start closed and are opened for printing by the site script.
+Hackathon and personal-project entries may also include an optional top-level `summary` object with short `en` and `fi` strings. `add.py hackathon` and `add.py project` offer an optional prompt for it. The summary appears above awards on screens narrower than 720px only; it is not shown on wider screens or the print page. `details.mobile-fold` disclosures render open in their HTML fallback. The site script closes them below 720px, keeps them open at wider sizes, updates their state when crossing the breakpoint, and opens them before printing.
 
 Each language file may include `profile.ai_use` with localized `title` and `text` strings. The title and statement render as a full-width card on the home page and as a profile section on the print page; the statement is also included in `site/llms.txt`.
 
@@ -166,7 +166,7 @@ Live host: [cv.valtteri-pertila.workers.dev](https://cv.valtteri-pertila.workers
 
 - Static output keeps the deployed site simple to host.
 - The build and checks use the Python standard library.
-- One small theme script handles the dark/light toggle.
+- One small script manages the theme toggle, mobile disclosure state and menu dismissal.
 - The CSP restricts resource sources to the same origin.
 - Content stays separate from page rendering code.
 - English and Finnish entries are stored together where they describe the same item.

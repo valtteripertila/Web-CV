@@ -410,6 +410,14 @@ def validate_timeline(entries, errors, site_root=SITE):
 
 def validate(shared, en, fi, timeline, errors, site_root=SITE):
         require(shared, ["name", "initials", "email", "linkedin", "github", "domain", "repo", "heroStatusKeys"], "shared.json", errors)
+        for field in ("linkedin", "github", "repo"):
+                value = shared.get(field, "")
+                if not isinstance(value, str):
+                        errors.append(f"shared.json field {field}: must be a URL string")
+                elif value:
+                        parsed = urlsplit(value)
+                        if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.username or parsed.password:
+                                errors.append(f"shared.json field {field}: must be an http or https URL without credentials")
         domain = shared.get("domain", "")
         parsed_domain = urlsplit(domain) if isinstance(domain, str) else None
         if (parsed_domain is None or parsed_domain.scheme != "https" or not parsed_domain.netloc
@@ -425,7 +433,18 @@ def validate(shared, en, fi, timeline, errors, site_root=SITE):
                 errors.append("shared.json field heroStatusKeys: keys must be unique")
         for lang, data in (("en", en), ("fi", fi)):
                 require(data, ["lang", "locale", "slugs", "headline", "summary", "education", "certifications", "skills", "languages", "ui", "hero", "profile"], f"{lang}.json", errors)
-                require(data.get("slugs", {}), ["how", "changelog", "now"], f"{lang}.json", errors, "slugs.")
+                slugs = data.get("slugs", {})
+                if not isinstance(slugs, dict):
+                        errors.append(f"{lang}.json field slugs: must be an object")
+                        slugs = {}
+                require(slugs, ["how", "changelog", "now"], f"{lang}.json", errors, "slugs.")
+                for slug_key in ("how", "changelog", "now"):
+                        slug = slugs.get(slug_key)
+                        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+                                errors.append(f"{lang}.json field slugs.{slug_key}: must be a lowercase URL slug")
+                valid_slugs = [slugs[key] for key in ("how", "changelog", "now") if isinstance(slugs.get(key), str)]
+                if len(valid_slugs) != len(set(valid_slugs)):
+                        errors.append(f"{lang}.json field slugs: page slugs must be unique")
                 require(data.get("ui", {}), UI_KEYS, f"{lang}.json", errors, "ui.")
                 profile = data.get("profile", {})
                 if not isinstance(profile, dict) or not isinstance(profile.get("ai_use"), dict):

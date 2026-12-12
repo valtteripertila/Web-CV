@@ -138,6 +138,14 @@ class BuildTests(unittest.TestCase):
     def test_content_is_html_escaped(self):
         self.assertEqual("&lt;script&gt;&quot;&amp;", sitebuilder.esc('<script>"&'))
 
+    def test_timeline_kind_labels_are_html_escaped(self):
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        text = dict(en, ui=dict(en["ui"], project='<img src=x onerror="alert(1)">'))
+        project = {"type": "project", "date": "2025-03", "title": "Example", "role": {"en": "", "fi": ""}, "description": {"en": "", "fi": ""}, "tags": [], "links": {"demo": "", "code": "", "writeup": ""}, "media": [], "learned": {"en": "", "fi": ""}}
+        output = sitebuilder.home_sections("en", {}, text, [project], text["ui"])
+        self.assertIn("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;", output)
+        self.assertNotIn('<img src=x onerror="alert(1)">', output)
+
     def test_empty_links_and_optional_sections_are_omitted(self):
         self.assertEqual("", sitebuilder.link("", "Demo"))
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
@@ -215,6 +223,11 @@ class BuildTests(unittest.TestCase):
             errors = check.link_errors(root, page)
             self.assertEqual(1, len(errors))
             self.assertIn("missing target", errors[0])
+
+    def test_generated_page_paths_cannot_escape_output_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaisesRegex(ValueError, "escapes output directory"):
+                sitebuilder.page_file(Path(temporary), "../outside")
 
     def test_html_language_check_uses_relative_path_parts(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -625,6 +638,45 @@ class BuildTests(unittest.TestCase):
                 errors=[]
                 build.validate(candidate,en,fi,timeline,errors)
                 self.assertTrue(any("domain: must be a lowercase https:// origin" in issue for issue in errors))
+
+    def test_shared_profile_links_reject_unsafe_schemes_and_credentials(self):
+        shared = json.loads((ROOT / "content/shared.json").read_text(encoding="utf-8"))
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        for value in ("javascript:alert(1)", "https://user:pass@example.com"):
+            with self.subTest(value=value):
+                errors = []
+                build.validate(dict(shared, github=value), en, fi, timeline, errors)
+                self.assertTrue(any("shared.json field github: must be an http or https URL" in issue for issue in errors))
+
+    def test_page_slugs_reject_paths_and_collisions(self):
+        shared = json.loads((ROOT / "content/shared.json").read_text(encoding="utf-8"))
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        for slugs, expected in (
+            (dict(en["slugs"], how="../outside"), "slugs.how: must be a lowercase URL slug"),
+            (dict(en["slugs"], how=en["slugs"]["changelog"]), "page slugs must be unique"),
+        ):
+            with self.subTest(slugs=slugs):
+                errors = []
+                invalid_en = dict(en, slugs=slugs)
+                build.validate(shared, invalid_en, fi, timeline, errors)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_llms_omits_hidden_roles_and_sorts_visible_roles(self):
+        shared = json.loads((ROOT / "content/shared.json").read_text(encoding="utf-8"))
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        pages = sitebuilder.page_dirs(en, fi, False)
+        llms = sitebuilder.make_llms(shared, en, fi, timeline, pages, shared["domain"])
+        self.assertIn("Summer worker · Forward Forever", llms)
+        self.assertIn("Kali Majapahit Instructor, junior class · Art Zenter Academy", llms)
+        for hidden_title in ("Food service worker", "Camp assistant, Isonen", "Assistant Instructor", "Kitchen assistant"):
+            self.assertNotIn(hidden_title, llms)
+        self.assertLess(llms.index("Summer worker · Forward Forever"), llms.index("Kali Majapahit Instructor, junior class · Art Zenter Academy"))
 
     def test_footer_hides_build_facts_but_keeps_copyright_and_back_to_top(self):
         documents=list((ROOT/"site").rglob("*.html"))

@@ -20,26 +20,15 @@ AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espo
 My role:
 - Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.
 - Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.
+Summer worker · Forward Forever (Aug 2021)
+- Built a mobile application with Microsoft Power Platform to track work hours and activity.
+- Tested coding instructions and reported back; they were later sent to a school for teaching coding.
 Kali Majapahit Instructor, junior class · Art Zenter Academy (Jan 2024 – Present)
 - Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.
 - Currently lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.
 - Experience in teaching adults: taught junior and adult classes in parallel for one year, and cover adult classes from time to time.
 - Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions.
 - Began as an assistant instructor at the same academy and progressed quickly to teaching independently.
-Food service worker (summer job) · Espoo Catering Oy (Jul 2023)
-- Prepared side dishes
-- Kept the kitchen clean
-Camp assistant, Isonen (summer job) · Espoo Cathedral Parish (Jun 2022)
-- Assisted at a confirmation camp
-Assistant Instructor (summer job) · Art Zenter Academy (Jun 2022)
-- Led a group of primary-school-age children
-Kitchen assistant (work-experience placement) · Ravintola Madison (Sep 2021 – Oct 2021)
-- Worked the cash register
-- Served customers
-- Kept the restaurant clean
-Summer worker · Forward Forever (Aug 2021)
-- Built a mobile application with Microsoft Power Platform to track work hours and activity.
-- Tested coding instructions and reported back; they were later sent to a school for teaching coding.
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
@@ -63,26 +52,15 @@ AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espo
 Roolini:
 - Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.
 - Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.
+Kesätyöntekijä · Forward Forever (08/2021)
+- Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.
+- Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen.
 Kali Majapahit -ohjaaja, junioriryhmä · Art Zenter Academy (01/2024 – nykyhetki)
 - Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Harjoitellut lajia vuodesta 2014.
 - Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.
 - Kokemusta myös aikuisten opettamisesta: pidin yhden vuoden ajan sekä juniori- että aikuisryhmiä ja sijaistan aikuisryhmissä aika ajoin.
 - Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta.
 - Aloitin saman akatemian apuohjaajana ja siirryin nopeasti itsenäiseen ohjaamiseen.
-Ruokapalvelutyöntekijä (kesätyö) · Espoo Catering Oy (07/2023)
-- Lisukkeiden valmistaminen
-- Keittiön puhtaanapito
-Isonen, leiriavustaja (kesätyö) · Espoo Cathedral Parish (06/2022)
-- Leiriavustajana rippileirillä
-Assistant Instructor (kesätyö) · Art Zenter Academy (06/2022)
-- Alakouluikäisten lasten ryhmän ohjaaminen
-Keittiöapulainen (TET-harjoittelu) · Ravintola Madison (09/2021 – 10/2021)
-- Kassalla toimiminen
-- Asiakaspalvelu
-- Ravintolan puhtaanapito
-Kesätyöntekijä · Forward Forever (08/2021)
-- Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.
-- Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen.
 - [FI CV](https://cv.valtteri-pertila.workers.dev/fi/)
 - [Sivuston rakenne](https://cv.valtteri-pertila.workers.dev/fi/sivuston-rakenne/)
 - [Muutosloki](https://cv.valtteri-pertila.workers.dev/fi/muutosloki/)
