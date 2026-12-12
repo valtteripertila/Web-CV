@@ -103,7 +103,7 @@ h4 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; margin: 0.7rem 0; }
 .project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
 .project-links a { min-height: 44px; display: inline-flex; align-items: center; }
-.project-links .commit-search-note { color: var(--muted); font-size: var(--font-small); }
+.project-links .commit-search-note { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1); padding-top: var(--space-3); color: var(--muted); font-size: var(--font-small); }
 footer p { margin: 0; }
 .code { max-width: 100%; overflow-x: hidden; border: 1px solid var(--border); border-radius: .3rem; background: var(--surface); padding: .75rem 1rem; line-height: 1.65; white-space: normal; }
