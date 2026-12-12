@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate the static bilingual CV site using only Python's standard library."""
+"""Read bilingual content, validate it, render pages, and write the static site."""
 import argparse
 import html
 import json
@@ -162,110 +162,113 @@ def validate_urls(links, number, errors):
                         errors.append(f"timeline.json entry {number} field links.{key}: must start with http:// or https:// and include a host")
 
 
+def _media_target(filename, root, prefix, errors):
+        posix_path, windows_path = PurePosixPath(filename), PureWindowsPath(filename)
+        if posix_path.is_absolute() or windows_path.is_absolute() or windows_path.drive or ".." in posix_path.parts or ".." in windows_path.parts:
+                errors.append(f"{prefix}.file: path must stay relative to site/img without '..'")
+                return None
+        target = root / Path(*posix_path.parts)
+        allowed = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
+        if target.suffix.lower() not in allowed:
+                errors.append(f"{prefix}.file: unsupported extension {target.suffix or '(none)'}")
+                return None
+        try:
+                resolved = target.resolve(strict=True)
+                resolved.relative_to(root.resolve())
+        except (OSError, ValueError):
+                errors.append(f"{prefix}.file: file must exist under site/img")
+                return None
+        if not resolved.is_file():
+                errors.append(f"{prefix}.file: must be a file")
+                return None
+        return target, resolved
+
+
+def _validate_responsive_media(responsive, root, prefix, errors):
+        if not isinstance(responsive, list):
+                errors.append(f"{prefix}.responsive: must be a list")
+                return
+        last_width = 0
+        for variant_number, variant in enumerate(responsive, 1):
+                variant_prefix = f"{prefix}.responsive[{variant_number - 1}]"
+                if not isinstance(variant, dict):
+                        errors.append(f"{variant_prefix}: must be an object")
+                        continue
+                filename, width = variant.get("file", ""), variant.get("width")
+                if not isinstance(filename, str) or not filename:
+                        errors.append(f"{variant_prefix}.file: required")
+                        continue
+                if type(width) is not int or width <= last_width:
+                        errors.append(f"{variant_prefix}.width: must be a positive, increasing integer")
+                        continue
+                last_width = width
+                target_info = _media_target(filename, root, variant_prefix, errors)
+                if target_info is None:
+                        continue
+                _, resolved = target_info
+                try:
+                        from tools.media import image_dimensions
+                        dimensions = image_dimensions(resolved)
+                        if dimensions and dimensions[0] != width:
+                                errors.append(f"{variant_prefix}.width: declared {width}px but image is {dimensions[0]}px wide")
+                except (OSError, ValueError):
+                        errors.append(f"{variant_prefix}.file: image dimensions could not be read")
+
+
+def _validate_media_details(item, number, field, media_number, prefix, target, resolved, errors):
+        alt = item.get("alt")
+        validate_bilingual(alt, "timeline.json", number, f"{field}[{media_number}].alt", errors)
+        if isinstance(alt, dict) and any(not value_present(alt.get(lang)) for lang in ("en", "fi")):
+                errors.append(f"{prefix}.alt: alt text is required in both languages")
+        caption = item.get("caption", {"en": "", "fi": ""})
+        validate_bilingual(caption, "timeline.json", number, f"{field}[{media_number}].caption", errors)
+        try:
+                from tools.media import image_dimensions
+                dimensions = image_dimensions(resolved)
+                if dimensions is None:
+                        print(f"WARNING: {prefix}.file: image dimensions could not be read")
+                elif max(dimensions) > 1600:
+                        print(f"WARNING: {prefix}.file: longest dimension is over 1600 px ({dimensions[0]}×{dimensions[1]})")
+                if target.suffix.lower() == ".svg":
+                        svg = resolved.read_text(encoding="utf-8", errors="replace")
+                        if re.search(r"(?:href|src)\s*=\s*['\"]https?://", svg, re.I):
+                                errors.append(f"{prefix}.file: SVG must not reference external resources")
+        except (OSError, ValueError):
+                print(f"WARNING: {prefix}.file: image dimensions could not be read")
+
+
+def _validate_media_item(item, number, field, media_number, root, seen, errors):
+        prefix = f"timeline.json entry {number} field {field}[{media_number}]"
+        if not isinstance(item, dict):
+                errors.append(f"{prefix}: must be an object")
+                return
+        filename = item.get("file", "")
+        if not isinstance(filename, str) or not filename:
+                errors.append(f"{prefix}.file: required")
+                return
+        if filename in seen:
+                errors.append(f"{prefix}.file: duplicate file within this entry")
+        seen.add(filename)
+        target_info = _media_target(filename, root, prefix, errors)
+        if target_info is None:
+                return
+        target, resolved = target_info
+        size = resolved.stat().st_size
+        if size > 5 * 1024 * 1024:
+                errors.append(f"{prefix}.file: exceeds 5 MB")
+        elif size > 400 * 1024:
+                print(f"WARNING: {prefix}.file: larger than 400 KB ({size} bytes)")
+        _validate_responsive_media(item.get("responsive", []), root, prefix, errors)
+        _validate_media_details(item, number, field, media_number, prefix, target, resolved, errors)
+
+
 def validate_media(media, number, field, site_root, errors):
         if not isinstance(media, list):
                 errors.append(f"timeline.json entry {number} field {field}: must be a list")
                 return
-        root = Path(site_root) / "img"
-        seen = set()
-        for media_number, item in enumerate(media, 1):
-                prefix = f"timeline.json entry {number} field {field}[{media_number - 1}]"
-                if not isinstance(item, dict):
-                        errors.append(f"{prefix}: must be an object")
-                        continue
-                filename = item.get("file", "")
-                if not isinstance(filename, str) or not filename:
-                        errors.append(f"{prefix}.file: required")
-                        continue
-                posix_path, windows_path = PurePosixPath(filename), PureWindowsPath(filename)
-                if posix_path.is_absolute() or windows_path.is_absolute() or windows_path.drive or ".." in posix_path.parts or ".." in windows_path.parts:
-                        errors.append(f"{prefix}.file: path must stay relative to site/img without '..'")
-                        continue
-                if filename in seen:
-                        errors.append(f"{prefix}.file: duplicate file within this entry")
-                seen.add(filename)
-                target = root / Path(*posix_path.parts)
-                allowed = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
-                if target.suffix.lower() not in allowed:
-                        errors.append(f"{prefix}.file: unsupported extension {target.suffix or '(none)'}")
-                        continue
-                try:
-                        resolved_root = root.resolve()
-                        resolved_target = target.resolve(strict=True)
-                        resolved_target.relative_to(resolved_root)
-                except (OSError, ValueError):
-                        errors.append(f"{prefix}.file: file must exist under site/img")
-                        continue
-                if not resolved_target.is_file():
-                        errors.append(f"{prefix}.file: must be a file")
-                        continue
-                size = resolved_target.stat().st_size
-                if size > 5 * 1024 * 1024:
-                        errors.append(f"{prefix}.file: exceeds 5 MB")
-                elif size > 400 * 1024:
-                        print(f"WARNING: {prefix}.file: larger than 400 KB ({size} bytes)")
-                responsive = item.get("responsive", [])
-                if not isinstance(responsive, list):
-                        errors.append(f"{prefix}.responsive: must be a list")
-                        responsive = []
-                last_width = 0
-                for variant_number, variant in enumerate(responsive, 1):
-                        variant_prefix = f"{prefix}.responsive[{variant_number - 1}]"
-                        if not isinstance(variant, dict):
-                                errors.append(f"{variant_prefix}: must be an object")
-                                continue
-                        variant_file = variant.get("file", "")
-                        variant_width = variant.get("width")
-                        if not isinstance(variant_file, str) or not variant_file:
-                                errors.append(f"{variant_prefix}.file: required")
-                                continue
-                        if type(variant_width) is not int or variant_width <= last_width:
-                                errors.append(f"{variant_prefix}.width: must be a positive, increasing integer")
-                                continue
-                        last_width = variant_width
-                        variant_posix, variant_windows = PurePosixPath(variant_file), PureWindowsPath(variant_file)
-                        if variant_posix.is_absolute() or variant_windows.is_absolute() or variant_windows.drive or ".." in variant_posix.parts or ".." in variant_windows.parts:
-                                errors.append(f"{variant_prefix}.file: path must stay relative to site/img without '..'")
-                                continue
-                        variant_target = root / Path(*variant_posix.parts)
-                        if variant_target.suffix.lower() not in allowed:
-                                errors.append(f"{variant_prefix}.file: unsupported extension {variant_target.suffix or '(none)'}")
-                                continue
-                        try:
-                                resolved_variant = variant_target.resolve(strict=True)
-                                resolved_variant.relative_to(root.resolve())
-                        except (OSError, ValueError):
-                                errors.append(f"{variant_prefix}.file: file must exist under site/img")
-                                continue
-                        if not resolved_variant.is_file():
-                                errors.append(f"{variant_prefix}.file: must be a file")
-                                continue
-                        try:
-                                from tools.media import image_dimensions
-                                actual_dimensions = image_dimensions(resolved_variant)
-                                if actual_dimensions and actual_dimensions[0] != variant_width:
-                                        errors.append(f"{variant_prefix}.width: declared {variant_width}px but image is {actual_dimensions[0]}px wide")
-                        except (OSError, ValueError):
-                                errors.append(f"{variant_prefix}.file: image dimensions could not be read")
-                alt = item.get("alt")
-                validate_bilingual(alt, "timeline.json", number, f"{field}[{media_number - 1}].alt", errors)
-                if isinstance(alt, dict) and any(not value_present(alt.get(lang)) for lang in ("en", "fi")):
-                        errors.append(f"{prefix}.alt: alt text is required in both languages")
-                caption = item.get("caption", {"en": "", "fi": ""})
-                validate_bilingual(caption, "timeline.json", number, f"{field}[{media_number - 1}].caption", errors)
-                try:
-                        from tools.media import image_dimensions
-                        dimensions = image_dimensions(resolved_target)
-                        if dimensions is None:
-                                print(f"WARNING: {prefix}.file: image dimensions could not be read")
-                        elif max(dimensions) > 1600:
-                                print(f"WARNING: {prefix}.file: longest dimension is over 1600 px ({dimensions[0]}×{dimensions[1]})")
-                        if target.suffix.lower() == ".svg":
-                                svg = resolved_target.read_text(encoding="utf-8", errors="replace")
-                                if re.search(r"(?:href|src)\s*=\s*['\"]https?://", svg, re.I):
-                                        errors.append(f"{prefix}.file: SVG must not reference external resources")
-                except (OSError, ValueError):
-                        print(f"WARNING: {prefix}.file: image dimensions could not be read")
+        root, seen = Path(site_root) / "img", set()
+        for media_number, item in enumerate(media):
+                _validate_media_item(item, number, field, media_number, root, seen, errors)
 
 
 def validate_contribution(value, number, errors):
@@ -293,119 +296,158 @@ def validate_contribution(value, number, errors):
                                         errors.append(f"timeline.json entry {number} field {prefix}.{key}: required string")
 
 
-def validate_timeline(entries, errors, site_root=SITE):
-        if not isinstance(entries, list):
-                errors.append("timeline.json: root must be an array")
+def _validate_entry_identity(item, number, seen_ids, errors):
+        entry_id = item.get("id", "")
+        if entry_id:
+                if not isinstance(entry_id, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", entry_id):
+                        errors.append(f"timeline.json entry {number} field id: must be a lowercase HTML id")
+                elif entry_id in seen_ids:
+                        errors.append(f"timeline.json entry {number} field id: duplicate {entry_id}")
+                else:
+                        seen_ids.add(entry_id)
+
+
+def _validate_entry_options(item, number, kind, errors):
+        if "summary" in item:
+                if kind not in ("hackathon", "project"):
+                        errors.append(f"timeline.json entry {number} field summary: supported only for hackathon/project entries")
+                validate_bilingual(item["summary"], "timeline.json", number, "summary", errors)
+        if "relevance" in item and item.get("relevance") not in ("tech", "other"):
+                errors.append(f"timeline.json entry {number} field relevance: must be tech or other")
+        if "contribution" in item:
+                if kind not in ("hackathon", "project"):
+                        errors.append(f"timeline.json entry {number} field contribution: supported only for hackathon/project entries")
+                validate_contribution(item["contribution"], number, errors)
+
+
+def _validate_required_entry_fields(item, number, kind, errors):
+        required = {
+                "hackathon": ("date_start", "date_end", "event", "what", "where", "theme", "team", "role", "result", "project", "learned"),
+                "project": ("date", "title", "role", "description", "tags", "links", "media", "learned"),
+                "role": ("start", "end", "employer", "role", "points"),
+        }
+        for field in required[kind]:
+                if field not in item:
+                        errors.append(f"timeline.json entry {number} field {field}: missing")
+
+
+def _validate_challenges(item, number, errors):
+        challenges = item.get("challenges", [])
+        if not isinstance(challenges, list):
+                errors.append(f"timeline.json entry {number} field challenges: must be a list")
                 return
-        bilingual_fields = {
+        for index, challenge in enumerate(challenges):
+                prefix = f"challenges[{index}]"
+                if not isinstance(challenge, dict):
+                        errors.append(f"timeline.json entry {number} field {prefix}: must be an object")
+                        continue
+                validate_bilingual(challenge.get("track"), "timeline.json", number, f"{prefix}.track", errors)
+                validate_bilingual(challenge.get("description"), "timeline.json", number, f"{prefix}.description", errors)
+
+
+def _validate_hackathon(item, number, site_root, errors):
+        start = validate_iso_field(item, number, "date_start", True, errors)
+        end = validate_iso_field(item, number, "date_end", False, errors)
+        if start is None and "[" in str(item.get("date_start", "")):
+                print(f"WARNING: timeline.json entry {number} field date_start: unparseable placeholder sorts last")
+        if end and start and end < start:
+                errors.append(f"timeline.json entry {number} field date_end: cannot precede date_start")
+        if not value_present(item.get("event")):
+                errors.append(f"timeline.json entry {number} field event: required")
+        project = item.get("project")
+        if not isinstance(project, dict):
+                errors.append(f"timeline.json entry {number} field project: must be an object")
+                project = {}
+        validate_localized_text(project.get("title"), "timeline.json", number, "project.title", errors, required=True)
+        _validate_challenges(item, number, errors)
+        team = item.get("team", {})
+        if not isinstance(team, dict):
+                errors.append(f"timeline.json entry {number} field team: must be an object")
+        else:
+                if not isinstance(team.get("name", ""), str):
+                        errors.append(f"timeline.json entry {number} field team.name: must be a string")
+                if type(team.get("size")) is not int or team.get("size", -1) < 0:
+                        errors.append(f"timeline.json entry {number} field team.size: must be a non-negative integer")
+        if isinstance(project, dict):
+                for field in ("title", "description", "tags", "links", "media"):
+                        if field not in project:
+                                errors.append(f"timeline.json entry {number} field project.{field}: missing")
+                if "subtitle" in project:
+                        validate_bilingual(project["subtitle"], "timeline.json", number, "project.subtitle", errors)
+                validate_bilingual(project.get("description", {"en": "", "fi": ""}), "timeline.json", number, "project.description", errors)
+                validate_urls(project.get("links"), number, errors)
+                validate_media(project.get("media"), number, "project.media", site_root, errors)
+                validate_tags(project.get("tags"), number, "project.tags", errors)
+
+
+def _validate_project(item, number, site_root, errors):
+        parsed = validate_iso_field(item, number, "date", True, errors)
+        if parsed is None and "[" in str(item.get("date", "")):
+                print(f"WARNING: timeline.json entry {number} field date: unparseable placeholder sorts last")
+        validate_localized_text(item.get("title"), "timeline.json", number, "title", errors, required=True)
+        validate_urls(item.get("links"), number, errors)
+        validate_media(item.get("media"), number, "media", site_root, errors)
+        validate_tags(item.get("tags"), number, "tags", errors)
+
+
+def _validate_role(item, number, errors):
+        parsed = validate_iso_field(item, number, "start", True, errors)
+        if parsed is None and "[" in str(item.get("start", "")):
+                print(f"WARNING: timeline.json entry {number} field start: unparseable placeholder sorts last")
+        validate_iso_field(item, number, "end", False, errors)
+        if not value_present(item.get("employer")):
+                errors.append(f"timeline.json entry {number} field employer: required")
+        if "note" in item:
+                validate_bilingual(item.get("note"), "timeline.json", number, "note", errors)
+
+
+def _validate_entry_content(item, number, kind, site_root, errors):
+        if kind == "hackathon":
+                _validate_hackathon(item, number, site_root, errors)
+        elif kind == "project":
+                _validate_project(item, number, site_root, errors)
+        else:
+                _validate_role(item, number, errors)
+
+
+def _validate_entry_labels(item, number, kind, errors):
+        fields = {
                 "hackathon": ("what", "where", "theme", "role", "result", "learned"),
                 "project": ("role", "description", "learned"),
                 "role": ("role", "points"),
         }
+        for field in fields[kind]:
+                if field not in item:
+                        errors.append(f"timeline.json entry {number} field {field}: missing")
+                value = item.get(field, {"en": "", "fi": ""})
+                expected = "list" if kind == "role" and field == "points" else "string"
+                validate_bilingual(value, "timeline.json", number, field, errors, expected)
+        if kind == "role" and "media" in item:
+                errors.append(f"timeline.json entry {number} field media: role entries cannot contain media")
+
+
+def _validate_timeline_entry(item, number, seen_ids, site_root, errors):
+        if not isinstance(item, dict):
+                errors.append(f"timeline.json entry {number}: must be an object")
+                return
+        _validate_entry_identity(item, number, seen_ids, errors)
+        kind = item.get("type")
+        if kind not in ("hackathon", "project", "role"):
+                errors.append(f"timeline.json entry {number} field type: must be hackathon, project or role")
+                return
+        _validate_entry_options(item, number, kind, errors)
+        _validate_required_entry_fields(item, number, kind, errors)
+        _validate_entry_content(item, number, kind, site_root, errors)
+        _validate_entry_labels(item, number, kind, errors)
+
+
+def validate_timeline(entries, errors, site_root=SITE):
+        if not isinstance(entries, list):
+                errors.append("timeline.json: root must be an array")
+                return
         seen_ids = set()
         for number, item in enumerate(entries, 1):
-                if not isinstance(item, dict):
-                        errors.append(f"timeline.json entry {number}: must be an object")
-                        continue
-                entry_id = item.get("id", "")
-                if entry_id:
-                        if not isinstance(entry_id, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", entry_id):
-                                errors.append(f"timeline.json entry {number} field id: must be a lowercase HTML id")
-                        elif entry_id in seen_ids:
-                                errors.append(f"timeline.json entry {number} field id: duplicate {entry_id}")
-                        else:
-                                seen_ids.add(entry_id)
-                kind = item.get("type")
-                if kind not in ("hackathon", "project", "role"):
-                        errors.append(f"timeline.json entry {number} field type: must be hackathon, project or role")
-                        continue
-                if "summary" in item:
-                        if kind not in ("hackathon", "project"):
-                                errors.append(f"timeline.json entry {number} field summary: supported only for hackathon/project entries")
-                        validate_bilingual(item["summary"], "timeline.json", number, "summary", errors)
-                if "relevance" in item and item.get("relevance") not in ("tech", "other"):
-                        errors.append(f"timeline.json entry {number} field relevance: must be tech or other")
-                if "contribution" in item:
-                        if kind not in ("hackathon", "project"):
-                                errors.append(f"timeline.json entry {number} field contribution: supported only for hackathon/project entries")
-                        validate_contribution(item["contribution"], number, errors)
-                required_by_kind = {
-                        "hackathon": ("date_start", "date_end", "event", "what", "where", "theme", "team", "role", "result", "project", "learned"),
-                        "project": ("date", "title", "role", "description", "tags", "links", "media", "learned"),
-                        "role": ("start", "end", "employer", "role", "points"),
-                }
-                for required_field in required_by_kind[kind]:
-                        if required_field not in item:
-                                errors.append(f"timeline.json entry {number} field {required_field}: missing")
-                if kind == "hackathon":
-                        start = validate_iso_field(item, number, "date_start", True, errors)
-                        end = validate_iso_field(item, number, "date_end", False, errors)
-                        if start is None and "[" in str(item.get("date_start", "")):
-                                print(f"WARNING: timeline.json entry {number} field date_start: unparseable placeholder sorts last")
-                        if end and start and end < start:
-                                errors.append(f"timeline.json entry {number} field date_end: cannot precede date_start")
-                        if not value_present(item.get("event")):
-                                errors.append(f"timeline.json entry {number} field event: required")
-                        project = item.get("project")
-                        if not isinstance(project, dict):
-                                errors.append(f"timeline.json entry {number} field project: must be an object")
-                                project = {}
-                        validate_localized_text(project.get("title"), "timeline.json", number, "project.title", errors, required=True)
-                        challenges = item.get("challenges", [])
-                        if not isinstance(challenges, list):
-                                errors.append(f"timeline.json entry {number} field challenges: must be a list")
-                        else:
-                                for challenge_index, challenge in enumerate(challenges):
-                                        prefix = f"challenges[{challenge_index}]"
-                                        if not isinstance(challenge, dict):
-                                                errors.append(f"timeline.json entry {number} field {prefix}: must be an object")
-                                                continue
-                                        validate_bilingual(challenge.get("track"), "timeline.json", number, f"{prefix}.track", errors)
-                                        validate_bilingual(challenge.get("description"), "timeline.json", number, f"{prefix}.description", errors)
-                        team = item.get("team", {})
-                        if not isinstance(team, dict):
-                                errors.append(f"timeline.json entry {number} field team: must be an object")
-                        else:
-                                if not isinstance(team.get("name", ""), str):
-                                        errors.append(f"timeline.json entry {number} field team.name: must be a string")
-                                if type(team.get("size")) is not int or team.get("size", -1) < 0:
-                                        errors.append(f"timeline.json entry {number} field team.size: must be a non-negative integer")
-                        if isinstance(project, dict):
-                                for required_field in ("title", "description", "tags", "links", "media"):
-                                        if required_field not in project:
-                                                errors.append(f"timeline.json entry {number} field project.{required_field}: missing")
-                                if "subtitle" in project:
-                                        validate_bilingual(project["subtitle"], "timeline.json", number, "project.subtitle", errors)
-                                for field in ("description",):
-                                        validate_bilingual(project.get(field, {"en": "", "fi": ""}), "timeline.json", number, f"project.{field}", errors)
-                                validate_urls(project.get("links"), number, errors)
-                                validate_media(project.get("media"), number, "project.media", site_root, errors)
-                                validate_tags(project.get("tags"), number, "project.tags", errors)
-                elif kind == "project":
-                        parsed = validate_iso_field(item, number, "date", True, errors)
-                        if parsed is None and "[" in str(item.get("date", "")):
-                                print(f"WARNING: timeline.json entry {number} field date: unparseable placeholder sorts last")
-                        validate_localized_text(item.get("title"), "timeline.json", number, "title", errors, required=True)
-                        validate_urls(item.get("links"), number, errors)
-                        validate_media(item.get("media"), number, "media", site_root, errors)
-                        validate_tags(item.get("tags"), number, "tags", errors)
-                else:
-                        parsed = validate_iso_field(item, number, "start", True, errors)
-                        if parsed is None and "[" in str(item.get("start", "")):
-                                print(f"WARNING: timeline.json entry {number} field start: unparseable placeholder sorts last")
-                        validate_iso_field(item, number, "end", False, errors)
-                        if not value_present(item.get("employer")):
-                                errors.append(f"timeline.json entry {number} field employer: required")
-                        if "note" in item:
-                                validate_bilingual(item.get("note"), "timeline.json", number, "note", errors)
-                for field in bilingual_fields[kind]:
-                        if field not in item:
-                                errors.append(f"timeline.json entry {number} field {field}: missing")
-                        value = item.get(field, {"en": "", "fi": ""})
-                        expected = "list" if kind == "role" and field == "points" else "string"
-                        validate_bilingual(value, "timeline.json", number, field, errors, expected)
-                if kind == "role" and "media" in item:
-                        errors.append(f"timeline.json entry {number} field media: role entries cannot contain media")
+                _validate_timeline_entry(item, number, seen_ids, site_root, errors)
 
 
 def validate(shared, en, fi, timeline, errors, site_root=SITE):
