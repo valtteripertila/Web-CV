@@ -181,6 +181,7 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "proofSkill": "Katso näyttö taidosta {skill}",
+    "verifyCredential": "Tarkista todistus: {name}",
     "emailMe": "Lähetä sähköpostia",
     "emailSubject": "Kesätyö / harjoittelu",
     "printVersion": "Tulostettava / PDF-versio",

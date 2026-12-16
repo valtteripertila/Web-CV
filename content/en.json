@@ -181,6 +181,7 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "proofSkill": "See proof for {skill}",
+    "verifyCredential": "Verify credential: {name}",
     "emailMe": "Email me",
     "emailSubject": "Summer job / internship enquiry",
     "printVersion": "Print / PDF version",

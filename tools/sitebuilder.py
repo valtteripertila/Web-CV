@@ -76,6 +76,19 @@ def link(url, label, lang=None):
     return f'<a href="{esc(url)}"{attrs}>{esc(label)}</a>'
 
 
+def proof_link(value, ui):
+    label = value.get("label", "")
+    proof = value.get("proof", "")
+    external = proof.startswith("https://")
+    if external:
+        aria = ui.get("verifyCredential", "Verify credential: {name}").format(name=label)
+        attrs = ' rel="noopener noreferrer"'
+    else:
+        aria = ui.get("proofSkill", "See proof for {skill}").format(skill=label)
+        attrs = ""
+    return f'<a class="skill-proof" href="{esc(proof)}"{attrs} aria-label="{esc(aria)}">{esc(label)}</a>'
+
+
 def heading(title):
     return f'<h2>{esc(title)}</h2>'
 
@@ -212,9 +225,7 @@ def code_panel(lines, cls="", ui=None):
             items = []
             for value in vals:
                 if isinstance(value, dict) and value.get("proof"):
-                    label = value.get("label", "")
-                    aria = (ui or {}).get("proofSkill", "See proof for {skill}").format(skill=label)
-                    items.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
+                    items.append(f"<li>{proof_link(value, ui or {})}</li>")
                 else:
                     items.append(f"<li>{esc(value.get('label', '') if isinstance(value, dict) else value)}</li>")
             rows.append(f'<div class="code-line"><dt>{label_html}</dt><dd class="array"><ul>{"".join(items)}</ul></dd></div>')
@@ -477,9 +488,7 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         rows = []
         for value in values:
             if isinstance(value, dict) and value.get("proof"):
-                label = value.get("label", "")
-                aria = ui.get("proofSkill", "See proof for {skill}").format(skill=label)
-                rows.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
+                rows.append(f"<li>{proof_link(value, ui)}</li>")
             else:
                 rows.append(f'<li>{esc(value.get("label", "") if isinstance(value, dict) else value)}</li>')
         return "<ul>" + "".join(rows) + "</ul>" if rows else ""
@@ -492,7 +501,8 @@ def home_sections(lang, shared, text, timeline, ui, sample=False, root=None):
         for group, values in tool_groups:
             profile_cards.append(f'<article class="profile-card"><h3>{esc(group.get("group", ""))}</h3>{profile_items(values)}</article>')
     education_parts = [[str(x.get(k, "")) for k in ("degree", "school", "years") if filled(x.get(k))] for x in text.get("education", [])]
-    certs = [value for value in text.get("certifications", []) if filled(value)]
+    certs = [value for value in text.get("certifications", [])
+             if filled(value.get("label", "") if isinstance(value, dict) else value)]
     langs = [value for value in text.get("languages", []) if filled(value)]
     education_items = "".join(f'<li class="education-parts">{" ".join(f"<span>{esc(part)}</span>" for part in parts)}</li>' for parts in education_parts if parts)
     education_content = f'<div class="profile-subgroup"><h4>{esc(ui["printEducation"])}</h4><ul>{education_items}</ul></div>' if education_items else ""
