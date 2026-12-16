@@ -157,6 +157,36 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('id="profile"', output)
         self.assertNotIn('id="contact"', output)
 
+    def test_certifications_render_as_verified_bilingual_profile_links(self):
+        cases = (
+            ("en", "AI Foundations, OpenAI Academy, issued Dec 2026, valid until 16 June 2027",
+             "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued Dec 2026",
+             "Verify credential:"),
+            ("fi", "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+             "AI Fluency: Framework and foundations, Claude Academy (kurssin suoritusmerkki), myönnetty joulukuussa 2026",
+             "Tarkista todistus:"),
+        )
+        urls = (
+            "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a",
+            "https://academy.claude.com/verify/51982c070eb81e9dc0624cee486333c1",
+        )
+        for lang, first, second, aria_prefix in cases:
+            with self.subTest(lang=lang):
+                document = (ROOT / "site" / ("fi/" if lang == "fi" else "") / "index.html").read_text(encoding="utf-8")
+                first_index = document.index(first)
+                second_index = document.index(second)
+                self.assertLess(first_index, second_index)
+                for label, url in zip((first, second), urls):
+                    escaped_label = html.escape(label, quote=True)
+                    self.assertIn(f'href="{url}" rel="noopener noreferrer" aria-label="{aria_prefix} {escaped_label}"', document)
+                    self.assertIn(f'>{label}</a>', document)
+                self.assertNotIn("Hostingerin Decode the Noise -haaste", document[document.index("Sertifikaatit"):] if lang == "fi" else document[document.index("Certifications"):])
+
+    def test_profile_credentials_reject_non_https_proofs(self):
+        for proof in ("http://example.com/credential", "javascript:alert(1)", "//example.com/credential", "https://user:pass@example.com/credential"):
+            with self.subTest(proof=proof):
+                self.assertFalse(build.valid_profile_proof(proof))
+
     def test_language_switch_maps_equivalent_subpage(self):
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
