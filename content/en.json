@@ -21,7 +21,16 @@
       "years": "2026–present"
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "label": "AI Foundations, OpenAI Academy, issued Dec 2026, valid until 16 June 2027",
+      "proof": "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a"
+    },
+    {
+      "label": "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued Dec 2026",
+      "proof": "https://academy.claude.com/verify/51982c070eb81e9dc0624cee486333c1"
+    }
+  ],
   "skills": [
     {
       "group": "Programming languages",
