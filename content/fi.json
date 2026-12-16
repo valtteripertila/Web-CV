@@ -21,7 +21,16 @@
       "years": "2026–nykyinen"
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "label": "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+      "proof": "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a"
+    },
+    {
+      "label": "AI Fluency: Framework and foundations, Claude Academy (kurssin suoritusmerkki), myönnetty joulukuussa 2026",
+      "proof": "https://academy.claude.com/verify/51982c070eb81e9dc0624cee486333c1"
+    }
+  ],
   "skills": [
     {
       "group": "Ohjelmointikielet",
@@ -172,6 +181,7 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "proofSkill": "Katso näyttö taidosta {skill}",
+    "verifyCredential": "Tarkista todistus: {name}",
     "emailMe": "Lähetä sähköpostia",
     "emailSubject": "Kesätyö / harjoittelu",
     "printVersion": "Tulostettava / PDF-versio",

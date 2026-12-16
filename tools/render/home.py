@@ -288,8 +288,12 @@ def _profile_items(values, ui):
     for value in values:
         if isinstance(value, dict) and value.get("proof"):
             label = value.get("label", "")
-            aria = ui.get("proofSkill", "See proof for {skill}").format(skill=label)
-            rows.append(f'<li><a class="skill-proof" href="{esc(value["proof"])}" aria-label="{esc(aria)}">{esc(label)}</a></li>')
+            proof = value["proof"]
+            external = proof.startswith("https://")
+            template = ui.get("verifyCredential", "Verify credential: {name}") if external else ui.get("proofSkill", "See proof for {skill}")
+            aria = template.format(name=label, skill=label)
+            rel = ' rel="noopener noreferrer"' if external else ""
+            rows.append(f'<li><a class="skill-proof" href="{esc(proof)}"{rel} aria-label="{esc(aria)}">{esc(label)}</a></li>')
         else:
             rows.append(f"<li>{esc(value.get('label', '') if isinstance(value, dict) else value)}</li>")
     return "<ul>" + "".join(rows) + "</ul>" if rows else ""
@@ -313,7 +317,8 @@ def _profile_skills(text, ui):
 def _profile_education(text, ui):
     education_parts = [[str(item.get(key, "")) for key in ("degree", "school", "years") if filled(item.get(key))]
                        for item in text.get("education", [])]
-    certs = [value for value in text.get("certifications", []) if filled(value)]
+    certs = [value for value in text.get("certifications", [])
+             if filled(value.get("label", "") if isinstance(value, dict) else value)]
     languages = [value for value in text.get("languages", []) if filled(value)]
     education_items = "".join(f'<li class="education-parts">{" ".join(f"<span>{esc(part)}</span>" for part in parts)}</li>'
                               for parts in education_parts if parts)

@@ -150,13 +150,24 @@ def _print_education(text, ui):
             education.append(parts)
     items = "".join(f'<li class="print-education-item">{" ".join(f"<span>{esc(_sentence_end(part) if index == len(parts) - 1 else part)}</span>" for index, part in enumerate(parts))}</li>'
                     for parts in education)
+    certifications = []
+    for credential in text.get("certifications", []):
+        if isinstance(credential, dict):
+            label = credential.get("label", "")
+            proof = credential.get("proof", "")
+            if filled(label):
+                certifications.append(f"<p>{link(proof, label) if proof else esc(label)}</p>")
+        elif filled(credential):
+            certifications.append(f"<p>{esc(credential)}</p>")
+    certification_html = (f'<h3>{esc(ui["fieldLabels"]["certifications"])}</h3>{"".join(certifications)}'
+                          if certifications else "")
     skills = []
     for group in text.get("skills", []):
         labels = [item.get("label", "") if isinstance(item, dict) else item for item in group.get("items", [])]
         labels = [label for label in labels if filled(label)]
         if labels:
             skills.append(f'<li><strong>{esc(group.get("group", ""))}:</strong> {esc(_sentence_end(", ".join(labels)))}</li>')
-    return items, "".join(skills)
+    return items, certification_html, "".join(skills)
 
 
 def _print_ai_profile(text, ui):
@@ -172,8 +183,8 @@ def print_body(lang, shared, text, timeline):
     header = _print_header(lang, shared, text, ui)
     projects = _print_projects(lang, text, timeline)
     experience = _print_experience(lang, timeline, ui)
-    education_items, skills = _print_education(text, ui)
-    education = f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{education_items}</ul></section>'
+    education_items, certification_html, skills = _print_education(text, ui)
+    education = f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{education_items}</ul>{certification_html}</section>'
     skill_section = f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{skills}</ul></section>'
     ai_profile = _print_ai_profile(text, ui)
     return f'<div class="cv-print">{header}{projects}{experience}{education}{skill_section}{ai_profile}</div>'
