@@ -22,7 +22,7 @@ UI_KEYS = [
         "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
         "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
         "mobileFoldDetails", "mobileFoldContribution",
-        "project", "role", "teamSize", "proofSkill", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
+        "project", "role", "teamSize", "proofSkill", "verifyCredential", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
 ]
 
 
@@ -52,6 +52,17 @@ def load_list(filename, errors):
         except (OSError, json.JSONDecodeError) as error:
                 errors.append(f"{filename}: {error}")
                 return []
+
+
+def valid_profile_proof(value):
+        if not isinstance(value, str):
+                return False
+        if re.fullmatch(r"#[a-z0-9]+(?:-[a-z0-9]+)*", value):
+                return True
+        if not value.startswith("https://") or re.search(r"\s", value):
+                return False
+        parsed = urlsplit(value)
+        return bool(parsed.netloc) and not parsed.username and not parsed.password
 
 
 def require(data, keys, filename, errors, prefix=""):
@@ -431,6 +442,7 @@ def validate(shared, en, fi, timeline, errors, site_root=SITE):
                 status_keys = []
         elif len(status_keys) != len(set(status_keys)):
                 errors.append("shared.json field heroStatusKeys: keys must be unique")
+        proof_items_by_lang = {}
         for lang, data in (("en", en), ("fi", fi)):
                 require(data, ["lang", "locale", "slugs", "headline", "summary", "education", "certifications", "skills", "languages", "ui", "hero", "profile"], f"{lang}.json", errors)
                 slugs = data.get("slugs", {})
@@ -475,6 +487,7 @@ def validate(shared, en, fi, timeline, errors, site_root=SITE):
                 for field in ("education", "skills", "certifications", "languages"):
                         if not isinstance(data.get(field), list):
                                 errors.append(f"{lang}.json field {field}: must be a list")
+                proof_items = []
                 for group_index, group in enumerate(data.get("skills", [])):
                         if not isinstance(group, dict) or not isinstance(group.get("group"), str) or not isinstance(group.get("items"), list):
                                 errors.append(f"{lang}.json skills[{group_index}]: expected a group name and items list")
@@ -482,15 +495,26 @@ def validate(shared, en, fi, timeline, errors, site_root=SITE):
                         for item_index, skill in enumerate(group["items"]):
                                 if isinstance(skill, str):
                                         continue
-                                if not isinstance(skill, dict) or not value_present(skill.get("label")) or not re.fullmatch(r"#[a-z0-9]+(?:-[a-z0-9]+)*", str(skill.get("proof", ""))):
+                                field = f"skills[{group_index}].items[{item_index}]"
+                                if not isinstance(skill, dict) or not value_present(skill.get("label")) or not valid_profile_proof(skill.get("proof")):
                                         errors.append(f"{lang}.json skills[{group_index}].items[{item_index}]: expected text or a labeled proof link")
+                                else:
+                                        proof_items.append((skill, field))
+                for cert_index, credential in enumerate(data.get("certifications", [])):
+                        if isinstance(credential, str):
+                                continue
+                        field = f"certifications[{cert_index}]"
+                        if not isinstance(credential, dict) or not value_present(credential.get("label")) or not valid_profile_proof(credential.get("proof")):
+                                errors.append(f"{lang}.json {field}: expected a labeled certification with an anchor or https verification URL")
+                        else:
+                                proof_items.append((credential, field))
+                proof_items_by_lang[lang] = proof_items
         ids = {item.get("id") for item in timeline if isinstance(item, dict) and isinstance(item.get("id"), str)}
-        for lang, data in (("en", en), ("fi", fi)):
-                for group in data.get("skills", []):
-                        if isinstance(group, dict):
-                                for skill in group.get("items", []):
-                                        if isinstance(skill, dict) and isinstance(skill.get("proof"), str) and skill["proof"][1:] not in ids:
-                                                errors.append(f"{lang}.json skill {skill.get('label', '')}: proof target is missing from timeline")
+        for lang in ("en", "fi"):
+                for item, field in proof_items_by_lang.get(lang, []):
+                        proof = item.get("proof", "")
+                        if proof.startswith("#") and proof[1:] not in ids:
+                                errors.append(f"{lang}.json {field}: proof target is missing from timeline")
         validate_timeline(timeline, errors, site_root)
 
 
