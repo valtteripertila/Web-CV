@@ -544,6 +544,18 @@ def print_body(lang, shared, text, timeline):
         if parts:
             education.append(parts)
     education_html = "".join(f'<li class="print-education-item">{" ".join(f"<span>{esc(sentence_end(part) if index == len(parts) - 1 else part)}</span>" for index, part in enumerate(parts))}</li>' for parts in education)
+    certifications = [value for value in text.get("certifications", [])
+                      if filled(value.get("label", "") if isinstance(value, dict) else value)]
+    certification_items = []
+    for credential in certifications:
+        if isinstance(credential, dict):
+            label = credential.get("label", "")
+            proof = credential.get("proof", "")
+            certification_items.append(f"<p>{link(proof, label) if proof else esc(label)}</p>")
+        else:
+            certification_items.append(f"<p>{esc(credential)}</p>")
+    certifications_html = (f'<h3>{esc(ui["fieldLabels"]["certifications"])}</h3>{"".join(certification_items)}'
+                           if certification_items else "")
     skill_groups = []
     for group in text.get("skills", []):
         labels = [item.get("label", "") if isinstance(item, dict) else item for item in group.get("items", [])]
@@ -631,7 +643,7 @@ def print_body(lang, shared, text, timeline):
     return (f'<div class="cv-print"><header><h1>{esc(shared.get("name", ""))}</h1>{intro_html}<div class="print-contact">{contact_html}</div>'
             f'<p class="print-availability"><strong>{esc(ui["printAvailability"])}:</strong> {availability_html}</p></header>'
             f'<section class="print-section" id="print-projects"><h2>{esc(ui["printProjects"])}</h2>{"".join(projects)}</section>{role_html}'
-            f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{education_html}</ul></section>'
+            f'<section class="print-section" id="print-education"><h2>{esc(ui["printEducation"])}</h2><ul>{education_html}</ul>{certifications_html}</section>'
             f'<section class="print-section" id="print-skills"><h2>{esc(ui["printSkills"])}</h2><ul class="print-skills">{"".join(skill_groups)}</ul></section>{ai_profile}</div>')
 
 def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass, root, sample=False):
