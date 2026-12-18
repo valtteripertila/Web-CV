@@ -234,7 +234,8 @@ footer p { margin: 0; }
   .cv-print .print-section { padding: 1mm 0; border: 0; }
   .cv-print ul { margin: 0; padding-left: 4mm; }
   .cv-print li + li { margin-top: 0; }
-  .cv-print .print-skills { columns: 2; }
+  .cv-print .print-skills { columns: 1; }
+  .cv-print .print-skills li { break-inside: avoid; }
   .cv-print .print-project { break-inside: avoid; margin: 0 0 .8mm; }
   .cv-print .print-project p { display: block; margin: 0; }
   .cv-print .print-project .print-event { display: flex; flex-wrap: wrap; gap: 0 3mm; }
