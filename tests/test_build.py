@@ -313,6 +313,8 @@ class BuildTests(unittest.TestCase):
         self.assertIn('button.textContent = light ? button.getAttribute("data-dark-label") : button.getAttribute("data-light-label");',script)
         for lang,text,path in (("en",en,ROOT/"site/index.html"),("fi",fi,ROOT/"site/fi/index.html")):
             with self.subTest(lang=lang):
+                self.assertIn(text["ui"]["themeLabelLight"], text["ui"]["themeToLight"])
+                self.assertIn(text["ui"]["themeLabelDark"], text["ui"]["themeToDark"])
                 document=path.read_text(encoding="utf-8")
                 self.assertIn(f'data-light-label="{text["ui"]["themeLabelLight"]}"',document)
                 self.assertIn(f'data-dark-label="{text["ui"]["themeLabelDark"]}"',document)
