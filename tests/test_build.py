@@ -372,6 +372,23 @@ class BuildTests(unittest.TestCase):
             self.assertIn(label,doc)
             self.assertIn('size: A4', (ROOT/"site/style.css").read_text(encoding="utf-8"))
 
+    def test_print_skills_block_renders_one_item_per_group(self):
+        for lang, page in (
+            ("en", ROOT/"site/cv-print/index.html"),
+            ("fi", ROOT/"site/fi/cv-print/index.html"),
+        ):
+            with self.subTest(lang=lang):
+                data=json.loads((ROOT/f"content/{lang}.json").read_text(encoding="utf-8"))
+                document=page.read_text(encoding="utf-8")
+                skills=re.search(r'<ul class="print-skills">(.*?)</ul>', document, re.DOTALL)
+                self.assertIsNotNone(skills)
+                expected=sum(
+                    any((item.get("label", "") if isinstance(item, dict) else item).strip()
+                        for item in group.get("items", []))
+                    for group in data.get("skills", [])
+                )
+                self.assertEqual(expected, len(re.findall(r"<li(?:\s[^>]*)?>", skills.group(1))))
+
     def test_hero_email_cta_has_encoded_localized_subject_and_social_links(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
