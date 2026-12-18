@@ -372,7 +372,10 @@ class BuildTests(unittest.TestCase):
             self.assertIn(label,doc)
             self.assertIn('size: A4', (ROOT/"site/style.css").read_text(encoding="utf-8"))
 
-    def test_print_skills_block_renders_one_item_per_group(self):
+    def test_print_skills_groups_stay_unbroken_and_render_one_item_per_group(self):
+        css=(ROOT/"site/style.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.cv-print \.print-skills\s*\{\s*columns:\s*1;\s*\}")
+        self.assertRegex(css, r"\.cv-print \.print-skills li\s*\{\s*break-inside:\s*avoid;\s*\}")
         for lang, page in (
             ("en", ROOT/"site/cv-print/index.html"),
             ("fi", ROOT/"site/fi/cv-print/index.html"),
