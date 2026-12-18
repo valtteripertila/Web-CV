@@ -790,6 +790,21 @@ class BuildTests(unittest.TestCase):
             build.validate_media([{"file":"ok.svg","alt":{"en":"","fi":""}}],1,"media",root,alt_errors)
             self.assertTrue(any("alt text is required" in issue for issue in alt_errors))
 
+    def test_responsive_timeline_thumbnails_use_webp_in_both_languages(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        responsive_files = []
+        for entry in timeline:
+            project = entry.get("project", {}) if entry.get("type") == "hackathon" else entry
+            for media in project.get("media", []):
+                responsive_files.extend(row.get("file", "") for row in media.get("responsive", []))
+        self.assertTrue(responsive_files)
+        self.assertTrue(all(filename.endswith(".webp") for filename in responsive_files))
+        for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
+            document = page.read_text(encoding="utf-8")
+            prefix = "../" if lang == "fi" else ""
+            for filename in responsive_files:
+                self.assertIn(f'{prefix}img/{filename}', document)
+
     def test_timeline_optional_empty_fields_are_valid_and_filters_need_two_types(self):
         project={"type":"project","date":"2025-03","title":"SAMPLE project","role":{"en":"","fi":""},"description":{"en":"","fi":""},"tags":[],"links":{"demo":"","code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
         errors=[]; build.validate_timeline([project],errors)

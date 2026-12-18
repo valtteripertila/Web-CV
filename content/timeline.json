@@ -98,11 +98,11 @@
           "file": "shill-or-chill/demo.webp",
           "responsive": [
             {
-              "file": "shill-or-chill/demo-320.jpg",
+              "file": "shill-or-chill/demo-320.webp",
               "width": 320
             },
             {
-              "file": "shill-or-chill/demo-640.jpg",
+              "file": "shill-or-chill/demo-640.webp",
               "width": 640
             }
           ],
@@ -317,11 +317,11 @@
           "file": "trace/demo.webp",
           "responsive": [
             {
-              "file": "trace/demo-320.jpg",
+              "file": "trace/demo-320.webp",
               "width": 320
             },
             {
-              "file": "trace/demo-640.jpg",
+              "file": "trace/demo-640.webp",
               "width": 640
             }
           ],
