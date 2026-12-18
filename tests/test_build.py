@@ -412,6 +412,10 @@ class BuildTests(unittest.TestCase):
                     article = re.search(rf'<article id="{re.escape(item["id"])}".*?</article>', document, re.DOTALL)
                     self.assertIsNotNone(article)
                     self.assertIn('class="fold-closed challenge-details" open', article.group(0))
+                    challenge_fold = re.search(r'<details class="fold-closed challenge-details" open>(.*?)</details>', article.group(0), re.DOTALL)
+                    self.assertIsNotNone(challenge_fold)
+                    self.assertNotIn("<details", challenge_fold.group(1))
+                    self.assertIn('<div class="code challenge-code">', challenge_fold.group(1))
                 self.assertEqual(0, sitebuilder.count_external_resources(document))
 
     def test_evidence_skills_link_to_existing_timeline_anchors_with_localized_aria(self):

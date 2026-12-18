@@ -170,7 +170,7 @@ def _hackathon_challenges(item, lang, ui):
         rows.append((localized_text(challenge.get("track", ""), lang), challenge.get("description", {}).get(lang, "")))
         if challenge.get("team_context"):
             rows.append(("team_context", localized_text(challenge["team_context"], lang)))
-    panel = closed_fold(code_panel(rows, "challenge-code", ui), ui["mobileFoldDetails"])
+    panel = code_panel(rows, "challenge-code", ui)
     return closed_fold(panel, ui["fullChallengeDescriptions"], "challenge-details") if rows else ""
 
 
