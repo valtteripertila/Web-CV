@@ -270,7 +270,7 @@ def timeline_sort_key(pair):
 
 def visible_timeline_items(timeline):
     return [(index, item) for index, item in enumerate(timeline)
-            if item.get("type") != "role" or item.get("id") in VISIBLE_ROLE_IDS]
+            if item.get("type") != "role" or item.get("id") in VISIBLE_ROLE_IDS or item.get("compact") is True]
 
 
 def result_summary(items, lang):

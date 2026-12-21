@@ -107,7 +107,19 @@ def _print_projects(lang, text, timeline):
 
 def _print_role_cards(lang, roles, ui):
     cards = []
-    for role in roles:
+    index = 0
+    while index < len(roles):
+        role = roles[index]
+        if role.get("compact") is True:
+            end = index + 1
+            while end < len(roles) and roles[end].get("compact") is True:
+                end += 1
+            lines = [localized_text(item.get("compact_text", {}), lang) for item in roles[index:end]]
+            lines = [line for line in lines if line]
+            text = "".join(f"<p>{esc(line)}</p>" for line in lines)
+            cards.append(f'<div class="print-role-compact print-earlier-work"><p class="print-role-heading"><strong>{esc(ui["earlierWorkExperience"])}</strong></p>{text}</div>')
+            index = end
+            continue
         role_date = display_date({"date": role.get("start", "")}, lang)
         if role.get("end"):
             if role["end"] != role.get("start", ""):
@@ -118,17 +130,19 @@ def _print_role_cards(lang, roles, ui):
         employer = role.get("employer", "")
         role_label = title
         if role.get("id") == "art-zenter-academy":
-            role_label = ("Kali Majapahit Instructor (martial arts), junior class"
-                          if lang == "en" else "Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä")
+            role_label = localized_text(role.get("role", {}), lang)
             role_date = "Jan 2024 – present" if lang == "en" else "tammikuu 2024 – nyt"
         if role.get("id") == "forward-forever" and lang == "en":
             role_date = "Aug 2021"
         points = role.get("points", {}).get(lang, [])
-        if role.get("id") in {"forward-forever", "art-zenter-academy"}:
+        if role.get("id") == "forward-forever":
             points = points[:2]
         bullets = f'<ul>{"".join(f"<li>{esc(_sentence_end(point))}</li>" for point in points)}</ul>' if points else ""
+        note = localized_text(role.get("note", {}), lang)
+        note_html = f'<p class="print-role-note">{esc(note)}</p>' if note else ""
         cards.append(f'<div class="print-role-compact"><p class="print-role-heading"><strong>{esc(role_label)}</strong> '
-                     f'<span>{esc(employer)}</span> <span>{esc(role_date)}</span></p>{bullets}</div>')
+                     f'<span>{esc(employer)}</span> <span>{esc(role_date)}</span></p>{note_html}{bullets}</div>')
+        index += 1
     return cards
 
 

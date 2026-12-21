@@ -568,11 +568,11 @@ class BuildTests(unittest.TestCase):
                 if lang == "en":
                     self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>", printed_text)
                     self.assertIn("Built a mobile application with Microsoft Power Platform to track work hours and activity.", printed_text)
-                    self.assertIn("Kali Majapahit Instructor (martial arts), junior class</strong> <span>Art Zenter Academy</span> <span>Jan 2024 – present</span>", printed_text)
+                    self.assertIn("Kali Majapahit instructor, junior class</strong> <span>Art Zenter Academy</span> <span>Jan 2024 – present</span>", printed_text)
                 else:
                     self.assertIn("Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", printed_text)
                     self.assertIn("Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", printed_text)
-                    self.assertIn("Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä</strong> <span>Art Zenter Academy</span> <span>tammikuu 2024 – nyt</span>", printed_text)
+                    self.assertIn("Kali Majapahit -ohjaaja, junioriryhmä</strong> <span>Art Zenter Academy</span> <span>tammikuu 2024 – nyt</span>", printed_text)
                 self.assertLess(printed.index('id="print-skills"'), printed.index('id="print-profile"'))
                 self.assertNotIn("Hybridiarena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
@@ -765,7 +765,7 @@ class BuildTests(unittest.TestCase):
                 build.validate(shared, invalid_en, fi, timeline, errors)
                 self.assertTrue(any(expected in error for error in errors), errors)
 
-    def test_llms_omits_hidden_roles_and_sorts_visible_roles(self):
+    def test_llms_includes_compact_roles_and_sorts_visible_roles(self):
         shared = json.loads((ROOT / "content/shared.json").read_text(encoding="utf-8"))
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
@@ -773,10 +773,70 @@ class BuildTests(unittest.TestCase):
         pages = sitebuilder.page_dirs(en, fi, False)
         llms = sitebuilder.make_llms(shared, en, fi, timeline, pages, shared["domain"])
         self.assertIn("Summer worker · Forward Forever", llms)
-        self.assertIn("Kali Majapahit Instructor, junior class · Art Zenter Academy", llms)
-        for hidden_title in ("Food service worker", "Camp assistant, Isonen", "Assistant Instructor", "Kitchen assistant"):
-            self.assertNotIn(hidden_title, llms)
-        self.assertLess(llms.index("Summer worker · Forward Forever"), llms.index("Kali Majapahit Instructor, junior class · Art Zenter Academy"))
+        self.assertIn("Kali Majapahit instructor, junior class · Art Zenter Academy", llms)
+        compact_lines = [item["compact_text"]["en"] for item in timeline if item.get("compact")]
+        for line in compact_lines:
+            self.assertIn(line, llms)
+        self.assertEqual(4, sum(item.get("type") == "role" and item.get("compact") is True for item in timeline))
+        self.assertLess(llms.index("Summer worker · Forward Forever"), llms.index("Kali Majapahit instructor, junior class · Art Zenter Academy"))
+        self.assertLess(llms.index("Kali Majapahit instructor, junior class · Art Zenter Academy"), llms.index(compact_lines[0]))
+
+    def test_compact_earlier_roles_are_grouped_in_home_print_and_filter(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        compact = [item for item in timeline if item.get("compact") is True]
+        self.assertEqual(4, len(compact))
+        expected = [item["compact_text"]["en"] for item in compact]
+        home = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        group_matches = re.findall(r'<article class="timeline-entry compact-role-group".*?</article>', home, re.DOTALL)
+        self.assertEqual(1, len(group_matches))
+        group = html.unescape(group_matches[0])
+        self.assertIn("Earlier work experience", group)
+        self.assertEqual(4, group.count("<li>"))
+        for line in expected:
+            self.assertIn(line, group)
+        self.assertLess(group.index(expected[0]), group.index(expected[1]))
+        self.assertLess(group.index(expected[1]), group.index(expected[2]))
+        self.assertLess(group.index(expected[2]), group.index(expected[3]))
+        self.assertIn('<span>roles</span><span class="filter-count">6</span>', home)
+        printed = (ROOT / "site/cv-print/index.html").read_text(encoding="utf-8")
+        print_group = re.search(r'<div class="print-role-compact print-earlier-work">.*?</div>', printed, re.DOTALL)
+        self.assertIsNotNone(print_group)
+        for line in expected:
+            self.assertIn(line, html.unescape(print_group.group(0)))
+        self.assertEqual(1, printed.count('class="print-role-compact print-earlier-work"'))
+
+    def test_art_zenter_and_forward_role_facts_render_bilingually(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        art = next(item for item in timeline if item.get("id") == "art-zenter-academy")
+        forward = next(item for item in timeline if item.get("id") == "forward-forever")
+        site = next(item for item in timeline if item.get("id") == "this-cv-site")
+        expected = {
+            "en": {
+                "note": "Kali Majapahit is a Southeast Asian martial arts system. I have trained in it since 2014.",
+                "points": ["Lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.", "Taught junior and adult classes in parallel for one year; now teach juniors and cover adult classes from time to time.", "Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions."],
+                "forward": ["Built a mobile application with Microsoft Power Platform to track work hours and activity.", "Tested coding instructions and reported my findings to my employer, who later passed them on to a school for teaching coding."],
+            },
+            "fi": {
+                "note": "Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Olen harjoitellut sitä vuodesta 2014.",
+                "points": ["Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.", "Opetin yhden vuoden ajan sekä juniori- että aikuisryhmiä; nyt opetan junioreita ja sijaistan aikuisryhmissä aika ajoin.", "Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta."],
+                "forward": ["Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", "Testasin ohjelmointiohjeet ja raportoin havainnot työnantajalleni, joka välitti ne myöhemmin koululle ohjelmoinnin opetusta varten."],
+            },
+        }
+        self.assertEqual("Designed the content model, layout and quality checks; built with AI coding agents under my review.", site["role"]["en"])
+        for lang, home_path, print_path in (("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"), ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html")):
+            home = html.unescape(home_path.read_text(encoding="utf-8"))
+            printed = html.unescape(print_path.read_text(encoding="utf-8"))
+            self.assertEqual(expected[lang]["note"], art["note"][lang])
+            self.assertIn(expected[lang]["note"], home)
+            self.assertIn(expected[lang]["note"], printed)
+            for point in expected[lang]["points"]:
+                self.assertIn(point, art["points"][lang])
+                self.assertIn(point, home)
+                self.assertIn(point, printed)
+            for point in expected[lang]["forward"]:
+                self.assertIn(point, forward["points"][lang])
+                self.assertIn(point, home)
+                self.assertIn(point, printed)
 
     def test_footer_hides_build_facts_but_keeps_copyright_and_back_to_top(self):
         documents=list((ROOT/"site").rglob("*.html"))
@@ -913,6 +973,10 @@ class BuildTests(unittest.TestCase):
                 for entry in timeline:
                     entry_id = entry.get("id")
                     if not entry_id:
+                        continue
+                    if entry.get("compact") is True:
+                        self.assertNotIn(f'<article id="{entry_id}"', path.read_text(encoding="utf-8"), entry_id)
+                        self.assertIn(entry["compact_text"][lang], html.unescape(path.read_text(encoding="utf-8")), entry_id)
                         continue
                     match = re.search(rf'<article id="{re.escape(entry_id)}".*?</article>', path.read_text(encoding="utf-8"), re.DOTALL)
                     self.assertIsNotNone(match, entry_id)

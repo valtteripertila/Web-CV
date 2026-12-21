@@ -58,6 +58,11 @@ def _append_hackathon(lines, event, lang):
 def _append_role(lines, event, lang):
     if event.get("type") != "role":
         return
+    if event.get("compact") is True:
+        compact_line = localized_text(event.get("compact_text", {}), lang)
+        if real(compact_line):
+            lines.append(compact_line)
+        return
     role_title = localized_text(event.get("role", {}), lang)
     role_date = display_date({"date": event.get("start", "")}, lang)
     if event.get("end"):

@@ -279,10 +279,31 @@ def _timeline_entry(item, entry_index, lang, ui, sample, root):
             f'<div class="entry-card"><div class="entry-layout{has_media}"><div class="entry-text">{content}</div>{media}</div></div></article>')
 
 
+def _compact_role_group(items, lang, ui):
+    lines = [localized_text(item.get("compact_text", {}), lang) for item in items]
+    lines = [line for line in lines if line]
+    content = "".join(f"<li>{esc(line)}</li>" for line in lines)
+    return (f'<article class="timeline-entry compact-role-group" data-kind="role"><div class="entry-date" aria-hidden="true"></div>'
+            f'<div class="entry-card"><div class="entry-layout"><div class="entry-text"><span class="entry-kind">{esc(ui["role"])}</span>'
+            f'<h3>{esc(ui["earlierWorkExperience"])}</h3><ul class="compact-role-lines">{content}</ul></div></div></div></article>')
+
+
 def _timeline_section(entries, lang, ui, sample, root):
     ordered = [item for _, item in sorted(visible_timeline_items(entries), key=timeline_sort_key, reverse=True)]
     filters = _timeline_filters(ordered, ui)
-    cards = [_timeline_entry(item, index, lang, ui, sample, root) for index, item in enumerate(ordered)]
+    cards = []
+    index = 0
+    while index < len(ordered):
+        item = ordered[index]
+        if item.get("type") == "role" and item.get("compact") is True:
+            end = index + 1
+            while end < len(ordered) and ordered[end].get("type") == "role" and ordered[end].get("compact") is True:
+                end += 1
+            cards.append(_compact_role_group(ordered[index:end], lang, ui))
+            index = end
+            continue
+        cards.append(_timeline_entry(item, index, lang, ui, sample, root))
+        index += 1
     if not cards:
         return ""
     return f'<section id="timeline">{heading(ui["timeline"])}{filters}<div class="timeline">{"".join(cards)}</div></section>'

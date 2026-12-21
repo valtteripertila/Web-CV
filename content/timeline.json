@@ -221,8 +221,8 @@
       "fi": "Tämä CV-sivusto"
     },
     "role": {
-      "en": "Designed the content model, layout and quality checks; implemented with AI coding assistants.",
-      "fi": "Suunnittelin sisältömallin, ulkoasun ja laatutarkistukset; toteutus tehtiin tekoälyavustajilla."
+      "en": "Designed the content model, layout and quality checks; built with AI coding agents under my review.",
+      "fi": "Suunnittelin sisältömallin, ulkoasun ja laatutarkistukset; rakensin sivuston tekoälykoodausagenttien avulla ja tarkistin työn itse."
     },
     "description": {
       "en": "A bilingual (EN/FI) static CV generated from structured JSON by a dependency-free Python script. Automated checks cover links, language parity, color contrast and external requests, and the site is deployed to Cloudflare Workers through GitHub.",
@@ -360,25 +360,23 @@
     "end": "",
     "employer": "Art Zenter Academy",
     "role": {
-      "en": "Kali Majapahit Instructor, junior class",
+      "en": "Kali Majapahit instructor, junior class",
       "fi": "Kali Majapahit -ohjaaja, junioriryhmä"
     },
     "note": {
-      "en": "Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.",
-      "fi": "Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Harjoitellut lajia vuodesta 2014."
+      "en": "Kali Majapahit is a Southeast Asian martial arts system. I have trained in it since 2014.",
+      "fi": "Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Olen harjoitellut sitä vuodesta 2014."
     },
     "points": {
       "en": [
-        "Currently lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.",
-        "Experience in teaching adults: taught junior and adult classes in parallel for one year, and cover adult classes from time to time.",
-        "Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions.",
-        "Began as an assistant instructor at the same academy and progressed quickly to teaching independently."
+        "Lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.",
+        "Taught junior and adult classes in parallel for one year; now teach juniors and cover adult classes from time to time.",
+        "Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions."
       ],
       "fi": [
         "Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.",
-        "Kokemusta myös aikuisten opettamisesta: pidin yhden vuoden ajan sekä juniori- että aikuisryhmiä ja sijaistan aikuisryhmissä aika ajoin.",
-        "Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta.",
-        "Aloitin saman akatemian apuohjaajana ja siirryin nopeasti itsenäiseen ohjaamiseen."
+        "Opetin yhden vuoden ajan sekä juniori- että aikuisryhmiä; nyt opetan junioreita ja sijaistan aikuisryhmissä aika ajoin.",
+        "Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta."
       ]
     },
     "id": "art-zenter-academy",
@@ -402,6 +400,38 @@
         "Lisukkeiden valmistaminen",
         "Keittiön puhtaanapito"
       ]
+    },
+    "id": "espoo-catering-2023",
+    "compact": true,
+    "relevance": "other",
+    "compact_text": {
+      "en": "July 2023 – Espoo Catering Oy, food service worker (summer job): prepared side dishes and kept the kitchen clean.",
+      "fi": "Heinäkuu 2023 – Espoo Catering Oy, ruokapalvelutyöntekijä (kesätyö): valmistin lisukkeita ja pidin keittiön siistinä."
+    }
+  },
+  {
+    "type": "role",
+    "start": "2022-06",
+    "end": "2022-06",
+    "employer": "Art Zenter Academy",
+    "role": {
+      "en": "Assistant instructor (summer job)",
+      "fi": "Apuohjaaja (kesätyö)"
+    },
+    "points": {
+      "en": [
+        "Led a group of primary-school-age children"
+      ],
+      "fi": [
+        "Alakouluikäisten lasten ryhmän ohjaaminen"
+      ]
+    },
+    "id": "art-zenter-academy-summer-2022",
+    "compact": true,
+    "relevance": "other",
+    "compact_text": {
+      "en": "June 2022 – Art Zenter Academy, assistant instructor (summer job): led a group of primary-school-age children.",
+      "fi": "Kesäkuu 2022 – Art Zenter Academy, apuohjaaja (kesätyö): ohjasin alakouluikäisten lasten ryhmää."
     }
   },
   {
@@ -420,24 +450,13 @@
       "fi": [
         "Leiriavustajana rippileirillä"
       ]
-    }
-  },
-  {
-    "type": "role",
-    "start": "2022-06",
-    "end": "2022-06",
-    "employer": "Art Zenter Academy",
-    "role": {
-      "en": "Assistant Instructor (summer job)",
-      "fi": "Assistant Instructor (kesätyö)"
     },
-    "points": {
-      "en": [
-        "Led a group of primary-school-age children"
-      ],
-      "fi": [
-        "Alakouluikäisten lasten ryhmän ohjaaminen"
-      ]
+    "id": "espoo-cathedral-parish-2022",
+    "compact": true,
+    "relevance": "other",
+    "compact_text": {
+      "en": "June 2022 – Espoo Cathedral Parish, confirmation camp assistant, Isonen (summer job): assisted at the camp.",
+      "fi": "Kesäkuu 2022 – Espoo Cathedral Parish, rippileirin isonen (kesätyö): avustin leirillä."
     }
   },
   {
@@ -460,6 +479,13 @@
         "Asiakaspalvelu",
         "Ravintolan puhtaanapito"
       ]
+    },
+    "id": "ravintola-madison-2021",
+    "compact": true,
+    "relevance": "other",
+    "compact_text": {
+      "en": "September–October 2021 – Ravintola Madison, kitchen assistant (work-experience placement): worked the cash register, served customers and kept the restaurant clean.",
+      "fi": "Syyskuu–lokakuu 2021 – Ravintola Madison, keittiöapulainen (TET-harjoittelu): työskentelin kassalla, palvelin asiakkaita ja pidin ravintolan siistinä."
     }
   },
   {
@@ -474,11 +500,11 @@
     "points": {
       "en": [
         "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
-      "Tested coding instructions and reported back; they were later sent to a school for teaching coding."
+        "Tested coding instructions and reported my findings to my employer, who later passed them on to a school for teaching coding."
       ],
       "fi": [
         "Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.",
-      "Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen."
+        "Testasin ohjelmointiohjeet ja raportoin havainnot työnantajalleni, joka välitti ne myöhemmin koululle ohjelmoinnin opetusta varten."
       ]
     },
     "id": "forward-forever",

@@ -213,7 +213,8 @@
     },
     "fullSizeImage": "View full-size image",
     "closeLightbox": "Close image",
-    "printMyRole": "My role"
+    "printMyRole": "My role",
+    "earlierWorkExperience": "Earlier work experience"
   },
   "hero": {
     "prompt": "whoami",

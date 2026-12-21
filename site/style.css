@@ -135,6 +135,8 @@ footer p { margin: 0; }
 .timeline-entry { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); position: relative; margin: 0 0 var(--space-2); gap: 1rem; }
 .timeline-entry[hidden] { display: none; }
 .entry-date { color: var(--muted); text-align: right; padding-top: 1rem; }
+.compact-role-lines { list-style: none; margin: .35rem 0 0; padding: 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.compact-role-lines li + li { margin-top: .2rem; }
 .entry-card { min-width: 0; padding: var(--space-2); border: 1px solid var(--border); border-radius: .3rem; background: var(--surface); }
 .entry-layout { min-width: 0; }
 .entry-layout.has-media { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space-2); }
@@ -238,7 +240,9 @@ footer p { margin: 0; }
   .cv-print .print-skills li { break-inside: avoid; }
   .cv-print .print-project { break-inside: avoid; margin: 0 0 .8mm; }
   .cv-print .print-project p { display: block; margin: 0; }
+  .cv-print .print-role-note { color: var(--muted); font-style: italic; }
   .cv-print .print-project .print-event { display: flex; flex-wrap: wrap; gap: 0 3mm; }
+  .cv-print .print-earlier-work p:not(.print-role-heading) { margin-bottom: .4mm; }
   .cv-print .print-contact, .cv-print .print-availability, .cv-print .print-role-heading, .cv-print .print-links { gap: 0 3mm; }
   .cv-print .print-result { margin-left: 1mm; }
   .cv-print a { color: #000; }

@@ -21,7 +21,7 @@ UI_KEYS = [
     "externalRequests", "siteBytes", "contrastPass", "contrastFail", "changelogIntro", "nowIntro", "updated",
     "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
     "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
-    "mobileFoldDetails", "mobileFoldContribution",
+    "mobileFoldDetails", "mobileFoldContribution", "earlierWorkExperience",
     "project", "role", "teamSize", "proofSkill", "verifyCredential", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
 ]
 
@@ -422,6 +422,15 @@ def _validate_role(item, number, errors):
         errors.append(f"timeline.json entry {number} field employer: required")
     if "note" in item:
         validate_bilingual(item.get("note"), "timeline.json", number, "note", errors)
+    if "compact" in item and type(item["compact"]) is not bool:
+        errors.append(f"timeline.json entry {number} field compact: must be a boolean")
+    if item.get("compact") is True or "compact_text" in item:
+        compact_text = item.get("compact_text")
+        validate_bilingual(compact_text, "timeline.json", number, "compact_text", errors)
+        if isinstance(compact_text, dict):
+            for lang in ("en", "fi"):
+                if not value_present(compact_text.get(lang)):
+                    errors.append(f"timeline.json entry {number} field compact_text.{lang}: required string")
 
 
 def _validate_entry_content(item, number, kind, site_root, errors):

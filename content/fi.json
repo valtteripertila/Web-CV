@@ -213,7 +213,8 @@
     },
     "fullSizeImage": "Avaa kuva täysikokoisena",
     "closeLightbox": "Sulje kuva",
-    "printMyRole": "Oma rooli"
+    "printMyRole": "Oma rooli",
+    "earlierWorkExperience": "Aiempi työkokemus"
   },
   "hero": {
     "prompt": "whoami",
