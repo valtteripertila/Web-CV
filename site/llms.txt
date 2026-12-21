@@ -7,7 +7,7 @@ Tools and practices: Git and GitHub, GitHub Actions, Cloudflare Workers, Automat
 Data and AI: LLM and vision-language model APIs, Dataset preparation
 Aalto Computer Science student building web and AI projects. Won a Junction 2026 challenge. Available 26 Apr – 5 Sep 2027, open to part time during and after.
 I use AI tools in my work and disclose their use. My usual workflow is Claude for planning, Codex for building and GitHub Copilot for reviewing. In the Junction project, Copilot and Codex wrote code in roughly equal measure. This website is built with Codex. I review all AI-generated output myself.
-Based in Espoo. Looking for a summer 2027 job or internship in software development.
+Based in Espoo, Finland. Looking for a summer 2027 job or internship in software development.
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
 Junction 2026: Hype Areena, Espoo. 48-hour hackathon.
 My role:
@@ -42,8 +42,8 @@ Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Au
 Data ja tekoäly: LLM- ja näkö-kielimallien rajapinnat, Datasettien valmistelu
 Aallon tietojenkäsittelytieteen opiskelija; web- ja tekoälyprojekteja. Junction 2026 -voittaja. Vapaana 26.4.–5.9.2027; osa-aikatyö myös sen aikana ja jälkeen.
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä. Tavallinen työnkulku on Claude suunnitteluun, Codex rakentamiseen ja GitHub Copilot katselmointiin. Junction-projektissa Copilot ja Codex kirjoittivat koodia suunnilleen yhtä paljon. Tämä verkkosivusto on rakennettu Codexilla. Tarkistan itse kaiken tekoälyn tuottaman tulosteen.
-Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
-Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
+Sijainti: Espoo. Haussa: kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
+Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle sen aikana ja jälkeen
 Junction 2026: Hype Areena, Espoo. 48 tunnin hackathon.
 Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.

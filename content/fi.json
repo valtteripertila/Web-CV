@@ -217,15 +217,15 @@
     "status": [
       {
         "key": "location",
-        "value": "Espoo, Suomi"
+        "value": "Espoo"
       },
       {
         "key": "looking_for",
-        "value": "Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä"
+        "value": "kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä"
       },
       {
         "key": "availability",
-        "value": "Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen"
+        "value": "Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle sen aikana ja jälkeen"
       }
     ]
   }

@@ -696,6 +696,7 @@ class BuildTests(unittest.TestCase):
         }
         for lang in ("en", "fi"):
             with self.subTest(lang=lang):
+                data = json.loads((ROOT / f"content/{lang}.json").read_text(encoding="utf-8"))
                 home = (ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")).read_text(encoding="utf-8")
                 printed = (ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")).read_text(encoding="utf-8")
                 for phrase in exact[lang]["junction"]:
@@ -711,9 +712,13 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>" if lang == "en" else "Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", html.unescape(printed))
                 self.assertIn("Python (university, high school)" if lang == "en" else "Python (yliopisto, lukio)", home + printed)
                 self.assertIn("Scala (university)" if lang == "en" else "Scala (yliopisto)", home + printed)
-                intro = "Based in Espoo. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."
+                intro = "Based in Espoo, Finland. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo. Haussa: kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."
                 self.assertIn(intro, html.unescape(home))
                 self.assertIn(intro, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                availability = "Available 26 Apr – 5 Sep 2027 · open to part time during and after" if lang == "en" else "Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle sen aikana ja jälkeen"
+                self.assertIn(availability, html.unescape(printed))
+                self.assertIn(availability, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                self.assertIn(f'<meta name="description" content="{html.escape(data["ui"]["meta_description"], quote=True)}">', html.unescape(home))
                 self.assertNotIn("Learned Power BI", home + printed)
                 self.assertNotIn("Opettelin Power BI:n perusteita", home + printed)
 
