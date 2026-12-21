@@ -357,7 +357,7 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(150 <= len(en["ui"]["meta_description"]) <= 160)
         self.assertTrue(150 <= len(fi["ui"]["meta_description"]) <= 160)
         self.assertEqual("Valtteri Pertilä – Computer Science student, web and AI", en["ui"]["meta_title"])
-        self.assertEqual("Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija", fi["ui"]["meta_title"])
+        self.assertEqual("Valtteri Pertilä – Tietotekniikan opiskelija", fi["ui"]["meta_title"])
         self.assertLessEqual(len(en["ui"]["meta_title"]), 65)
         self.assertLessEqual(len(fi["ui"]["meta_title"]), 65)
         self.assertEqual([],check.seo_description_check())
