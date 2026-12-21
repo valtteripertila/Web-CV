@@ -21,7 +21,7 @@ UI_KEYS = [
     "externalRequests", "siteBytes", "contrastPass", "contrastFail", "changelogIntro", "nowIntro", "updated",
     "buildChecked", "contrastLabel", "lighthouseLabel", "lighthouseFooter", "timeline", "profile", "whatBuilt",
     "learned", "filterLegend", "filterAll", "filterHackathons", "filterProjects", "filterRoles", "hackathon", "contributionSummary",
-    "mobileFoldDetails", "mobileFoldContribution",
+    "mobileFoldDetails", "mobileFoldContribution", "earlierWorkExperience",
     "project", "role", "teamSize", "proofSkill", "verifyCredential", "emailMe", "emailSubject", "printVersion", "printAvailability", "printEducation", "printSkills", "printProjects", "printExperience"
 ]
 
@@ -286,6 +286,18 @@ def validate_contribution(value, number, errors):
     if not isinstance(value, dict):
         errors.append(f"timeline.json entry {number} field contribution: must contain en and fi objects")
         return
+    if "commits" in value:
+        commits = value["commits"]
+        if not isinstance(commits, dict):
+            errors.append(f"timeline.json entry {number} field contribution.commits: must be an object")
+        else:
+            mine, total = commits.get("mine"), commits.get("total")
+            if type(mine) is not int or mine < 0:
+                errors.append(f"timeline.json entry {number} field contribution.commits.mine: must be a non-negative integer")
+            if type(total) is not int or total < 0:
+                errors.append(f"timeline.json entry {number} field contribution.commits.total: must be a non-negative integer")
+            if type(mine) is int and type(total) is int and mine > total:
+                errors.append(f"timeline.json entry {number} field contribution.commits.mine: cannot exceed total")
     for lang in ("en", "fi"):
         localized = value.get(lang)
         if not isinstance(localized, dict):
@@ -410,6 +422,15 @@ def _validate_role(item, number, errors):
         errors.append(f"timeline.json entry {number} field employer: required")
     if "note" in item:
         validate_bilingual(item.get("note"), "timeline.json", number, "note", errors)
+    if "compact" in item and type(item["compact"]) is not bool:
+        errors.append(f"timeline.json entry {number} field compact: must be a boolean")
+    if item.get("compact") is True or "compact_text" in item:
+        compact_text = item.get("compact_text")
+        validate_bilingual(compact_text, "timeline.json", number, "compact_text", errors)
+        if isinstance(compact_text, dict):
+            for lang in ("en", "fi"):
+                if not value_present(compact_text.get(lang)):
+                    errors.append(f"timeline.json entry {number} field compact_text.{lang}: required string")
 
 
 def _validate_entry_content(item, number, kind, site_root, errors):
@@ -565,8 +586,7 @@ def validate_extra(site_info, quality, changelog, now, errors):
         errors.append("site_info.json: root must be a JSON object")
     else:
         intro = site_info.get("intro", {})
-        note = site_info.get("ai_note", {})
-        for field, value in (("intro", intro), ("ai_note", note)):
+        for field, value in (("intro", intro),):
             if not isinstance(value, dict) or any(not isinstance(value.get(lang), str) for lang in ("en", "fi")):
                 errors.append(f"site_info.json: {field} must contain en and fi strings")
     if not isinstance(quality, dict):

@@ -175,13 +175,16 @@ def _hackathon_challenges(item, lang, ui):
 
 
 def _hackathon_contribution(item, lang, ui):
-    contribution = item.get("contribution", {}).get(lang, {})
+    source = item.get("contribution", {})
+    contribution = source.get(lang, {})
+    commits = source.get("commits", {})
     rows = [(entry.get("label", ""), entry.get("text", ""))
             for entry in contribution.get("items", []) if isinstance(entry, dict)]
     note = contribution.get("note", "")
     note_html = f'<p class="contribution-note">{esc(note)}</p>' if note else ""
+    summary = ui["mobileFoldContribution"].format(mine=commits.get("mine", 0), total=commits.get("total", 0))
     return (closed_fold(f'{note_html}{code_panel(rows, "contribution-code", ui)}',
-                        ui["mobileFoldContribution"], "contribution-details") if rows else "")
+                        summary, "contribution-details") if rows else "")
 
 
 def _hackathon_info(item, lang, ui):
@@ -200,6 +203,8 @@ def _hackathon_info(item, lang, ui):
 
 
 def _hackathon_role(item, lang, ui):
+    if item.get("contribution"):
+        return ""
     role = item.get("role", {}).get(lang, "")
     role_lines = [line.strip() for line in role.splitlines() if line.strip()]
     role_html = (f'<section class="hackathon-role"><h4>{esc(ui["fieldLabels"]["my_role"])}</h4>'
@@ -274,10 +279,31 @@ def _timeline_entry(item, entry_index, lang, ui, sample, root):
             f'<div class="entry-card"><div class="entry-layout{has_media}"><div class="entry-text">{content}</div>{media}</div></div></article>')
 
 
+def _compact_role_group(items, lang, ui):
+    lines = [localized_text(item.get("compact_text", {}), lang) for item in items]
+    lines = [line for line in lines if line]
+    content = "".join(f"<li>{esc(line)}</li>" for line in lines)
+    return (f'<article class="timeline-entry compact-role-group" data-kind="role"><div class="entry-date" aria-hidden="true"></div>'
+            f'<div class="entry-card"><div class="entry-layout"><div class="entry-text"><span class="entry-kind">{esc(ui["role"])}</span>'
+            f'<h3>{esc(ui["earlierWorkExperience"])}</h3><ul class="compact-role-lines">{content}</ul></div></div></div></article>')
+
+
 def _timeline_section(entries, lang, ui, sample, root):
     ordered = [item for _, item in sorted(visible_timeline_items(entries), key=timeline_sort_key, reverse=True)]
     filters = _timeline_filters(ordered, ui)
-    cards = [_timeline_entry(item, index, lang, ui, sample, root) for index, item in enumerate(ordered)]
+    cards = []
+    index = 0
+    while index < len(ordered):
+        item = ordered[index]
+        if item.get("type") == "role" and item.get("compact") is True:
+            end = index + 1
+            while end < len(ordered) and ordered[end].get("type") == "role" and ordered[end].get("compact") is True:
+                end += 1
+            cards.append(_compact_role_group(ordered[index:end], lang, ui))
+            index = end
+            continue
+        cards.append(_timeline_entry(item, index, lang, ui, sample, root))
+        index += 1
     if not cards:
         return ""
     return f'<section id="timeline">{heading(ui["timeline"])}{filters}<div class="timeline">{"".join(cards)}</div></section>'

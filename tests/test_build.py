@@ -159,10 +159,10 @@ class BuildTests(unittest.TestCase):
 
     def test_certifications_render_as_verified_bilingual_profile_links(self):
         cases = (
-            ("en", "AI Foundations, OpenAI Academy, issued Dec 2026, valid until 16 June 2027",
-             "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued Dec 2026",
+            ("en", "AI Foundations, OpenAI Academy, issued December 2026, valid until 16 June 2027",
+             "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued December 2026",
              "Verify credential:"),
-            ("fi", "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+            ("fi", "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16. kesäkuuta 2027 asti",
              "AI Fluency: Framework and foundations, Claude Academy (kurssin suoritusmerkki), myönnetty joulukuussa 2026",
              "Tarkista todistus:"),
         )
@@ -342,6 +342,17 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(150 <= len(fi["ui"]["meta_description"]) <= 160)
         self.assertEqual([],check.seo_description_check())
         self.assertEqual([],check.og_lock_check())
+        for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
+            data = en if lang == "en" else fi
+            availability = next(row["value"] for row in data["hero"]["status"] if row["key"] == "availability")
+            document = page.read_text(encoding="utf-8")
+            match = re.search(r'<script type="application/ld\+json">(.*?)</script>', document, re.DOTALL)
+            self.assertIsNotNone(match)
+            graph = json.loads(match.group(1))["@graph"]
+            person = next(row for row in graph if row.get("@type") == "Person")
+            self.assertEqual(availability, person["description"])
+            llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+            self.assertIn(availability, llms)
 
     def test_hero_results_are_list_items_without_inter_item_separators(self):
         for lang in ("en", "fi"):
@@ -354,6 +365,8 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(3, items.count('<li class="hero-result">'))
             self.assertNotIn(" · ", items)
             self.assertNotIn('aria-hidden="true"> · ', items)
+            for expected in (("Oxylabs: Best agentic use case", "Hostinger: Decode the Noise", "IBM: Best Use of IBM Bob (AaltoAI)") if lang == "en" else ("Oxylabs: paras agenttinen käyttötapaus", "Hostinger: Decode the Noise", "IBM: Best Use of IBM Bob (AaltoAI)")):
+                self.assertIn(expected, items)
 
             junction = re.search(r'<article id="junction-2026".*?</article>', rendered, re.DOTALL).group(0)
             self.assertNotIn(" · ", re.search(r'<p class="project-team">.*?</p>', junction).group(0))
@@ -448,7 +461,7 @@ class BuildTests(unittest.TestCase):
         fi_html=sitebuilder.home_sections("fi",{},fi,timeline,fi["ui"])
         self.assertIn('href="#junction-2026" aria-label="See proof for Python (university, high school)"',en_html)
         self.assertIn('href="#trace" aria-label="Katso näyttö taidosta Datasettien valmistelu"',fi_html)
-        self.assertIn('href="#forward-forever" aria-label="See proof for Power BI"',en_html)
+        self.assertIn('href="#forward-forever" aria-label="See proof for Power Platform"',en_html)
         self.assertIn('id="junction-2026"',en_html)
 
     def test_trace_title_and_subtitle_render_without_changing_contribution(self):
@@ -464,13 +477,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn("<h4>tRACE</h4><p class=\"project-team\"><span>Tiimi: 5 henkilöä</span></p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
         self.assertIn("This is a prototype, not validated.",html.unescape(en_html))
         self.assertIn("Prototyyppiä ei ole validoitu.",html.unescape(fi_html))
+        self.assertIn(trace["project"]["media"][0]["caption"]["en"], html.unescape(en_html))
+        self.assertIn(trace["project"]["media"][0]["caption"]["fi"], html.unescape(fi_html))
+        self.assertNotIn("working decision layer", html.unescape(en_html))
+        self.assertNotIn("toimiva mutta validoimaton päätöksentekokerros", html.unescape(fi_html))
         self.assertNotIn("10,000",en_html + fi_html)
         en_print=sitebuilder.print_body("en",{},en,[trace])
         fi_print=sitebuilder.print_body("fi",{},fi,[trace])
         self.assertIn("AI-powered continuous behavioral biometrics prototype. Not validated.",html.unescape(en_print))
         self.assertIn("Tekoälypohjainen jatkuvan käyttäytymisbiometriikan prototyyppi. Ei validoitu.",html.unescape(fi_print))
         self.assertNotIn("10 000",html.unescape(fi_print))
-        self.assertIn("Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",html.unescape(en_html))
+        self.assertIn("Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.",html.unescape(en_html))
         self.assertNotIn("I built the model",en_html)
 
     def test_junction_challenges_render_bilingually_in_a_code_panel(self):
@@ -483,10 +500,14 @@ class BuildTests(unittest.TestCase):
         en_html=sitebuilder.home_sections("en",{},en,[junction],en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,[junction],fi["ui"])
         self.assertIn('class="code challenge-code"',en_html)
-        self.assertIn("Hostinger's Decode the Noise challenge — 3rd place",html.unescape(en_html))
-        self.assertIn("Oxylabs Web API challenge, Best agentic use case — 1st place",html.unescape(en_html))
-        self.assertIn("Hostingerin Decode the Noise -haaste — 3. sija",html.unescape(fi_html))
-        self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus — 1. sija",html.unescape(fi_html))
+        self.assertIn("Oxylabs Web API challenge, Best agentic use case – Winner",html.unescape(en_html))
+        self.assertIn("Hostinger Decode the Noise challenge – 3rd place",html.unescape(en_html))
+        self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus – Voittaja",html.unescape(fi_html))
+        self.assertIn("Hostinger Decode the Noise -haaste – 3. sija",html.unescape(fi_html))
+        self.assertIn("Endpoints used", html.unescape(en_html))
+        self.assertIn("Käytetyt rajapinnat", html.unescape(fi_html))
+        self.assertNotIn("In the source code, Oxylabs Web API", html.unescape(en_html))
+        self.assertNotIn("Lähdekoodissa Oxylabs Web API", html.unescape(fi_html))
         self.assertNotIn("main track",en_html.lower())
         self.assertNotIn("tech track",en_html.lower())
         self.assertNotIn("serp",en_html.lower())
@@ -523,7 +544,7 @@ class BuildTests(unittest.TestCase):
                 count_sentence = ("Authored 20 of the team's 205 commits on 13–14 November 2026." if lang == "en" else "Tein 20 tiimin 205 commitista 13.–14.11.2026.")
                 self.assertIn(count_sentence, html.unescape(details[0]))
                 self.assertEqual(1, html.unescape(details[0]).count(count_sentence))
-                self.assertIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
+                self.assertNotIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
                 self.assertIn('class="profile-card profile-ai"', home)
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
@@ -537,34 +558,43 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(ai_text, home)
                 print_ai = localized[lang]["ui"]["printAiStatement"]
                 self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{html.escape(print_ai, quote=True)}</p></section>', printed)
+                self.assertNotIn("second AI agent cross-checks", printed)
+                self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", printed)
                 self.assertNotEqual(ai_text, print_ai)
                 self.assertNotIn("contribution-details", printed)
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", home)
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", printed)
+                self.assertIn("Hype Areena, Espoo", home)
+                self.assertIn("Hype Areena, Espoo", printed)
                 self.assertLess(printed.index('id="print-projects"'), printed.index('id="print-experience"'))
                 self.assertLess(printed.index('id="print-experience"'), printed.index('id="print-education"'))
                 printed_text = html.unescape(printed)
                 if lang == "en":
                     self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>", printed_text)
                     self.assertIn("Built a mobile application with Microsoft Power Platform to track work hours and activity.", printed_text)
-                    self.assertIn("Kali Majapahit Instructor (martial arts), junior class</strong> <span>Art Zenter Academy</span> <span>Jan 2024 – present</span>", printed_text)
+                    self.assertIn("Kali Majapahit instructor, junior class</strong> <span>Art Zenter Academy</span> <span>Jan 2024 – present</span>", printed_text)
                 else:
                     self.assertIn("Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", printed_text)
                     self.assertIn("Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", printed_text)
-                    self.assertIn("Kali Majapahit -ohjaaja (kamppailulaji), junioriryhmä</strong> <span>Art Zenter Academy</span> <span>tammikuu 2024 – nyt</span>", printed_text)
+                    self.assertIn("Kali Majapahit -ohjaaja, junioriryhmä</strong> <span>Art Zenter Academy</span> <span>tammikuu 2024 – nyt</span>", printed_text)
                 self.assertLess(printed.index('id="print-skills"'), printed.index('id="print-profile"'))
                 self.assertNotIn("Hybridiarena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
                 self.assertIn("/scrape", junction)
-                self.assertIn("Team context" if lang == "en" else "Tiimin konteksti", junction)
+                self.assertIn("Endpoints used" if lang == "en" else "Käytetyt rajapinnat", junction)
         llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
-        self.assertIn("Hype Areena, Kivenlahti, Espoo", llms)
+        self.assertIn("Hype Areena, Espoo", llms)
         self.assertIn("48-hour hackathon.", llms)
         self.assertIn("48 tunnin hackathon.", llms)
         self.assertNotIn("More than 2,000 participants", llms)
         self.assertNotIn("100,000 in prizes", llms)
         for lang in ("en", "fi"):
             self.assertIn(localized[lang]["profile"]["ai_use"]["text"], llms)
+            self.assertNotIn("second AI agent cross-checks", localized[lang]["profile"]["ai_use"]["text"])
+            self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", localized[lang]["profile"]["ai_use"]["text"])
+            how_slug = localized[lang]["slugs"]["how"]
+            how_page = (ROOT / "site" / how_slug / "index.html").read_text(encoding="utf-8") if lang == "en" else (ROOT / "site" / "fi" / how_slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn(localized[lang]["profile"]["ai_use"]["text"], html.unescape(how_page))
+            self.assertNotIn("second AI agent cross-checks", how_page)
+            self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", how_page)
         self.assertIn("Scala (university)", llms)
         self.assertIn("Python (university, high school)", llms)
         self.assertIn("Scala (yliopisto)", llms)
@@ -574,10 +604,48 @@ class BuildTests(unittest.TestCase):
             rendered = page.read_text(encoding="utf-8")
             self.assertNotIn("Hybridiarena", rendered)
             if "Junction 2026" in rendered:
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", rendered)
+                self.assertIn("Hype Areena, Espoo", rendered)
         self.assertEqual([], check.visible_underscore_key_check())
         self.assertEqual([], check.english_spelling_check())
         self.assertEqual([], check.external_resource_check())
+
+    def test_contribution_commit_totals_require_nonnegative_integers_and_order(self):
+        localized = {
+            "en": {"heading": "Contribution", "items": []},
+            "fi": {"heading": "Panokseni", "items": []},
+        }
+        for counts, expected_issue in (
+            ({"mine": 20, "total": 205}, None),
+            ({"mine": True, "total": 205}, "mine: must be a non-negative integer"),
+            ({"mine": 206, "total": 205}, "mine: cannot exceed total"),
+            ({"mine": 20, "total": -1}, "total: must be a non-negative integer"),
+        ):
+            with self.subTest(counts=counts):
+                errors = []
+                build.validate_contribution({**localized, "commits": counts}, 1, errors)
+                if expected_issue is None:
+                    self.assertEqual([], errors)
+                else:
+                    self.assertTrue(any(expected_issue in error for error in errors))
+
+    def test_points_use_periods_and_updated_skill_terms_render_without_power_bi(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        for entry in timeline:
+            for lang, points in entry.get("points", {}).items():
+                for point in points:
+                    self.assertTrue(point.endswith("."), f"{entry.get('id', entry.get('employer'))} {lang}: {point}")
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
+        self.assertEqual("Tools and practices", en["skills"][1]["group"])
+        self.assertEqual("Työkalut ja käytännöt", fi["skills"][1]["group"])
+        self.assertEqual("AI coding agents (Codex, Copilot)", en["skills"][1]["items"][4]["label"])
+        self.assertEqual("Tekoälykoodausagentit (Codex, Copilot)", fi["skills"][1]["items"][4]["label"])
+        self.assertEqual("LLM and vision-language model APIs", en["skills"][2]["items"][0]["label"])
+        self.assertEqual("LLM- ja näkö-kielimallien rajapinnat", fi["skills"][2]["items"][0]["label"])
+        for lang, home, printed in (("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"), ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html")):
+            self.assertNotIn("Power BI", home.read_text(encoding="utf-8"))
+            self.assertNotIn("Power BI", printed.read_text(encoding="utf-8"))
+            self.assertNotIn("Power BI", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
 
     def test_print_bullets_and_project_descriptions_end_with_full_stops(self):
         for path in (ROOT / "site/cv-print/index.html", ROOT / "site/fi/cv-print/index.html"):
@@ -600,24 +668,24 @@ class BuildTests(unittest.TestCase):
         exact = {
             "en": {
                 "junction": [
-                    "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.",
-                    "Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.",
-                    "Built the evidence dashboard and fixed lookups for Bluesky posts.",
+                    "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.",
+                    "Built the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.",
+                    "Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.",
                 ],
                 "trace": [
-                    "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",
+                    "Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.",
                     "Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
                 ],
                 "forward": "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
             },
             "fi": {
                 "junction": [
-                    "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.",
-                    "Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.",
-                    "Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.",
+                    "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.",
+                    "Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.",
+                    "Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.",
                 ],
                 "trace": [
-                    "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.",
+                    "Valitsin koulutusaineistot tiimin käyttötarkoitukseen sopiviksi: kävin läpi julkisia aineistoja ja analysoin lupaavimmat.",
                     "Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.",
                 ],
                 "forward": "Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.",
@@ -627,7 +695,11 @@ class BuildTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 home = (ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")).read_text(encoding="utf-8")
                 printed = (ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")).read_text(encoding="utf-8")
-                for phrase in [*exact[lang]["junction"], *exact[lang]["trace"]]:
+                for phrase in exact[lang]["junction"]:
+                    self.assertNotIn(phrase, html.unescape(home))
+                    self.assertIn(phrase, html.unescape(printed))
+                    self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                for phrase in exact[lang]["trace"]:
                     self.assertIn(phrase, html.unescape(home))
                     self.assertIn(phrase, html.unescape(printed))
                     self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
@@ -653,11 +725,11 @@ class BuildTests(unittest.TestCase):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
         shared=json.loads((ROOT/"content/shared.json").read_text(encoding="utf-8"))
-        project={"type":"project","date":"2026-11","title":{"en":"This CV site","fi":"Tämä CV-sivusto"},"role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":{"url":"https://example.com/live","label":{"en":"Live site","fi":"Sivusto verkossa"}},"code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
+        project={"type":"project","date":"2026-11","title":{"en":"This CV site","fi":"Tämä CV-sivusto"},"role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":{"url":"https://example.com/live","label":{"en":"live site","fi":"sivusto verkossa"}},"code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
         errors=[]
         build.validate_timeline([project],errors)
         self.assertEqual([],errors)
-        for lang,text,label in (("en",en,"Live site"),("fi",fi,"Sivusto verkossa")):
+        for lang,text,label in (("en",en,"live site"),("fi",fi,"sivusto verkossa")):
             with self.subTest(lang=lang):
                 home=sitebuilder.home_sections(lang,shared,text,[project],text["ui"])
                 printed=sitebuilder.print_body(lang,shared,text,[project])
@@ -665,7 +737,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'href="https://example.com/live" rel="noopener noreferrer">{label}</a>',printed)
         pages=sitebuilder.page_dirs(en,fi,False)
         llms=sitebuilder.make_llms(shared,en,fi,[project],pages,shared["domain"])
-        self.assertIn("[Live site](https://example.com/live)",llms)
+        self.assertIn("[live site](https://example.com/live)",llms)
 
     def test_add_links_supports_optional_bilingual_labels(self):
         with patch("builtins.input",side_effect=["https://example.com/live","Live site","Sivusto verkossa","","","",""]):
@@ -680,7 +752,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('rel="noopener noreferrer">my commits</a>',output)
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
         fi_output=sitebuilder.home_sections("fi",{},fi,[project],fi["ui"])
-        self.assertIn('rel="noopener noreferrer">Koodi</a>',fi_output)
+        self.assertIn('rel="noopener noreferrer">koodi</a>',fi_output)
         self.assertIn('rel="noopener noreferrer">omat commitit</a>',fi_output)
 
     def test_domain_validation_rejects_uppercase_path_and_trailing_slash(self):
@@ -721,7 +793,7 @@ class BuildTests(unittest.TestCase):
                 build.validate(shared, invalid_en, fi, timeline, errors)
                 self.assertTrue(any(expected in error for error in errors), errors)
 
-    def test_llms_omits_hidden_roles_and_sorts_visible_roles(self):
+    def test_llms_includes_compact_roles_and_sorts_visible_roles(self):
         shared = json.loads((ROOT / "content/shared.json").read_text(encoding="utf-8"))
         en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
         fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
@@ -729,10 +801,70 @@ class BuildTests(unittest.TestCase):
         pages = sitebuilder.page_dirs(en, fi, False)
         llms = sitebuilder.make_llms(shared, en, fi, timeline, pages, shared["domain"])
         self.assertIn("Summer worker · Forward Forever", llms)
-        self.assertIn("Kali Majapahit Instructor, junior class · Art Zenter Academy", llms)
-        for hidden_title in ("Food service worker", "Camp assistant, Isonen", "Assistant Instructor", "Kitchen assistant"):
-            self.assertNotIn(hidden_title, llms)
-        self.assertLess(llms.index("Summer worker · Forward Forever"), llms.index("Kali Majapahit Instructor, junior class · Art Zenter Academy"))
+        self.assertIn("Kali Majapahit instructor, junior class · Art Zenter Academy", llms)
+        compact_lines = [item["compact_text"]["en"] for item in timeline if item.get("compact")]
+        for line in compact_lines:
+            self.assertIn(line, llms)
+        self.assertEqual(4, sum(item.get("type") == "role" and item.get("compact") is True for item in timeline))
+        self.assertLess(llms.index("Summer worker · Forward Forever"), llms.index("Kali Majapahit instructor, junior class · Art Zenter Academy"))
+        self.assertLess(llms.index("Kali Majapahit instructor, junior class · Art Zenter Academy"), llms.index(compact_lines[0]))
+
+    def test_compact_earlier_roles_are_grouped_in_home_print_and_filter(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        compact = [item for item in timeline if item.get("compact") is True]
+        self.assertEqual(4, len(compact))
+        expected = [item["compact_text"]["en"] for item in compact]
+        home = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        group_matches = re.findall(r'<article class="timeline-entry compact-role-group".*?</article>', home, re.DOTALL)
+        self.assertEqual(1, len(group_matches))
+        group = html.unescape(group_matches[0])
+        self.assertIn("Earlier work experience", group)
+        self.assertEqual(4, group.count("<li>"))
+        for line in expected:
+            self.assertIn(line, group)
+        self.assertLess(group.index(expected[0]), group.index(expected[1]))
+        self.assertLess(group.index(expected[1]), group.index(expected[2]))
+        self.assertLess(group.index(expected[2]), group.index(expected[3]))
+        self.assertIn('<span>roles</span><span class="filter-count">6</span>', home)
+        printed = (ROOT / "site/cv-print/index.html").read_text(encoding="utf-8")
+        print_group = re.search(r'<div class="print-role-compact print-earlier-work">.*?</div>', printed, re.DOTALL)
+        self.assertIsNotNone(print_group)
+        for line in expected:
+            self.assertIn(line, html.unescape(print_group.group(0)))
+        self.assertEqual(1, printed.count('class="print-role-compact print-earlier-work"'))
+
+    def test_art_zenter_and_forward_role_facts_render_bilingually(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        art = next(item for item in timeline if item.get("id") == "art-zenter-academy")
+        forward = next(item for item in timeline if item.get("id") == "forward-forever")
+        site = next(item for item in timeline if item.get("id") == "this-cv-site")
+        expected = {
+            "en": {
+                "note": "Kali Majapahit is a Southeast Asian martial arts system. I have trained in it since 2014.",
+                "points": ["Lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.", "Taught junior and adult classes in parallel for one year; now teach juniors and cover adult classes from time to time.", "Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions."],
+                "forward": ["Built a mobile application with Microsoft Power Platform to track work hours and activity.", "Tested coding instructions and reported my findings to my employer, who later passed them on to a school for teaching coding."],
+            },
+            "fi": {
+                "note": "Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Olen harjoitellut sitä vuodesta 2014.",
+                "points": ["Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.", "Opetin yhden vuoden ajan sekä juniori- että aikuisryhmiä; nyt opetan junioreita ja sijaistan aikuisryhmissä aika ajoin.", "Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta."],
+                "forward": ["Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.", "Testasin ohjelmointiohjeet ja raportoin havainnot työnantajalleni, joka välitti ne myöhemmin koululle ohjelmoinnin opetusta varten."],
+            },
+        }
+        self.assertEqual("Designed the content model, layout and quality checks; built with AI coding agents under my review.", site["role"]["en"])
+        for lang, home_path, print_path in (("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"), ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html")):
+            home = html.unescape(home_path.read_text(encoding="utf-8"))
+            printed = html.unescape(print_path.read_text(encoding="utf-8"))
+            self.assertEqual(expected[lang]["note"], art["note"][lang])
+            self.assertIn(expected[lang]["note"], home)
+            self.assertIn(expected[lang]["note"], printed)
+            for point in expected[lang]["points"]:
+                self.assertIn(point, art["points"][lang])
+                self.assertIn(point, home)
+                self.assertIn(point, printed)
+            for point in expected[lang]["forward"]:
+                self.assertIn(point, forward["points"][lang])
+                self.assertIn(point, home)
+                self.assertIn(point, printed)
 
     def test_footer_hides_build_facts_but_keeps_copyright_and_back_to_top(self):
         documents=list((ROOT/"site").rglob("*.html"))
@@ -768,15 +900,19 @@ class BuildTests(unittest.TestCase):
         self.assertGreaterEqual(report["dark"]["token_key_surface"],4.5)
         self.assertGreaterEqual(report["light"]["token_string_surface"],4.5)
 
-    def test_recorded_lighthouse_scores_keep_both_languages_distinct(self):
+    def test_unmeasured_lighthouse_scores_stay_empty_and_hidden(self):
         measured = json.loads((ROOT / "content/quality.json").read_text(encoding="utf-8"))["lighthouse"]
-        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
-        self.assertTrue(sitebuilder.valid_lighthouse(measured))
-        self.assertEqual(100, measured["en"]["performance"])
-        self.assertEqual(100, measured["fi"]["performance"])
+        self.assertFalse(sitebuilder.valid_lighthouse(measured))
+        self.assertEqual("", measured["measured_on"])
+        self.assertEqual("", measured["source"])
+        for language in ("en", "fi"):
+            self.assertTrue(all(value == "" for value in measured[language].values()))
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["en"]))
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["fi"]))
-        self.assertEqual(3, measured["mobile_metrics"]["runs_per_language"])
+        self.assertTrue(all(value == "" for language in ("en", "fi") for value in measured["mobile_metrics"][language].values()))
+        self.assertEqual("", measured["mobile_metrics"]["runs_per_language"])
+        self.assertNotIn("Lighthouse", (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Lighthouse", (ROOT / "site/fi/index.html").read_text(encoding="utf-8"))
 
     def test_media_validation_requires_existing_file_and_bilingual_alt(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -850,8 +986,8 @@ class BuildTests(unittest.TestCase):
                 self.assertGreaterEqual(len(audit.secondary_details), 4)
                 self.assertTrue(all(is_open for is_open, _ in audit.secondary_details))
                 self.assertEqual([], audit.code_without_fold)
-                self.assertEqual(2, audit.role_count)
-                self.assertEqual(2, audit.folded_role_count)
+                self.assertEqual(1, audit.role_count)
+                self.assertEqual(1, audit.folded_role_count)
                 self.assertTrue(audit.role_inside_fold)
                 self.assertFalse(audit.project_role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
@@ -870,17 +1006,21 @@ class BuildTests(unittest.TestCase):
                     entry_id = entry.get("id")
                     if not entry_id:
                         continue
+                    if entry.get("compact") is True:
+                        self.assertNotIn(f'<article id="{entry_id}"', path.read_text(encoding="utf-8"), entry_id)
+                        self.assertIn(entry["compact_text"][lang], html.unescape(path.read_text(encoding="utf-8")), entry_id)
+                        continue
                     match = re.search(rf'<article id="{re.escape(entry_id)}".*?</article>', path.read_text(encoding="utf-8"), re.DOTALL)
                     self.assertIsNotNone(match, entry_id)
                     article = match.group(0)
-                    has_role_summary = bool(entry.get("summary"))
+                    has_role_summary = bool(entry.get("summary") and not entry.get("contribution"))
                     self.assertEqual(has_role_summary, bool(re.search(r'<details class="mobile-fold" open><summary>(?:My role|Roolini)</summary>', article)), entry_id)
 
     def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
         expected = {
             "junction-2026": {
-                "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration, using AI coding agents.",
-                "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta tekoälykoodausagenteilla.",
+            "en": "Built the media evidence pipeline and dashboard; did most of the mobile integration, using AI coding agents.",
+            "fi": "Rakensin mediatodisteiden käsittelyputken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta tekoälykoodausagenteilla.",
             },
             "trace": {
                 "en": "Chose and cleaned the training datasets and added the mouse-movement and keystroke data.",

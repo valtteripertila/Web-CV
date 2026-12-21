@@ -7,27 +7,27 @@
     "now": "now"
   },
   "headline": "Computer Science student building with Python, web and AI",
-  "summary": "My team built Shill or Chill for two Junction challenges at Junction 2026 and won IBM's Best Use of IBM Bob prize at the AaltoAI hackathon.",
+  "summary": "At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.",
   "profile": {
     "ai_use": {
       "title": "Working with AI",
-      "text": "I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it."
+      "text": "I use AI tools in my work and disclose their use. My usual workflow is Claude for planning, Codex for building and GitHub Copilot for reviewing. In the Junction project, Copilot and Codex wrote code in roughly equal measure. This website is built with Codex. I review all AI-generated output myself."
     }
   },
   "education": [
     {
       "degree": "First-year Bachelor's student in Computer Science",
       "school": "Aalto University",
-      "years": "2026–present"
+      "years": "2026 – Present"
     }
   ],
   "certifications": [
     {
-      "label": "AI Foundations, OpenAI Academy, issued Dec 2026, valid until 16 June 2027",
+      "label": "AI Foundations, OpenAI Academy, issued December 2026, valid until 16 June 2027",
       "proof": "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a"
     },
     {
-      "label": "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued Dec 2026",
+      "label": "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued December 2026",
       "proof": "https://academy.claude.com/verify/51982c070eb81e9dc0624cee486333c1"
     }
   ],
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "group": "Tools and practice",
+      "group": "Tools and practices",
       "items": [
         {
           "label": "Git and GitHub",
@@ -70,15 +70,11 @@
           "proof": "#junction-2026"
         },
         {
-          "label": "AI coding assistants (Codex, Copilot)",
+          "label": "AI coding agents (Codex, Copilot)",
           "proof": "#junction-2026"
         },
         {
           "label": "Power Platform",
-          "proof": "#forward-forever"
-        },
-        {
-          "label": "Power BI",
           "proof": "#forward-forever"
         }
       ]
@@ -87,7 +83,7 @@
       "group": "Data and AI",
       "items": [
         {
-          "label": "LLM and vision-model APIs",
+          "label": "LLM and vision-language model APIs",
           "proof": "#junction-2026"
         },
         {
@@ -107,15 +103,15 @@
     "present": "Present",
     "backToTop": "Back to top",
     "meta_title": "Valtteri Pertilä – Computer Science student building with Python, web and AI",
-    "meta_description": "Computer Science student at Aalto building with Python and AI; Junction 2026: two challenges; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.",
+    "meta_description": "Computer Science student at Aalto, building with Python and AI. Junction and IBM Bob winner. Available 26 Apr – 5 Sep 2027, open to part time during and after.",
     "notFoundTitle": "Page not found",
     "notFoundText": "The page you are looking for does not exist.",
     "themeToLight": "Light theme; switch to light mode",
     "themeToDark": "Dark theme; switch to dark mode",
     "themeLabelLight": "Light theme",
     "themeLabelDark": "Dark theme",
-    "demo": "Demo (simulated data)",
-    "writeup": "Write-up",
+    "demo": "demo (simulated data)",
+    "writeup": "write-up",
     "navNow": "Now",
     "navHome": "Home",
     "languageNav": "Language",
@@ -165,7 +161,7 @@
     "fullChallengeDescriptions": "Full challenge descriptions",
     "contributionSummary": "My contribution",
     "mobileFoldDetails": "Details",
-    "mobileFoldContribution": "Contribution: 20 of 205 commits",
+    "mobileFoldContribution": "Contribution: {mine} of {total} commits",
     "learned": "What I learned",
     "filterLegend": "Filter timeline entries",
     "filterAll": "all",
@@ -191,7 +187,7 @@
     "profileEducationLanguages": "Education and languages",
     "printProjects": "Projects",
     "printExperience": "Experience",
-    "printAiStatement": "I use GitHub Copilot and Codex to write code, and Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.",
+    "printAiStatement": "I use Claude to plan, Codex to build and GitHub Copilot to review. I review all AI-generated output myself.",
     "teamLabel": "Team",
     "fieldLabels": {
       "location": "Location",
@@ -203,7 +199,7 @@
       "team": "Team size",
       "my_role": "My role",
       "track": "Track",
-      "team_context": "Team context",
+      "team_context": "Endpoints used",
       "skill_group_1": "Programming languages",
       "skill_group_2": "Tools and practices",
       "skill_group_3": "Data and AI",
@@ -213,7 +209,8 @@
     },
     "fullSizeImage": "View full-size image",
     "closeLightbox": "Close image",
-    "printMyRole": "My role"
+    "printMyRole": "My role",
+    "earlierWorkExperience": "Earlier work experience"
   },
   "hero": {
     "prompt": "whoami",
@@ -228,7 +225,7 @@
       },
       {
         "key": "availability",
-        "value": "Available 26 Apr – 5 Sep 2027 · open to part time"
+        "value": "Available 26 Apr – 5 Sep 2027 · open to part time during and after"
       }
     ]
   }

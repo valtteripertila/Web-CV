@@ -1,66 +1,72 @@
 # Valtteri Pertilä
 
 Computer Science student building with Python, web and AI
-My team built Shill or Chill for two Junction challenges at Junction 2026 and won IBM's Best Use of IBM Bob prize at the AaltoAI hackathon.
+At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.
 Programming languages: Python (university, high school), Scala (university), TypeScript / JavaScript, HTML / CSS
-Tools and practice: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding assistants (Codex, Copilot), Power Platform, Power BI
-Data and AI: LLM and vision-model APIs, Dataset preparation
-Computer Science student at Aalto building with Python and AI; Junction 2026: two challenges; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.
-I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.
+Tools and practices: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding agents (Codex, Copilot), Power Platform
+Data and AI: LLM and vision-language model APIs, Dataset preparation
+Computer Science student at Aalto, building with Python and AI. Junction and IBM Bob winner. Available 26 Apr – 5 Sep 2027, open to part time during and after.
+I use AI tools in my work and disclose their use. My usual workflow is Claude for planning, Codex for building and GitHub Copilot for reviewing. In the Junction project, Copilot and Codex wrote code in roughly equal measure. This website is built with Codex. I review all AI-generated output myself.
 Based in Espoo. Looking for a summer 2027 job or internship in software development.
-Availability: Available 26 Apr – 5 Sep 2027 · open to part time
-Junction 2026: Hype Areena, Kivenlahti, Espoo. 48-hour hackathon.
+Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
+Junction 2026: Hype Areena, Espoo. 48-hour hackathon.
 My role:
-- Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.
-- Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.
-- Built the evidence dashboard and fixed lookups for Bluesky posts.
+- Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.
+- Built the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.
+- Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.
 Authored 20 of the team's 205 commits on 13–14 November 2026.
 Includes commits under a second author name.
-AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour hackathon.
 My role:
-- Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.
+- Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.
 - Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.
 Summer worker · Forward Forever (Aug 2021)
 - Built a mobile application with Microsoft Power Platform to track work hours and activity.
-- Tested coding instructions and reported back; they were later sent to a school for teaching coding.
-Kali Majapahit Instructor, junior class · Art Zenter Academy (Jan 2024 – Present)
-- Kali Majapahit is a Southeast Asian martial arts system. Training in it since 2014.
-- Currently lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.
-- Experience in teaching adults: taught junior and adult classes in parallel for one year, and cover adult classes from time to time.
+- Tested coding instructions and reported my findings to my employer, who later passed them on to a school for teaching coding.
+Kali Majapahit instructor, junior class · Art Zenter Academy (Jan 2024 – Present)
+- Kali Majapahit is a Southeast Asian martial arts system. I have trained in it since 2014.
+- Lead the junior Kali Majapahit class on Mondays, typically 4–8 students aged 9–12.
+- Taught junior and adult classes in parallel for one year; now teach juniors and cover adult classes from time to time.
 - Lead classes independently, mainly in English, taking responsibility for a small group of children and for running the sessions.
-- Began as an assistant instructor at the same academy and progressed quickly to teaching independently.
+July 2023 – Espoo Catering Oy, food service worker (summer job): prepared side dishes and kept the kitchen clean.
+June 2022 – Art Zenter Academy, assistant instructor (summer job): led a group of primary-school-age children.
+June 2022 – Espoo Cathedral Parish, confirmation camp assistant, Isonen (summer job): assisted at the camp.
+September–October 2021 – Ravintola Madison, kitchen assistant (work-experience placement): worked the cash register, served customers and kept the restaurant clean.
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
 Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
-Tiimini rakensi Shill or Chill -projektin kahteen Junction 2026 -tapahtuman haasteeseen ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.
+Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.
 Ohjelmointikielet: Python (yliopisto, lukio), Scala (yliopisto), TypeScript / JavaScript, HTML / CSS
-Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälyavustajat (Codex, Copilot), Power Platform, Power BI
-Data ja tekoäly: LLM- ja näkökielimalli-rajapinnat, Datasettien valmistelu
-Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi haastetta; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.
-Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.
+Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälykoodausagentit (Codex, Copilot), Power Platform
+Data ja tekoäly: LLM- ja näkö-kielimallien rajapinnat, Datasettien valmistelu
+Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.
+Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä. Tavallinen työnkulku on Claude suunnitteluun, Codex rakentamiseen ja GitHub Copilot katselmointiin. Junction-projektissa Copilot ja Codex kirjoittivat koodia suunnilleen yhtä paljon. Tämä verkkosivusto on rakennettu Codexilla. Tarkistan itse kaiken tekoälyn tuottaman tulosteen.
 Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
-Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle
-Junction 2026: Hype Areena, Kivenlahti, Espoo. 48 tunnin hackathon.
+Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
+Junction 2026: Hype Areena, Espoo. 48 tunnin hackathon.
 Roolini:
-- Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.
-- Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.
-- Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.
+- Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.
+- Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.
+- Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.
 Tein 20 tiimin 205 commitista 13.–14.11.2026.
 Sisältää commitit, jotka näkyvät toisella tekijänimellä.
-AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin hackathon.
 Roolini:
-- Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.
+- Valitsin koulutusaineistot tiimin käyttötarkoitukseen sopiviksi: kävin läpi julkisia aineistoja ja analysoin lupaavimmat.
 - Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.
 Kesätyöntekijä · Forward Forever (08/2021)
 - Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.
-- Testasin ohjelmointiohjeet ja raportoin havainnot; ohjeet lähetettiin myöhemmin koulun käyttöön ohjelmoinnin opetukseen.
+- Testasin ohjelmointiohjeet ja raportoin havainnot työnantajalleni, joka välitti ne myöhemmin koululle ohjelmoinnin opetusta varten.
 Kali Majapahit -ohjaaja, junioriryhmä · Art Zenter Academy (01/2024 – nykyhetki)
-- Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Harjoitellut lajia vuodesta 2014.
+- Kali Majapahit on kaakkoisaasialainen kamppailulajijärjestelmä. Olen harjoitellut sitä vuodesta 2014.
 - Ohjaan tällä hetkellä junioreiden Kali Majapahit -ryhmää maanantaisin; ryhmässä on tyypillisesti 4–8 oppilasta, iältään 9–12-vuotiaita.
-- Kokemusta myös aikuisten opettamisesta: pidin yhden vuoden ajan sekä juniori- että aikuisryhmiä ja sijaistan aikuisryhmissä aika ajoin.
+- Opetin yhden vuoden ajan sekä juniori- että aikuisryhmiä; nyt opetan junioreita ja sijaistan aikuisryhmissä aika ajoin.
 - Johdan ryhmiä itsenäisesti, pääosin englanniksi, ja vastaan pienestä lapsiryhmästä ja tuntien kulusta.
-- Aloitin saman akatemian apuohjaajana ja siirryin nopeasti itsenäiseen ohjaamiseen.
+Heinäkuu 2023 – Espoo Catering Oy, ruokapalvelutyöntekijä (kesätyö): valmistin lisukkeita ja pidin keittiön siistinä.
+Kesäkuu 2022 – Art Zenter Academy, apuohjaaja (kesätyö): ohjasin alakouluikäisten lasten ryhmää.
+Kesäkuu 2022 – Espoo Cathedral Parish, rippileirin isonen (kesätyö): avustin leirillä.
+Syyskuu–lokakuu 2021 – Ravintola Madison, keittiöapulainen (TET-harjoittelu): työskentelin kassalla, palvelin asiakkaita ja pidin ravintolan siistinä.
 - [FI CV](https://cv.valtteri-pertila.workers.dev/fi/)
 - [Sivuston rakenne](https://cv.valtteri-pertila.workers.dev/fi/sivuston-rakenne/)
 - [Muutosloki](https://cv.valtteri-pertila.workers.dev/fi/muutosloki/)
@@ -68,6 +74,6 @@ Kali Majapahit -ohjaaja, junioriryhmä · Art Zenter Academy (01/2024 – nykyhe
 - LinkedIn: https://www.linkedin.com/in/valtteri-pertil%C3%A4-43729b434/
 
 ## Projects
-- Junction 2026 — https://noise-radar.srv2159172.hstgr.cloud, https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
-- This CV site — [Live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
+- Junction 2026 — https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
+- This CV site — [live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
 - AaltoAI Hackathon: Data Sovereignty & Responsible AI — https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026, https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026/commits?author=valtteripertila

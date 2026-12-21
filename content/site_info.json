@@ -2,9 +2,5 @@
   "intro": {
     "en": "This bilingual CV is authored as structured JSON and rendered to static HTML by a Python standard-library build script.",
     "fi": "Tämä kaksikielinen ansioluettelo kirjoitetaan rakenteisina JSON-tiedostoina ja muodostetaan staattiseksi HTML-sivustoksi Pythonin vakiokirjastolla."
-  },
-  "ai_note": {
-    "en": "I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.",
-    "fi": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen."
   }
 }

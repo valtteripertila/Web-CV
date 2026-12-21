@@ -1,31 +1,31 @@
 {
   "lighthouse": {
     "en": {
-      "performance": 100,
-      "accessibility": 100,
-      "best_practices": 100,
-      "seo": 100
+      "performance": "",
+      "accessibility": "",
+      "best_practices": "",
+      "seo": ""
     },
     "fi": {
-      "performance": 100,
-      "accessibility": 100,
-      "best_practices": 100,
-      "seo": 100
+      "performance": "",
+      "accessibility": "",
+      "best_practices": "",
+      "seo": ""
     },
-    "measured_on": "2026-12-06",
-    "source": "Local Lighthouse CI via @lhci/cli@0.14.0; 3 mobile runs per language (median), 2026-12-06",
+    "measured_on": "",
+    "source": "",
     "mobile_metrics": {
       "en": {
-        "lcp_ms": 974.4,
-        "cls": 0.0,
-        "tbt_ms": 71.07
+        "lcp_ms": "",
+        "cls": "",
+        "tbt_ms": ""
       },
       "fi": {
-        "lcp_ms": 973.18,
-        "cls": 0.0,
-        "tbt_ms": 64.0
+        "lcp_ms": "",
+        "cls": "",
+        "tbt_ms": ""
       },
-      "runs_per_language": 3
+      "runs_per_language": ""
     }
   }
 }

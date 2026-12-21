@@ -7,23 +7,23 @@
     "now": "nyt"
   },
   "headline": "Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
-  "summary": "Tiimini rakensi Shill or Chill -projektin kahteen Junction 2026 -tapahtuman haasteeseen ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.",
+  "summary": "Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.",
   "profile": {
     "ai_use": {
       "title": "Tekoälyn käyttö",
-      "text": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen."
+      "text": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä. Tavallinen työnkulku on Claude suunnitteluun, Codex rakentamiseen ja GitHub Copilot katselmointiin. Junction-projektissa Copilot ja Codex kirjoittivat koodia suunnilleen yhtä paljon. Tämä verkkosivusto on rakennettu Codexilla. Tarkistan itse kaiken tekoälyn tuottaman tulosteen."
     }
   },
   "education": [
     {
       "degree": "Tietojenkäsittelytieteen kandidaattiopintojen 1. vuoden opiskelija",
       "school": "Aalto-yliopisto",
-      "years": "2026–nykyinen"
+      "years": "2026 – nykyhetki"
     }
   ],
   "certifications": [
     {
-      "label": "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+      "label": "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16. kesäkuuta 2027 asti",
       "proof": "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a"
     },
     {
@@ -70,15 +70,11 @@
           "proof": "#junction-2026"
         },
         {
-          "label": "Tekoälyavustajat (Codex, Copilot)",
+          "label": "Tekoälykoodausagentit (Codex, Copilot)",
           "proof": "#junction-2026"
         },
         {
           "label": "Power Platform",
-          "proof": "#forward-forever"
-        },
-        {
-          "label": "Power BI",
           "proof": "#forward-forever"
         }
       ]
@@ -87,7 +83,7 @@
       "group": "Data ja tekoäly",
       "items": [
         {
-          "label": "LLM- ja näkökielimalli-rajapinnat",
+          "label": "LLM- ja näkö-kielimallien rajapinnat",
           "proof": "#junction-2026"
         },
         {
@@ -107,15 +103,15 @@
     "present": "nykyhetki",
     "backToTop": "Takaisin ylös",
     "meta_title": "Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
-    "meta_description": "Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi haastetta; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.",
+    "meta_description": "Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.",
     "notFoundTitle": "Sivua ei löytynyt",
     "notFoundText": "Etsimääsi sivua ei ole olemassa.",
     "themeToLight": "Vaalea teema; vaihda vaaleaan tilaan",
     "themeToDark": "Tumma teema; vaihda tummaan tilaan",
     "themeLabelLight": "Vaalea teema",
     "themeLabelDark": "Tumma teema",
-    "demo": "Demo (simuloitu data)",
-    "writeup": "Projektikuvaus",
+    "demo": "demo (simuloitu data)",
+    "writeup": "projektikuvaus",
     "navNow": "Nyt",
     "navHome": "Etusivu",
     "languageNav": "Kieli",
@@ -165,7 +161,7 @@
     "fullChallengeDescriptions": "Täydet haastekuvaukset",
     "contributionSummary": "Oma panokseni",
     "mobileFoldDetails": "Tiedot",
-    "mobileFoldContribution": "Panokseni: 20 tiimin 205 commitista",
+    "mobileFoldContribution": "Panokseni: {mine} tiimin {total} commitista",
     "learned": "Mitä opin",
     "filterLegend": "Suodata aikajanan merkintöjä",
     "filterAll": "kaikki",
@@ -174,7 +170,7 @@
     "filterRoles": "roolit",
     "hackathon": "hackathon",
     "role": "rooli",
-    "repo": "Koodi",
+    "repo": "koodi",
     "myCommits": "omat commitit",
     "otherCommits": "commitit toisella nimellä",
     "teamSize": "{count} henkilöä",
@@ -191,7 +187,7 @@
     "profileEducationLanguages": "Koulutus ja kielet",
     "printProjects": "Projektit",
     "printExperience": "Työkokemus",
-    "printAiStatement": "Käytän koodin kirjoittamiseen GitHub Copilotia ja Codexia sekä Claudea suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.",
+    "printAiStatement": "Käytän Claudea suunnitteluun, Codexia rakentamiseen ja GitHub Copilotia katselmointiin. Tarkistan itse kaiken tekoälyn tuottaman tulosteen.",
     "teamLabel": "Tiimi",
     "fieldLabels": {
       "location": "Sijainti",
@@ -203,7 +199,7 @@
       "team": "Tiimin koko",
       "my_role": "Roolini",
       "track": "Kilpailuraita",
-      "team_context": "Tiimin konteksti",
+      "team_context": "Käytetyt rajapinnat",
       "skill_group_1": "Ohjelmointikielet",
       "skill_group_2": "Työkalut ja käytännöt",
       "skill_group_3": "Data ja tekoäly",
@@ -213,7 +209,8 @@
     },
     "fullSizeImage": "Avaa kuva täysikokoisena",
     "closeLightbox": "Sulje kuva",
-    "printMyRole": "Oma rooli"
+    "printMyRole": "Oma rooli",
+    "earlierWorkExperience": "Aiempi työkokemus"
   },
   "hero": {
     "prompt": "whoami",
@@ -228,7 +225,7 @@
       },
       {
         "key": "availability",
-        "value": "Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle"
+        "value": "Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen"
       }
     ]
   }

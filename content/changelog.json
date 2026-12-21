@@ -1,5 +1,40 @@
 [
   {
+    "date": "2026-12-19",
+    "en": "Updated CV wording, skills, credentials and AI-use statements; cleared unverified Lighthouse results.",
+    "fi": "Päivitettiin ansioluettelon sanamuotoja, taitoja, pätevyyksiä ja tekoälyn käytön kuvauksia; tyhjennettiin vahvistamattomat Lighthouse-tulokset."
+  },
+  {
+    "date": "2026-12-18",
+    "en": "Kept print CV skill groups together.",
+    "fi": "Pidettiin tulostettavan ansioluettelon taitoryhmät yhdessä."
+  },
+  {
+    "date": "2026-12-16",
+    "en": "Added verified AI credentials to the English and Finnish CVs and print pages.",
+    "fi": "Lisättiin vahvistetut tekoälypätevyydet englannin- ja suomenkielisiin ansioluetteloihin ja tulostussivuille."
+  },
+  {
+    "date": "2026-12-12",
+    "en": "Added project documentation and an MIT license.",
+    "fi": "Lisättiin projektin dokumentaatio ja MIT-lisenssi."
+  },
+  {
+    "date": "2026-12-12",
+    "en": "Shortened the note under the Junction commit link.",
+    "fi": "Lyhennettiin Junction-commitlinkin alla olevaa selitettä."
+  },
+  {
+    "date": "2026-12-12",
+    "en": "Closed secondary timeline details by default.",
+    "fi": "Suljettiin aikajanan toissijaiset lisätiedot oletuksena."
+  },
+  {
+    "date": "2026-12-09",
+    "en": "Added visible role summaries on small screens.",
+    "fi": "Lisättiin näkyvät rooliyhteenvedot pienille näytöille."
+  },
+  {
     "date": "2026-12-06",
     "en": "Clarified Junction and tRACE contributions and updated the Forward Forever role.",
     "fi": "Täsmensin Junctionin ja tRACEn panoskuvauksia sekä päivitin Forward Forever -roolin tietoja."
