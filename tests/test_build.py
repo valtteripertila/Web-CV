@@ -477,13 +477,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn("<h4>tRACE</h4><p class=\"project-team\"><span>Tiimi: 5 henkilöä</span></p><p class=\"project-subtitle\">Tekoälypohjainen jatkuvan käyttäytymisbiometrian järjestelmä</p>",fi_html)
         self.assertIn("This is a prototype, not validated.",html.unescape(en_html))
         self.assertIn("Prototyyppiä ei ole validoitu.",html.unescape(fi_html))
+        self.assertIn(trace["project"]["media"][0]["caption"]["en"], html.unescape(en_html))
+        self.assertIn(trace["project"]["media"][0]["caption"]["fi"], html.unescape(fi_html))
+        self.assertNotIn("working decision layer", html.unescape(en_html))
+        self.assertNotIn("toimiva mutta validoimaton päätöksentekokerros", html.unescape(fi_html))
         self.assertNotIn("10,000",en_html + fi_html)
         en_print=sitebuilder.print_body("en",{},en,[trace])
         fi_print=sitebuilder.print_body("fi",{},fi,[trace])
         self.assertIn("AI-powered continuous behavioral biometrics prototype. Not validated.",html.unescape(en_print))
         self.assertIn("Tekoälypohjainen jatkuvan käyttäytymisbiometriikan prototyyppi. Ei validoitu.",html.unescape(fi_print))
         self.assertNotIn("10 000",html.unescape(fi_print))
-        self.assertIn("Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",html.unescape(en_html))
+        self.assertIn("Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.",html.unescape(en_html))
         self.assertNotIn("I built the model",en_html)
 
     def test_junction_challenges_render_bilingually_in_a_code_panel(self):
@@ -641,7 +645,7 @@ class BuildTests(unittest.TestCase):
                     "Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.",
                 ],
                 "trace": [
-                    "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",
+                    "Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.",
                     "Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
                 ],
                 "forward": "Built a mobile application with Microsoft Power Platform to track work hours and activity.",
@@ -653,7 +657,7 @@ class BuildTests(unittest.TestCase):
                     "Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.",
                 ],
                 "trace": [
-                    "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.",
+                    "Valitsin koulutusaineistot tiimin käyttötarkoitukseen sopiviksi: kävin läpi julkisia aineistoja ja analysoin lupaavimmat.",
                     "Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.",
                 ],
                 "forward": "Rakensin mobiilisovelluksen Microsoft Power Platformilla työtuntien ja toiminnan seurantaan.",

@@ -278,8 +278,8 @@
       "size": 5
     },
     "role": {
-      "en": "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.\nCleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
-      "fi": "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.\nPuhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon."
+      "en": "Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.\nCleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.",
+      "fi": "Valitsin koulutusaineistot tiimin käyttötarkoitukseen sopiviksi: kävin läpi julkisia aineistoja ja analysoin lupaavimmat.\nPuhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon."
     },
     "result": {
       "en": "IBM Best Use of IBM Bob – Winner",
@@ -334,8 +334,8 @@
             "fi": "MyCourses-sivu, jossa tRACE:n lisätunnistushaaste saa tuloksen 48/100."
           },
           "caption": {
-            "en": "Mock course site with the tRACE panel: a step-up challenge ended inconclusive at 48/100, so a second factor would be requested. Calibrated on 12 demo runs; the genuine-user distribution is assumed, so this is a working decision layer, not a validated one.",
-            "fi": "Kurssisivuston mallinäkymässä tRACE-paneelin lisätunnistushaaste päättyy epäselvään tulokseen (48/100), joten käyttäjältä pyydettäisiin toista tunnistustekijää. Kalibrointi perustuu 12 demokierrokseen; aitojen käyttäjien jakauma on oletettu, joten kyseessä on toimiva mutta validoimaton päätöksentekokerros."
+            "en": "Mock course site with the tRACE panel: a step-up challenge ended inconclusive at 48/100, so a second factor would be requested. Calibrated on 12 demo runs; the genuine-user distribution is assumed.",
+            "fi": "Mallinnettu kurssisivusto, jossa on tRACE-paneeli: lisätunnistushaaste päättyi epäselvään tulokseen (48/100), joten käyttäjältä pyydettäisiin toista tunnistustekijää. Kalibroitu 12 demokierroksella; aidon käyttäjän jakauma on oletettu."
           }
         }
       ],
