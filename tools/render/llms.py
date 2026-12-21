@@ -116,7 +116,6 @@ def make_llms(shared, en, fi, timeline, pages, domain):
         ordered_timeline = [item for _, item in sorted(visible_timeline_items(timeline), key=timeline_sort_key, reverse=True)]
         for event in ordered_timeline:
             _append_hackathon(lines, event, lang)
-            _append_role(lines, event, lang)
         _append_site_links(lines, lang, text, pages, domain)
     for label, value in (("GitHub", shared.get("github")), ("LinkedIn", shared.get("linkedin"))):
         if real(value):
