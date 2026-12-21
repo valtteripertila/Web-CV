@@ -35,17 +35,14 @@
     {
       "group": "Programming languages",
       "items": [
-        {
-          "label": "Python (university, high school)",
-          "proof": "#junction-2026"
-        },
+        "Python (basics; high school)",
         "Scala (university)",
         {
-          "label": "TypeScript / JavaScript",
+          "label": "TypeScript / JavaScript (with AI coding agents)",
           "proof": "#junction-2026"
         },
         {
-          "label": "HTML / CSS",
+          "label": "HTML / CSS (with AI coding agents)",
           "proof": "#junction-2026"
         }
       ]

@@ -35,17 +35,14 @@
     {
       "group": "Ohjelmointikielet",
       "items": [
-        {
-          "label": "Python (yliopisto, lukio)",
-          "proof": "#junction-2026"
-        },
+        "Python (perusteet; lukio)",
         "Scala (yliopisto)",
         {
-          "label": "TypeScript / JavaScript",
+          "label": "TypeScript / JavaScript (tekoälykoodausagenttien avulla)",
           "proof": "#junction-2026"
         },
         {
-          "label": "HTML / CSS",
+          "label": "HTML / CSS (tekoälykoodausagenttien avulla)",
           "proof": "#junction-2026"
         }
       ]
@@ -83,11 +80,11 @@
       "group": "Data ja tekoäly",
       "items": [
         {
-          "label": "LLM- ja näkö-kielimallien rajapinnat",
+          "label": "LLM- ja kuva-kielimallien rajapinnat",
           "proof": "#junction-2026"
         },
         {
-          "label": "Datasettien valmistelu",
+          "label": "Aineistojen valmistelu",
           "proof": "#trace"
         }
       ]

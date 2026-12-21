@@ -462,8 +462,11 @@ class BuildTests(unittest.TestCase):
         timeline=json.loads((ROOT/"content/timeline.json").read_text(encoding="utf-8"))
         en_html=sitebuilder.home_sections("en",{},en,timeline,en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,timeline,fi["ui"])
-        self.assertIn('href="#junction-2026" aria-label="See proof for Python (university, high school)"',en_html)
-        self.assertIn('href="#trace" aria-label="Katso näyttö taidosta Datasettien valmistelu"',fi_html)
+        self.assertIn("Python (basics; high school)", en_html)
+        self.assertNotIn('href="#junction-2026" aria-label="See proof for Python (basics; high school)"', en_html)
+        self.assertIn('href="#junction-2026" aria-label="See proof for TypeScript / JavaScript (with AI coding agents)"', en_html)
+        self.assertIn('href="#junction-2026" aria-label="Katso näyttö taidosta TypeScript / JavaScript (tekoälykoodausagenttien avulla)"', fi_html)
+        self.assertIn('href="#trace" aria-label="Katso näyttö taidosta Aineistojen valmistelu"',fi_html)
         self.assertIn('href="#forward-forever" aria-label="See proof for Power Platform"',en_html)
         self.assertIn('id="junction-2026"',en_html)
 
@@ -599,9 +602,9 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn("second AI agent cross-checks", how_page)
             self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", how_page)
         self.assertIn("Scala (university)", llms)
-        self.assertIn("Python (university, high school)", llms)
+        self.assertIn("Python (basics; high school)", llms)
         self.assertIn("Scala (yliopisto)", llms)
-        self.assertIn("Python (yliopisto, lukio)", llms)
+        self.assertIn("Python (perusteet; lukio)", llms)
         self.assertNotIn("Hybridiarena", llms)
         for page in (ROOT / "site/index.html", ROOT / "site/fi/index.html", ROOT / "site/cv-print/index.html", ROOT / "site/fi/cv-print/index.html"):
             rendered = page.read_text(encoding="utf-8")
@@ -644,7 +647,19 @@ class BuildTests(unittest.TestCase):
         self.assertEqual("AI coding agents (Codex, Copilot)", en["skills"][1]["items"][4]["label"])
         self.assertEqual("Tekoälykoodausagentit (Codex, Copilot)", fi["skills"][1]["items"][4]["label"])
         self.assertEqual("LLM and vision-language model APIs", en["skills"][2]["items"][0]["label"])
-        self.assertEqual("LLM- ja näkö-kielimallien rajapinnat", fi["skills"][2]["items"][0]["label"])
+        self.assertEqual("LLM- ja kuva-kielimallien rajapinnat", fi["skills"][2]["items"][0]["label"])
+        self.assertEqual("Aineistojen valmistelu", fi["skills"][2]["items"][1]["label"])
+        self.assertEqual("Python (basics; high school)", en["skills"][0]["items"][0])
+        self.assertEqual("Python (perusteet; lukio)", fi["skills"][0]["items"][0])
+        fi_text = json.dumps(fi, ensure_ascii=False) + json.dumps(timeline, ensure_ascii=False)
+        self.assertNotIn("näkö-kielimalli", fi_text)
+        self.assertNotIn("näkökielimalli", fi_text)
+        self.assertNotIn("datasetti", fi_text.lower())
+        isonen = next(item for item in timeline if item.get("employer") == "Espoo Cathedral Parish")
+        self.assertEqual("Confirmation camp assistant, Isonen (summer job)", isonen["role"]["en"])
+        self.assertEqual("Rippileirin isonen (kesätyö)", isonen["role"]["fi"])
+        self.assertIn("confirmation camp assistant, Isonen", isonen["compact_text"]["en"])
+        self.assertIn("rippileirin isonen", isonen["compact_text"]["fi"])
         for lang, home, printed in (("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"), ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html")):
             self.assertNotIn("Power BI", home.read_text(encoding="utf-8"))
             self.assertNotIn("Power BI", printed.read_text(encoding="utf-8"))
@@ -684,7 +699,7 @@ class BuildTests(unittest.TestCase):
             "fi": {
                 "junction": [
                     "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.",
-                    "Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.",
+                    "Rakensin mediatodisteiden käsittelyputken Nemotron-kuva-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.",
                     "Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.",
                 ],
                 "trace": [
@@ -710,7 +725,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(exact[lang]["forward"], html.unescape(home))
                 self.assertIn(exact[lang]["forward"], (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
                 self.assertIn("Summer worker</strong> <span>Forward Forever</span> <span>Aug 2021</span>" if lang == "en" else "Kesätyöntekijä</strong> <span>Forward Forever</span> <span>08/2021</span>", html.unescape(printed))
-                self.assertIn("Python (university, high school)" if lang == "en" else "Python (yliopisto, lukio)", home + printed)
+                self.assertIn("Python (basics; high school)" if lang == "en" else "Python (perusteet; lukio)", home + printed)
                 self.assertIn("Scala (university)" if lang == "en" else "Scala (yliopisto)", home + printed)
                 intro = "Based in Espoo, Finland. Looking for a summer 2027 job or internship in software development." if lang == "en" else "Sijainti: Espoo. Haussa: kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä."
                 self.assertIn(intro, html.unescape(home))
