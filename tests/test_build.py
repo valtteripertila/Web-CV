@@ -346,6 +346,9 @@ class BuildTests(unittest.TestCase):
             data = en if lang == "en" else fi
             availability = next(row["value"] for row in data["hero"]["status"] if row["key"] == "availability")
             document = page.read_text(encoding="utf-8")
+            description = data["ui"]["meta_description"]
+            self.assertIn(f'<meta name="description" content="{html.escape(description, quote=True)}">', document)
+            self.assertIn(f'<meta property="og:description" content="{html.escape(description, quote=True)}">', document)
             match = re.search(r'<script type="application/ld\+json">(.*?)</script>', document, re.DOTALL)
             self.assertIsNotNone(match)
             graph = json.loads(match.group(1))["@graph"]
