@@ -6,7 +6,7 @@
     "changelog": "muutosloki",
     "now": "nyt"
   },
-  "headline": "Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
+  "headline": "Tietojenkäsittelytieteen opiskelija ja hackathon-voittaja, joka rakentaa web- ja tekoälyprojekteja",
   "summary": "Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.",
   "profile": {
     "ai_use": {
@@ -99,7 +99,7 @@
     "contact": "yhteystiedot",
     "present": "nykyhetki",
     "backToTop": "Takaisin ylös",
-    "meta_title": "Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
+    "meta_title": "Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija",
     "meta_description": "Aallon tietojenkäsittelytieteen opiskelija; web- ja tekoälyprojekteja. Junction 2026 -voittaja. Vapaana 26.4.–5.9.2027; osa-aikatyö myös sen aikana ja jälkeen.",
     "notFoundTitle": "Sivua ei löytynyt",
     "notFoundText": "Etsimääsi sivua ei ole olemassa.",

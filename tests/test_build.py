@@ -340,12 +340,18 @@ class BuildTests(unittest.TestCase):
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
         self.assertTrue(150 <= len(en["ui"]["meta_description"]) <= 160)
         self.assertTrue(150 <= len(fi["ui"]["meta_description"]) <= 160)
+        self.assertEqual("Valtteri Pertilä – Computer Science student, web and AI", en["ui"]["meta_title"])
+        self.assertEqual("Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija", fi["ui"]["meta_title"])
+        self.assertLessEqual(len(en["ui"]["meta_title"]), 65)
+        self.assertLessEqual(len(fi["ui"]["meta_title"]), 65)
         self.assertEqual([],check.seo_description_check())
         self.assertEqual([],check.og_lock_check())
         for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
             data = en if lang == "en" else fi
             availability = next(row["value"] for row in data["hero"]["status"] if row["key"] == "availability")
             document = page.read_text(encoding="utf-8")
+            self.assertIn(data["headline"], html.unescape(document))
+            self.assertIn(f'<title>{html.escape(data["ui"]["meta_title"], quote=True)}</title>', document)
             description = data["ui"]["meta_description"]
             self.assertIn(f'<meta name="description" content="{html.escape(description, quote=True)}">', document)
             self.assertIn(f'<meta property="og:description" content="{html.escape(description, quote=True)}">', document)
@@ -353,9 +359,13 @@ class BuildTests(unittest.TestCase):
             self.assertIsNotNone(match)
             graph = json.loads(match.group(1))["@graph"]
             person = next(row for row in graph if row.get("@type") == "Person")
+            self.assertEqual(data["headline"], person["jobTitle"])
             self.assertEqual(availability, person["description"])
             llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+            self.assertIn(data["headline"], llms)
             self.assertIn(availability, llms)
+            self.assertNotIn("building with Python", document)
+            self.assertNotIn("Python, web and AI", document)
 
     def test_hero_results_are_list_items_without_inter_item_separators(self):
         for lang in ("en", "fi"):

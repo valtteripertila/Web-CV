@@ -1,6 +1,6 @@
 # Valtteri Pertilä
 
-Computer Science student building with Python, web and AI
+Computer Science student and hackathon winner building web and AI projects
 At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.
 Programming languages: Python (basics; high school), Scala (university), TypeScript / JavaScript (with AI coding agents), HTML / CSS (with AI coding agents)
 Tools and practices: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding agents (Codex, Copilot), Power Platform
@@ -35,7 +35,7 @@ September–October 2021 – Ravintola Madison, kitchen assistant (work-experien
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
-Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
+Tietojenkäsittelytieteen opiskelija ja hackathon-voittaja, joka rakentaa web- ja tekoälyprojekteja
 Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.
 Ohjelmointikielet: Python (perusteet; lukio), Scala (yliopisto), TypeScript / JavaScript (tekoälykoodausagenttien avulla), HTML / CSS (tekoälykoodausagenttien avulla)
 Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälykoodausagentit (Codex, Copilot), Power Platform
