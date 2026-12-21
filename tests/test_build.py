@@ -558,6 +558,8 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(ai_text, home)
                 print_ai = localized[lang]["ui"]["printAiStatement"]
                 self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{html.escape(print_ai, quote=True)}</p></section>', printed)
+                self.assertNotIn("second AI agent cross-checks", printed)
+                self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", printed)
                 self.assertNotEqual(ai_text, print_ai)
                 self.assertNotIn("contribution-details", printed)
                 self.assertIn("Hype Areena, Espoo", home)
@@ -586,6 +588,13 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("100,000 in prizes", llms)
         for lang in ("en", "fi"):
             self.assertIn(localized[lang]["profile"]["ai_use"]["text"], llms)
+            self.assertNotIn("second AI agent cross-checks", localized[lang]["profile"]["ai_use"]["text"])
+            self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", localized[lang]["profile"]["ai_use"]["text"])
+            how_slug = localized[lang]["slugs"]["how"]
+            how_page = (ROOT / "site" / how_slug / "index.html").read_text(encoding="utf-8") if lang == "en" else (ROOT / "site" / "fi" / how_slug / "index.html").read_text(encoding="utf-8")
+            self.assertIn(localized[lang]["profile"]["ai_use"]["text"], html.unescape(how_page))
+            self.assertNotIn("second AI agent cross-checks", how_page)
+            self.assertNotIn("toinen tekoälyagentti ristiintarkistaa", how_page)
         self.assertIn("Scala (university)", llms)
         self.assertIn("Python (university, high school)", llms)
         self.assertIn("Scala (yliopisto)", llms)

@@ -11,7 +11,7 @@
   "profile": {
     "ai_use": {
       "title": "Tekoälyn käyttö",
-      "text": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen."
+      "text": "Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä. Tavallinen työnkulku on Claude suunnitteluun, Codex rakentamiseen ja GitHub Copilot katselmointiin. Junction-projektissa Copilot ja Codex kirjoittivat koodia suunnilleen yhtä paljon. Tämä verkkosivusto on rakennettu Codexilla. Tarkistan itse kaiken tekoälyn tuottaman tulosteen."
     }
   },
   "education": [
@@ -187,7 +187,7 @@
     "profileEducationLanguages": "Koulutus ja kielet",
     "printProjects": "Projektit",
     "printExperience": "Työkokemus",
-    "printAiStatement": "Käytän koodin kirjoittamiseen GitHub Copilotia ja Codexia sekä Claudea suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.",
+    "printAiStatement": "Käytän Claudea suunnitteluun, Codexia rakentamiseen ja GitHub Copilotia katselmointiin. Tarkistan itse kaiken tekoälyn tuottaman tulosteen.",
     "teamLabel": "Tiimi",
     "fieldLabels": {
       "location": "Sijainti",

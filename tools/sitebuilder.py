@@ -47,7 +47,7 @@ def how_body(lang, shared, text, site_info, quality, pages, sizes, contrast_pass
     ]
     if real(shared.get("repo")) and urlparse(shared["repo"]).scheme in ("http", "https"):
         sections.append(f'<section id="source">{heading(labels["source"])}<p>{link(shared["repo"], ui["source"])}</p></section>')
-    note = site_info.get("ai_note", {}).get(lang, "")
+    note = text.get("profile", {}).get("ai_use", {}).get("text", "")
     if real(note):
         sections.append(f'<section id="ai-assisted">{heading(labels["aiAssisted"])}<p>{esc(note)}</p></section>')
     return "".join(sections)
@@ -183,17 +183,18 @@ def _prepare_sample(root, out, shared, en, fi, site_info, quality, changelog):
                "education": [{"degree": "SAMPLE First-year student", "school": "SAMPLE Example University", "years": "SAMPLE 2026–present"}],
                "certifications": ["SAMPLE Certificate"], "skills": [{"group": "SAMPLE Tools", "items": ["SAMPLE Python", "SAMPLE Git"]}],
                "languages": ["SAMPLE Finnish", "SAMPLE English"],
+               "profile": {"ai_use": {"title": "SAMPLE Working with AI", "text": "SAMPLE AI use statement."}},
                "hero": {"prompt": "SAMPLE whoami", "status": [{"key": "location", "value": "SAMPLE Espoo"},
                          {"key": "looking_for", "value": "SAMPLE learning opportunities"}, {"key": "availability", "value": "SAMPLE available"}]}})
     fi.update({"headline": "SAMPLE Tietojenkäsittelytieteen opiskelija", "summary": "SAMPLE Rakennan ohjelmistoprojekteja ja opin tiimityössä.",
                "education": [{"degree": "SAMPLE Ensimmäisen vuoden opiskelija", "school": "SAMPLE Esimerkkikorkeakoulu", "years": "SAMPLE 2026–nykyhetki"}],
                "certifications": ["SAMPLE Todistus"], "skills": [{"group": "SAMPLE Työkalut", "items": ["SAMPLE Python", "SAMPLE Git"]}],
                "languages": ["SAMPLE suomi", "SAMPLE englanti"],
+               "profile": {"ai_use": {"title": "SAMPLE Tekoälyn käyttö", "text": "SAMPLE tekoälyn käyttöä koskeva lausunto."}},
                "hero": {"prompt": "SAMPLE whoami", "status": [{"key": "location", "value": "SAMPLE Espoo"},
                          {"key": "looking_for", "value": "SAMPLE oppimismahdollisuudet"}, {"key": "availability", "value": "SAMPLE käytettävissä"}]}})
     changelog = []
-    site_info = {"intro": {"en": "SAMPLE This page documents the example site.", "fi": "SAMPLE Tämä sivu kuvaa esimerkkisivustoa."},
-                 "ai_note": {"en": "", "fi": ""}}
+    site_info = {"intro": {"en": "SAMPLE This page documents the example site.", "fi": "SAMPLE Tämä sivu kuvaa esimerkkisivustoa."}}
     site_info, quality, changelog = _sample_label(site_info), _sample_label(quality), _sample_label(changelog)
     shared["domain"] = ""
     preview_img = out / "img"

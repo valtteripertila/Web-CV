@@ -586,8 +586,7 @@ def validate_extra(site_info, quality, changelog, now, errors):
         errors.append("site_info.json: root must be a JSON object")
     else:
         intro = site_info.get("intro", {})
-        note = site_info.get("ai_note", {})
-        for field, value in (("intro", intro), ("ai_note", note)):
+        for field, value in (("intro", intro),):
             if not isinstance(value, dict) or any(not isinstance(value.get(lang), str) for lang in ("en", "fi")):
                 errors.append(f"site_info.json: {field} must contain en and fi strings")
     if not isinstance(quality, dict):
