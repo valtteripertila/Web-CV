@@ -81,11 +81,11 @@ automatically on pushes.
 
 ## AI-assisted development
 
-The project uses AI tools with human review. For the Junction project, coding used
-GitHub Copilot and Codex in roughly equal measure. This site is built with Codex;
-Claude is used for planning and other non-coding tasks. AI-generated output is reviewed,
-and a second AI agent cross-checks it. The site publishes this disclosure in both
-languages.
+I use AI tools in my work and disclose their use. My usual workflow is Claude for
+planning, Codex for building, and GitHub Copilot for reviewing. In the Junction project,
+GitHub Copilot and Codex, as AI coding agents, wrote code in roughly equal measure.
+This website is built with Codex. I review all AI-generated output myself. The site
+publishes this disclosure in both languages.
 
 ## Selected project history
 
