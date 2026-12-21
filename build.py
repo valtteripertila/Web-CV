@@ -173,26 +173,55 @@ def validate_urls(links, number, errors):
             errors.append(f"timeline.json entry {number} field links.{key}: must start with http:// or https:// and include a host")
 
 
-def _media_target(filename, root, prefix, errors):
+def _contained_file_target(filename, root, prefix, errors, root_label, allowed_extensions=None):
+    if not isinstance(filename, str) or not filename:
+        errors.append(f"{prefix}.file: required")
+        return None
     posix_path, windows_path = PurePosixPath(filename), PureWindowsPath(filename)
-    if posix_path.is_absolute() or windows_path.is_absolute() or windows_path.drive or ".." in posix_path.parts or ".." in windows_path.parts:
-        errors.append(f"{prefix}.file: path must stay relative to site/img without '..'")
+    try:
+        parsed_url = urlsplit(filename)
+    except ValueError:
+        parsed_url = None
+    if (parsed_url is None or parsed_url.scheme or "?" in filename or "#" in filename or "\\" in filename or
+            posix_path.is_absolute() or windows_path.is_absolute() or windows_path.drive or
+            ".." in posix_path.parts or ".." in windows_path.parts):
+        errors.append(f"{prefix}.file: path must stay relative to {root_label} without URL syntax, backslashes or '..'")
         return None
     target = root / Path(*posix_path.parts)
-    allowed = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
-    if target.suffix.lower() not in allowed:
+    if allowed_extensions is not None and target.suffix.lower() not in allowed_extensions:
         errors.append(f"{prefix}.file: unsupported extension {target.suffix or '(none)'}")
         return None
     try:
         resolved = target.resolve(strict=True)
         resolved.relative_to(root.resolve())
     except (OSError, ValueError):
-        errors.append(f"{prefix}.file: file must exist under site/img")
+        errors.append(f"{prefix}.file: file must exist under {root_label}")
         return None
     if not resolved.is_file():
         errors.append(f"{prefix}.file: must be a file")
         return None
     return target, resolved
+
+
+def _media_target(filename, root, prefix, errors):
+    allowed = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".avif"}
+    return _contained_file_target(filename, root, prefix, errors, "site/img", allowed)
+
+
+def _validate_proofs(project, number, site_root, errors):
+    if "proofs" not in project:
+        return
+    proofs = project["proofs"]
+    if not isinstance(proofs, list):
+        errors.append(f"timeline.json entry {number} field project.proofs: must be a list")
+        return
+    root = Path(site_root)
+    for proof_number, proof in enumerate(proofs):
+        prefix = f"timeline.json entry {number} field project.proofs[{proof_number}]"
+        if not isinstance(proof, dict):
+            errors.append(f"{prefix}: must be an object")
+            continue
+        _contained_file_target(proof.get("file"), root, prefix, errors, "site")
 
 
 def _validate_responsive_media(responsive, root, prefix, errors):
@@ -401,6 +430,7 @@ def _validate_hackathon(item, number, site_root, errors):
         validate_urls(project.get("links"), number, errors)
         validate_media(project.get("media"), number, "project.media", site_root, errors)
         validate_tags(project.get("tags"), number, "project.tags", errors)
+        _validate_proofs(project, number, site_root, errors)
 
 
 def _validate_project(item, number, site_root, errors):

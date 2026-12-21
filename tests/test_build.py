@@ -581,6 +581,50 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("tech track",en_html.lower())
         self.assertNotIn("serp",en_html.lower())
 
+    def test_hackathon_proof_paths_are_local_existing_files_and_render_safely(self):
+        en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
+        fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
+        shared=json.loads((ROOT/"content/shared.json").read_text(encoding="utf-8"))
+        timeline=json.loads((ROOT/"content/timeline.json").read_text(encoding="utf-8"))
+        junction=next(item for item in timeline if item.get("event")=="Junction 2026")
+
+        errors=[]
+        build.validate_timeline([junction],errors,ROOT/"site")
+        self.assertEqual([],errors)
+        proof_files=[proof["file"] for proof in junction["project"]["proofs"]]
+        for lang,text,home_prefix,print_prefix in (
+            ("en",en,"","../"),
+            ("fi",fi,"../","../../"),
+        ):
+            with self.subTest(lang=lang):
+                home=sitebuilder.home_sections(lang,shared,text,[junction],text["ui"])
+                printed=sitebuilder.print_body(lang,shared,text,[junction])
+                for filename in proof_files:
+                    self.assertIn(f'class="result-proof" href="{home_prefix}{filename}"',home)
+                    self.assertIn(f'href="{print_prefix}{filename}"',printed)
+
+        invalid_paths=(
+            "",
+            None,
+            "javascript:alert(1)",
+            "https://example.com/award.pdf",
+            "/proofs/award.pdf",
+            "//example.com/award.pdf",
+            "../outside.pdf",
+            "proofs/missing.pdf",
+            "proofs/award.pdf?download=1",
+            "proofs/award.pdf#certificate",
+            r"proofs\award.pdf",
+        )
+        for filename in invalid_paths:
+            with self.subTest(filename=filename):
+                invalid=json.loads(json.dumps(junction))
+                invalid["project"]["proofs"][0]["file"]=filename
+                errors=[]
+                build.validate_timeline([invalid],errors,ROOT/"site")
+                field="timeline.json entry 1 field project.proofs[0].file"
+                self.assertTrue(any(field in error for error in errors),errors)
+
     def test_contribution_ai_statement_junction_facts_and_team_context_render(self):
         contribution_summaries = {
             "en": "Contribution: 20 of 205 commits",
