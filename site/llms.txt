@@ -1,14 +1,14 @@
 # Valtteri Pertilä
 
 Computer Science student building with Python, web and AI
-My team built Shill or Chill for two Junction challenges at Junction 2026 and won IBM's Best Use of IBM Bob prize at the AaltoAI hackathon.
+At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.
 Programming languages: Python (university, high school), Scala (university), TypeScript / JavaScript, HTML / CSS
 Tools and practice: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding assistants (Codex, Copilot), Power Platform, Power BI
 Data and AI: LLM and vision-model APIs, Dataset preparation
-Computer Science student at Aalto building with Python and AI; Junction 2026: two challenges; IBM Bob winner. Available 26 Apr – 5 Sep 2027 · open to part time.
+Computer Science student at Aalto, building with Python and AI. Junction and IBM Bob winner. Available 26 Apr – 5 Sep 2027, open to part time during and after.
 I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.
 Based in Espoo. Looking for a summer 2027 job or internship in software development.
-Availability: Available 26 Apr – 5 Sep 2027 · open to part time
+Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
 Junction 2026: Hype Areena, Kivenlahti, Espoo. 48-hour hackathon.
 My role:
 - Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.
@@ -33,14 +33,14 @@ Kali Majapahit Instructor, junior class · Art Zenter Academy (Jan 2024 – Pres
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
 Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
-Tiimini rakensi Shill or Chill -projektin kahteen Junction 2026 -tapahtuman haasteeseen ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.
+Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.
 Ohjelmointikielet: Python (yliopisto, lukio), Scala (yliopisto), TypeScript / JavaScript, HTML / CSS
 Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälyavustajat (Codex, Copilot), Power Platform, Power BI
 Data ja tekoäly: LLM- ja näkökielimalli-rajapinnat, Datasettien valmistelu
-Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi haastetta; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.
+Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.
 Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
-Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle
+Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
 Junction 2026: Hype Areena, Kivenlahti, Espoo. 48 tunnin hackathon.
 Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.

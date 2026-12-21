@@ -342,6 +342,17 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(150 <= len(fi["ui"]["meta_description"]) <= 160)
         self.assertEqual([],check.seo_description_check())
         self.assertEqual([],check.og_lock_check())
+        for lang, page in (("en", ROOT / "site/index.html"), ("fi", ROOT / "site/fi/index.html")):
+            data = en if lang == "en" else fi
+            availability = next(row["value"] for row in data["hero"]["status"] if row["key"] == "availability")
+            document = page.read_text(encoding="utf-8")
+            match = re.search(r'<script type="application/ld\+json">(.*?)</script>', document, re.DOTALL)
+            self.assertIsNotNone(match)
+            graph = json.loads(match.group(1))["@graph"]
+            person = next(row for row in graph if row.get("@type") == "Person")
+            self.assertEqual(availability, person["description"])
+            llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+            self.assertIn(availability, llms)
 
     def test_hero_results_are_list_items_without_inter_item_separators(self):
         for lang in ("en", "fi"):
@@ -354,6 +365,8 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(3, items.count('<li class="hero-result">'))
             self.assertNotIn(" · ", items)
             self.assertNotIn('aria-hidden="true"> · ', items)
+            for expected in (("Oxylabs: Best agentic use case", "Hostinger: Decode the Noise", "IBM: Best Use of IBM Bob (AaltoAI)") if lang == "en" else ("Oxylabs: paras agenttinen käyttötapaus", "Hostinger: Decode the Noise", "IBM: Best Use of IBM Bob (AaltoAI)")):
+                self.assertIn(expected, items)
 
             junction = re.search(r'<article id="junction-2026".*?</article>', rendered, re.DOTALL).group(0)
             self.assertNotIn(" · ", re.search(r'<p class="project-team">.*?</p>', junction).group(0))
@@ -483,10 +496,10 @@ class BuildTests(unittest.TestCase):
         en_html=sitebuilder.home_sections("en",{},en,[junction],en["ui"])
         fi_html=sitebuilder.home_sections("fi",{},fi,[junction],fi["ui"])
         self.assertIn('class="code challenge-code"',en_html)
-        self.assertIn("Hostinger's Decode the Noise challenge — 3rd place",html.unescape(en_html))
-        self.assertIn("Oxylabs Web API challenge, Best agentic use case — 1st place",html.unescape(en_html))
-        self.assertIn("Hostingerin Decode the Noise -haaste — 3. sija",html.unescape(fi_html))
-        self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus — 1. sija",html.unescape(fi_html))
+        self.assertIn("Oxylabs Web API challenge, Best agentic use case – Winner",html.unescape(en_html))
+        self.assertIn("Hostinger Decode the Noise challenge – 3rd place",html.unescape(en_html))
+        self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus – Voittaja",html.unescape(fi_html))
+        self.assertIn("Hostinger Decode the Noise -haaste – 3. sija",html.unescape(fi_html))
         self.assertNotIn("main track",en_html.lower())
         self.assertNotIn("tech track",en_html.lower())
         self.assertNotIn("serp",en_html.lower())

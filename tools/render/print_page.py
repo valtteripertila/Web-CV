@@ -18,8 +18,7 @@ def _sentence_end(value):
 
 def _print_header(lang, shared, text, ui):
     availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", []) if row.get("key") == "availability"), "")
-    availability_parts = availability.split(" · ", 1)
-    availability_html = " ".join(f'<span>{esc(part)}</span>' for part in availability_parts if filled(part))
+    availability_html = esc(availability)
     status = {row.get("key", ""): row.get("value", "") for row in text.get("hero", {}).get("status", [])}
     location, looking_for = status.get("location", ""), status.get("looking_for", "")
     facts = (f"Based in {location}. Looking for {looking_for}." if lang == "en"

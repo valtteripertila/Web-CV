@@ -182,6 +182,10 @@ def structured_data(page, lang, shared, text, domain, pages):
     for key, value in (("name", shared.get("name")), ("email", shared.get("email")), ("jobTitle", text.get("headline"))):
         if real(value):
             person[key] = value
+    availability = next((row.get("value", "") for row in text.get("hero", {}).get("status", [])
+                         if row.get("key") == "availability" and real(row.get("value"))), "")
+    if availability:
+        person["description"] = availability
     same_as = [value for value in (shared.get("linkedin"), shared.get("github"), shared.get("repo")) if real(value)]
     if same_as:
         person["sameAs"] = same_as

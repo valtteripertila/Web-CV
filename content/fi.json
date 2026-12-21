@@ -7,7 +7,7 @@
     "now": "nyt"
   },
   "headline": "Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
-  "summary": "Tiimini rakensi Shill or Chill -projektin kahteen Junction 2026 -tapahtuman haasteeseen ja voitti IBM Best Use of IBM Bob -palkinnon AaltoAI-hackathonissa.",
+  "summary": "Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.",
   "profile": {
     "ai_use": {
       "title": "Tekoälyn käyttö",
@@ -107,7 +107,7 @@
     "present": "nykyhetki",
     "backToTop": "Takaisin ylös",
     "meta_title": "Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
-    "meta_description": "Tietojenkäsittelytieteen opiskelija: Python, web ja tekoäly; Junction 2026:n kaksi haastetta; IBM Bob -voitto. Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle.",
+    "meta_description": "Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.",
     "notFoundTitle": "Sivua ei löytynyt",
     "notFoundText": "Etsimääsi sivua ei ole olemassa.",
     "themeToLight": "Vaalea teema; vaihda vaaleaan tilaan",
@@ -228,7 +228,7 @@
       },
       {
         "key": "availability",
-        "value": "Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle"
+        "value": "Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen"
       }
     ]
   }
