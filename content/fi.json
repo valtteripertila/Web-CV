@@ -6,7 +6,7 @@
     "changelog": "muutosloki",
     "now": "nyt"
   },
-  "headline": "Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
+  "headline": "Tietojenkäsittelytieteen opiskelija ja hackathon-voittaja, joka rakentaa web- ja tekoälyprojekteja",
   "summary": "Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.",
   "profile": {
     "ai_use": {
@@ -35,17 +35,14 @@
     {
       "group": "Ohjelmointikielet",
       "items": [
-        {
-          "label": "Python (yliopisto, lukio)",
-          "proof": "#junction-2026"
-        },
+        "Python (perusteet; lukio)",
         "Scala (yliopisto)",
         {
-          "label": "TypeScript / JavaScript",
+          "label": "TypeScript / JavaScript (tekoälykoodausagenttien avulla)",
           "proof": "#junction-2026"
         },
         {
-          "label": "HTML / CSS",
+          "label": "HTML / CSS (tekoälykoodausagenttien avulla)",
           "proof": "#junction-2026"
         }
       ]
@@ -83,11 +80,11 @@
       "group": "Data ja tekoäly",
       "items": [
         {
-          "label": "LLM- ja näkö-kielimallien rajapinnat",
+          "label": "LLM- ja kuva-kielimallien rajapinnat",
           "proof": "#junction-2026"
         },
         {
-          "label": "Datasettien valmistelu",
+          "label": "Aineistojen valmistelu",
           "proof": "#trace"
         }
       ]
@@ -102,8 +99,8 @@
     "contact": "yhteystiedot",
     "present": "nykyhetki",
     "backToTop": "Takaisin ylös",
-    "meta_title": "Valtteri Pertilä – Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä",
-    "meta_description": "Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.",
+    "meta_title": "Valtteri Pertilä – Tietotekniikan opiskelija",
+    "meta_description": "Aallon tietojenkäsittelytieteen opiskelija; web- ja tekoälyprojekteja. Junction 2026 -voittaja. Vapaana 26.4.–5.9.2027; osa-aikatyö myös sen aikana ja jälkeen.",
     "notFoundTitle": "Sivua ei löytynyt",
     "notFoundText": "Etsimääsi sivua ei ole olemassa.",
     "themeToLight": "Vaalea teema; vaihda vaaleaan tilaan",
@@ -217,15 +214,15 @@
     "status": [
       {
         "key": "location",
-        "value": "Espoo, Suomi"
+        "value": "Espoo"
       },
       {
         "key": "looking_for",
-        "value": "Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä"
+        "value": "kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä"
       },
       {
         "key": "availability",
-        "value": "Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen"
+        "value": "Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle sen aikana ja jälkeen"
       }
     ]
   }

@@ -22,7 +22,7 @@
     },
     "role": {
       "en": "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.\nBuilt the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.\nBuilt the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.",
-      "fi": "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.\nRakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.\nRakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin."
+      "fi": "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.\nRakensin mediatodisteiden käsittelyputken Nemotron-kuva-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.\nRakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin."
     },
     "result": {
       "en": "Oxylabs Web API challenge, Best agentic use case – Winner\nHostinger Decode the Noise challenge – 3rd place",
@@ -32,7 +32,7 @@
       "title": "Shill or Chill",
       "description": {
         "en": "Traces memes back to their earliest source and spots coordinated spreading. Images and screenshots are read by NVIDIA's Nemotron vision-language model, and a Gemini-based agent searches the web and explains each verdict with sources.",
-        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-näkökielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä."
+        "fi": "Jäljittää meemit alkuperäiseen lähteeseensä ja tunnistaa koordinoidun levityksen. NVIDIAn Nemotron-kuva-kielimalli lukee kuvat ja kuvakaappaukset, ja Gemini-pohjainen agentti hakee verkosta tietoa ja perustelee jokaisen arvion lähteillä."
       },
       "tags": [
         "Python",
@@ -440,8 +440,8 @@
     "end": "2022-06",
     "employer": "Espoo Cathedral Parish",
     "role": {
-      "en": "Camp assistant, Isonen (summer job)",
-      "fi": "Isonen, leiriavustaja (kesätyö)"
+      "en": "Confirmation camp assistant, Isonen (summer job)",
+      "fi": "Rippileirin isonen (kesätyö)"
     },
     "points": {
       "en": [

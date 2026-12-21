@@ -1,13 +1,13 @@
 # Valtteri Pertilä
 
-Computer Science student building with Python, web and AI
+Computer Science student and hackathon winner building web and AI projects
 At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.
-Programming languages: Python (university, high school), Scala (university), TypeScript / JavaScript, HTML / CSS
+Programming languages: Python (basics; high school), Scala (university), TypeScript / JavaScript (with AI coding agents), HTML / CSS (with AI coding agents)
 Tools and practices: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding agents (Codex, Copilot), Power Platform
 Data and AI: LLM and vision-language model APIs, Dataset preparation
-Computer Science student at Aalto, building with Python and AI. Junction and IBM Bob winner. Available 26 Apr – 5 Sep 2027, open to part time during and after.
+Aalto Computer Science student building web and AI projects. Won a Junction 2026 challenge. Available 26 Apr – 5 Sep 2027, open to part time during and after.
 I use AI tools in my work and disclose their use. My usual workflow is Claude for planning, Codex for building and GitHub Copilot for reviewing. In the Junction project, Copilot and Codex wrote code in roughly equal measure. This website is built with Codex. I review all AI-generated output myself.
-Based in Espoo. Looking for a summer 2027 job or internship in software development.
+Based in Espoo, Finland. Looking for a summer 2027 job or internship in software development.
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
 Junction 2026: Hype Areena, Espoo. 48-hour hackathon.
 My role:
@@ -35,19 +35,19 @@ September–October 2021 – Ravintola Madison, kitchen assistant (work-experien
 - [EN CV](https://cv.valtteri-pertila.workers.dev/)
 - [How this site is built](https://cv.valtteri-pertila.workers.dev/how-this-site-is-built/)
 - [Changelog](https://cv.valtteri-pertila.workers.dev/changelog/)
-Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
+Tietojenkäsittelytieteen opiskelija ja hackathon-voittaja, joka rakentaa web- ja tekoälyprojekteja
 Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.
-Ohjelmointikielet: Python (yliopisto, lukio), Scala (yliopisto), TypeScript / JavaScript, HTML / CSS
+Ohjelmointikielet: Python (perusteet; lukio), Scala (yliopisto), TypeScript / JavaScript (tekoälykoodausagenttien avulla), HTML / CSS (tekoälykoodausagenttien avulla)
 Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälykoodausagentit (Codex, Copilot), Power Platform
-Data ja tekoäly: LLM- ja näkö-kielimallien rajapinnat, Datasettien valmistelu
-Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.
+Data ja tekoäly: LLM- ja kuva-kielimallien rajapinnat, Aineistojen valmistelu
+Aallon tietojenkäsittelytieteen opiskelija; web- ja tekoälyprojekteja. Junction 2026 -voittaja. Vapaana 26.4.–5.9.2027; osa-aikatyö myös sen aikana ja jälkeen.
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä. Tavallinen työnkulku on Claude suunnitteluun, Codex rakentamiseen ja GitHub Copilot katselmointiin. Junction-projektissa Copilot ja Codex kirjoittivat koodia suunnilleen yhtä paljon. Tämä verkkosivusto on rakennettu Codexilla. Tarkistan itse kaiken tekoälyn tuottaman tulosteen.
-Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
-Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
+Sijainti: Espoo. Haussa: kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
+Saatavuus: Vapaana 26.4.–5.9.2027 · avoin osa-aikatyölle sen aikana ja jälkeen
 Junction 2026: Hype Areena, Espoo. 48 tunnin hackathon.
 Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.
-- Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.
+- Rakensin mediatodisteiden käsittelyputken Nemotron-kuva-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.
 - Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.
 Tein 20 tiimin 205 commitista 13.–14.11.2026.
 Sisältää commitit, jotka näkyvät toisella tekijänimellä.
