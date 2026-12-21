@@ -420,6 +420,43 @@ class BuildTests(unittest.TestCase):
                 )
                 self.assertEqual(expected, len(re.findall(r"<li(?:\s[^>]*)?>", skills.group(1))))
 
+    def test_skill_labels_match_in_home_print_llms_and_json_ld(self):
+        expected = {
+            "en": [
+                "Python (basics; high school)",
+                "Scala (university)",
+                "TypeScript / JavaScript (with AI coding agents)",
+                "HTML / CSS (with AI coding agents)",
+            ],
+            "fi": [
+                "Python (perusteet; lukio)",
+                "Scala (yliopisto)",
+                "TypeScript / JavaScript (tekoälykoodausagenttien avulla)",
+                "HTML / CSS (tekoälykoodausagenttien avulla)",
+            ],
+        }
+        llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+        for lang in ("en", "fi"):
+            with self.subTest(lang=lang):
+                home_path = ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")
+                print_path = ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")
+                home = home_path.read_text(encoding="utf-8")
+                printed = print_path.read_text(encoding="utf-8")
+                doc = html.unescape(home)
+                for label in expected[lang]:
+                    self.assertIn(label, doc)
+                    self.assertIn(label, printed)
+                    self.assertIn(label, llms)
+                python_label = expected[lang][0]
+                proof_phrase = "See proof for" if lang == "en" else "Katso näyttö taidosta"
+                self.assertNotIn(f'href="#junction-2026" aria-label="{proof_phrase} {python_label}"', doc)
+                match = re.search(r'<script type="application/ld\+json">(.*?)</script>', home, re.DOTALL)
+                self.assertIsNotNone(match)
+                graph = json.loads(match.group(1))["@graph"]
+                person = next(row for row in graph if row.get("@type") == "Person")
+                for label in expected[lang]:
+                    self.assertIn(label, person["knowsAbout"])
+
     def test_hero_email_cta_has_encoded_localized_subject_and_social_links(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
