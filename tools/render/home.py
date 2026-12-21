@@ -175,13 +175,16 @@ def _hackathon_challenges(item, lang, ui):
 
 
 def _hackathon_contribution(item, lang, ui):
-    contribution = item.get("contribution", {}).get(lang, {})
+    source = item.get("contribution", {})
+    contribution = source.get(lang, {})
+    commits = source.get("commits", {})
     rows = [(entry.get("label", ""), entry.get("text", ""))
             for entry in contribution.get("items", []) if isinstance(entry, dict)]
     note = contribution.get("note", "")
     note_html = f'<p class="contribution-note">{esc(note)}</p>' if note else ""
+    summary = ui["mobileFoldContribution"].format(mine=commits.get("mine", 0), total=commits.get("total", 0))
     return (closed_fold(f'{note_html}{code_panel(rows, "contribution-code", ui)}',
-                        ui["mobileFoldContribution"], "contribution-details") if rows else "")
+                        summary, "contribution-details") if rows else "")
 
 
 def _hackathon_info(item, lang, ui):
@@ -200,6 +203,8 @@ def _hackathon_info(item, lang, ui):
 
 
 def _hackathon_role(item, lang, ui):
+    if item.get("contribution"):
+        return ""
     role = item.get("role", {}).get(lang, "")
     role_lines = [line.strip() for line in role.splitlines() if line.strip()]
     role_html = (f'<section class="hackathon-role"><h4>{esc(ui["fieldLabels"]["my_role"])}</h4>'

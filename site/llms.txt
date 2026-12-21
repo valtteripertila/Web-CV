@@ -11,9 +11,9 @@ Based in Espoo. Looking for a summer 2027 job or internship in software developm
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
 Junction 2026: Hype Areena, Kivenlahti, Espoo. 48-hour hackathon.
 My role:
-- Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.
-- Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.
-- Built the evidence dashboard and fixed lookups for Bluesky posts.
+- Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.
+- Built the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.
+- Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.
 Authored 20 of the team's 205 commits on 13–14 November 2026.
 Includes commits under a second author name.
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint.
@@ -43,9 +43,9 @@ Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmis
 Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
 Junction 2026: Hype Areena, Kivenlahti, Espoo. 48 tunnin hackathon.
 Roolini:
-- Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.
-- Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.
-- Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.
+- Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.
+- Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.
+- Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.
 Tein 20 tiimin 205 commitista 13.–14.11.2026.
 Sisältää commitit, jotka näkyvät toisella tekijänimellä.
 AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti.
@@ -68,6 +68,6 @@ Kali Majapahit -ohjaaja, junioriryhmä · Art Zenter Academy (01/2024 – nykyhe
 - LinkedIn: https://www.linkedin.com/in/valtteri-pertil%C3%A4-43729b434/
 
 ## Projects
-- Junction 2026 — https://noise-radar.srv2159172.hstgr.cloud, https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
+- Junction 2026 — https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
 - This CV site — [Live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
 - AaltoAI Hackathon: Data Sovereignty & Responsible AI — https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026, https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026/commits?author=valtteripertila

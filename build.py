@@ -286,6 +286,18 @@ def validate_contribution(value, number, errors):
     if not isinstance(value, dict):
         errors.append(f"timeline.json entry {number} field contribution: must contain en and fi objects")
         return
+    if "commits" in value:
+        commits = value["commits"]
+        if not isinstance(commits, dict):
+            errors.append(f"timeline.json entry {number} field contribution.commits: must be an object")
+        else:
+            mine, total = commits.get("mine"), commits.get("total")
+            if type(mine) is not int or mine < 0:
+                errors.append(f"timeline.json entry {number} field contribution.commits.mine: must be a non-negative integer")
+            if type(total) is not int or total < 0:
+                errors.append(f"timeline.json entry {number} field contribution.commits.total: must be a non-negative integer")
+            if type(mine) is int and type(total) is int and mine > total:
+                errors.append(f"timeline.json entry {number} field contribution.commits.mine: cannot exceed total")
     for lang in ("en", "fi"):
         localized = value.get(lang)
         if not isinstance(localized, dict):

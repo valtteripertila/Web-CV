@@ -500,6 +500,10 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Hostinger Decode the Noise challenge – 3rd place",html.unescape(en_html))
         self.assertIn("Oxylabs Web API -haaste, paras agenttinen käyttötapaus – Voittaja",html.unescape(fi_html))
         self.assertIn("Hostinger Decode the Noise -haaste – 3. sija",html.unescape(fi_html))
+        self.assertIn("Endpoints used", html.unescape(en_html))
+        self.assertIn("Käytetyt rajapinnat", html.unescape(fi_html))
+        self.assertNotIn("In the source code, Oxylabs Web API", html.unescape(en_html))
+        self.assertNotIn("Lähdekoodissa Oxylabs Web API", html.unescape(fi_html))
         self.assertNotIn("main track",en_html.lower())
         self.assertNotIn("tech track",en_html.lower())
         self.assertNotIn("serp",en_html.lower())
@@ -536,7 +540,7 @@ class BuildTests(unittest.TestCase):
                 count_sentence = ("Authored 20 of the team's 205 commits on 13–14 November 2026." if lang == "en" else "Tein 20 tiimin 205 commitista 13.–14.11.2026.")
                 self.assertIn(count_sentence, html.unescape(details[0]))
                 self.assertEqual(1, html.unescape(details[0]).count(count_sentence))
-                self.assertIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
+                self.assertNotIn("<h4>My role</h4>" if lang == "en" else "<h4>Roolini</h4>", junction)
                 self.assertIn('class="profile-card profile-ai"', home)
                 self.assertIn(f'<h3>{ai_titles[lang]}</h3>', home)
                 ai_text = localized[lang]["profile"]["ai_use"]["text"]
@@ -569,7 +573,7 @@ class BuildTests(unittest.TestCase):
                 self.assertNotIn("Hybridiarena", home + printed)
                 self.assertEqual(0, sitebuilder.count_external_resources(home))
                 self.assertIn("/scrape", junction)
-                self.assertIn("Team context" if lang == "en" else "Tiimin konteksti", junction)
+                self.assertIn("Endpoints used" if lang == "en" else "Käytetyt rajapinnat", junction)
         llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
         self.assertIn("Hype Areena, Kivenlahti, Espoo", llms)
         self.assertIn("48-hour hackathon.", llms)
@@ -592,6 +596,25 @@ class BuildTests(unittest.TestCase):
         self.assertEqual([], check.english_spelling_check())
         self.assertEqual([], check.external_resource_check())
 
+    def test_contribution_commit_totals_require_nonnegative_integers_and_order(self):
+        localized = {
+            "en": {"heading": "Contribution", "items": []},
+            "fi": {"heading": "Panokseni", "items": []},
+        }
+        for counts, expected_issue in (
+            ({"mine": 20, "total": 205}, None),
+            ({"mine": True, "total": 205}, "mine: must be a non-negative integer"),
+            ({"mine": 206, "total": 205}, "mine: cannot exceed total"),
+            ({"mine": 20, "total": -1}, "total: must be a non-negative integer"),
+        ):
+            with self.subTest(counts=counts):
+                errors = []
+                build.validate_contribution({**localized, "commits": counts}, 1, errors)
+                if expected_issue is None:
+                    self.assertEqual([], errors)
+                else:
+                    self.assertTrue(any(expected_issue in error for error in errors))
+
     def test_print_bullets_and_project_descriptions_end_with_full_stops(self):
         for path in (ROOT / "site/cv-print/index.html", ROOT / "site/fi/cv-print/index.html"):
             with self.subTest(path=path):
@@ -613,9 +636,9 @@ class BuildTests(unittest.TestCase):
         exact = {
             "en": {
                 "junction": [
-                    "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including the judge-ready flow, touch targets and layout fixes.",
-                    "Built the media-evidence pipeline with a Nemotron vision-model client and background worker, plus tests.",
-                    "Built the evidence dashboard and fixed lookups for Bluesky posts.",
+                    "Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.",
+                    "Built the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.",
+                    "Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.",
                 ],
                 "trace": [
                     "Chose training datasets to fit the team's needs: reviewed most public datasets for our use case and analyzed the most promising ones.",
@@ -625,9 +648,9 @@ class BuildTests(unittest.TestCase):
             },
             "fi": {
                 "junction": [
-                    "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareille suunnatun kulun, kosketuskohteet ja asettelukorjaukset.",
-                    "Rakensin mediatodisteiden putken: Nemotron-näkömallin asiakas ja taustatyöprosessi sekä testit.",
-                    "Rakensin todistenäkymän ja korjasin Bluesky-julkaisujen haun.",
+                    "Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.",
+                    "Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.",
+                    "Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.",
                 ],
                 "trace": [
                     "Valitsin joukkueen tarpeisiin sopivat koulutusaineistot: kävin läpi useimmat julkiset aineistot käyttötarkoitukseemme ja analysoin lupaavimmat.",
@@ -640,7 +663,11 @@ class BuildTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 home = (ROOT / ("site/index.html" if lang == "en" else "site/fi/index.html")).read_text(encoding="utf-8")
                 printed = (ROOT / ("site/cv-print/index.html" if lang == "en" else "site/fi/cv-print/index.html")).read_text(encoding="utf-8")
-                for phrase in [*exact[lang]["junction"], *exact[lang]["trace"]]:
+                for phrase in exact[lang]["junction"]:
+                    self.assertNotIn(phrase, html.unescape(home))
+                    self.assertIn(phrase, html.unescape(printed))
+                    self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
+                for phrase in exact[lang]["trace"]:
                     self.assertIn(phrase, html.unescape(home))
                     self.assertIn(phrase, html.unescape(printed))
                     self.assertIn(phrase, (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
@@ -863,8 +890,8 @@ class BuildTests(unittest.TestCase):
                 self.assertGreaterEqual(len(audit.secondary_details), 4)
                 self.assertTrue(all(is_open for is_open, _ in audit.secondary_details))
                 self.assertEqual([], audit.code_without_fold)
-                self.assertEqual(2, audit.role_count)
-                self.assertEqual(2, audit.folded_role_count)
+                self.assertEqual(1, audit.role_count)
+                self.assertEqual(1, audit.folded_role_count)
                 self.assertTrue(audit.role_inside_fold)
                 self.assertFalse(audit.project_role_inside_fold)
                 self.assertIn(labels[0], audit.summaries)
@@ -886,14 +913,14 @@ class BuildTests(unittest.TestCase):
                     match = re.search(rf'<article id="{re.escape(entry_id)}".*?</article>', path.read_text(encoding="utf-8"), re.DOTALL)
                     self.assertIsNotNone(match, entry_id)
                     article = match.group(0)
-                    has_role_summary = bool(entry.get("summary"))
+                    has_role_summary = bool(entry.get("summary") and not entry.get("contribution"))
                     self.assertEqual(has_role_summary, bool(re.search(r'<details class="mobile-fold" open><summary>(?:My role|Roolini)</summary>', article)), entry_id)
 
     def test_mobile_summaries_are_bilingual_and_only_rendered_for_selected_entries(self):
         expected = {
             "junction-2026": {
-                "en": "Built the media-evidence pipeline and dashboard; did most of the mobile integration, using AI coding agents.",
-                "fi": "Rakensin mediatodisteiden putken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta tekoälykoodausagenteilla.",
+            "en": "Built the media evidence pipeline and dashboard; did most of the mobile integration, using AI coding agents.",
+            "fi": "Rakensin mediatodisteiden käsittelyputken ja todistenäkymän; tein suurimman osan mobiili-integraatiosta tekoälykoodausagenteilla.",
             },
             "trace": {
                 "en": "Chose and cleaned the training datasets and added the mouse-movement and keystroke data.",
