@@ -335,6 +335,22 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'<p class=page-intro>{text["ui"]["changelogIntro"]}</p>',changelog)
                 self.assertEqual(1,changelog.count(text["ui"]["changelogIntro"]))
                 self.assertIn(text["ui"]["pageIntro"],how)
+
+    def test_recent_cleanup_changelog_entries_are_bilingual_and_newest_first(self):
+        entries = json.loads((ROOT / "content/changelog.json").read_text(encoding="utf-8"))[:4]
+        self.assertEqual(["2026-12-21"] * 4, [item["date"] for item in entries])
+        self.assertEqual([
+            "Updated the headline, location, descriptions and skill labels, and regenerated the social preview images.",
+            "Cleaned up wording and names across the CV, including results, role titles and terms.",
+            "Grouped the earlier short jobs into one Earlier work experience block.",
+            "Unified the AI-use statement and cleared unverified Lighthouse results.",
+        ], [item["en"] for item in entries])
+        self.assertEqual([
+            "Päivitettiin otsikot, sijainnit, kuvaukset ja taitojen nimet sekä luotiin sosiaalisen median esikatselukuvat uudelleen.",
+            "Selkeytettiin ansioluettelon sanamuotoja ja nimityksiä, kuten tuloksia, roolinimikkeitä ja termejä.",
+            "Koottiin aiemmat lyhyet työsuhteet yhdeksi Aiempi työkokemus -osioksi.",
+            "Yhtenäistettiin tekoälyn käyttöä koskeva lausunto ja tyhjennettiin vahvistamattomat Lighthouse-tulokset.",
+        ], [item["fi"] for item in entries])
     def test_seo_description_length_and_outputs_match_localized_content(self):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))

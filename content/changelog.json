@@ -1,8 +1,23 @@
 [
   {
-    "date": "2026-12-19",
-    "en": "Updated CV wording, skills, credentials and AI-use statements; cleared unverified Lighthouse results.",
-    "fi": "Päivitettiin ansioluettelon sanamuotoja, taitoja, pätevyyksiä ja tekoälyn käytön kuvauksia; tyhjennettiin vahvistamattomat Lighthouse-tulokset."
+    "date": "2026-12-21",
+    "en": "Updated the headline, location, descriptions and skill labels, and regenerated the social preview images.",
+    "fi": "Päivitettiin otsikot, sijainnit, kuvaukset ja taitojen nimet sekä luotiin sosiaalisen median esikatselukuvat uudelleen."
+  },
+  {
+    "date": "2026-12-21",
+    "en": "Cleaned up wording and names across the CV, including results, role titles and terms.",
+    "fi": "Selkeytettiin ansioluettelon sanamuotoja ja nimityksiä, kuten tuloksia, roolinimikkeitä ja termejä."
+  },
+  {
+    "date": "2026-12-21",
+    "en": "Grouped the earlier short jobs into one Earlier work experience block.",
+    "fi": "Koottiin aiemmat lyhyet työsuhteet yhdeksi Aiempi työkokemus -osioksi."
+  },
+  {
+    "date": "2026-12-21",
+    "en": "Unified the AI-use statement and cleared unverified Lighthouse results.",
+    "fi": "Yhtenäistettiin tekoälyn käyttöä koskeva lausunto ja tyhjennettiin vahvistamattomat Lighthouse-tulokset."
   },
   {
     "date": "2026-12-18",
