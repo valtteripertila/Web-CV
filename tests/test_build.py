@@ -900,15 +900,19 @@ class BuildTests(unittest.TestCase):
         self.assertGreaterEqual(report["dark"]["token_key_surface"],4.5)
         self.assertGreaterEqual(report["light"]["token_string_surface"],4.5)
 
-    def test_recorded_lighthouse_scores_keep_both_languages_distinct(self):
+    def test_unmeasured_lighthouse_scores_stay_empty_and_hidden(self):
         measured = json.loads((ROOT / "content/quality.json").read_text(encoding="utf-8"))["lighthouse"]
-        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
-        self.assertTrue(sitebuilder.valid_lighthouse(measured))
-        self.assertEqual(100, measured["en"]["performance"])
-        self.assertEqual(100, measured["fi"]["performance"])
+        self.assertFalse(sitebuilder.valid_lighthouse(measured))
+        self.assertEqual("", measured["measured_on"])
+        self.assertEqual("", measured["source"])
+        for language in ("en", "fi"):
+            self.assertTrue(all(value == "" for value in measured[language].values()))
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["en"]))
         self.assertEqual({"lcp_ms", "cls", "tbt_ms"}, set(measured["mobile_metrics"]["fi"]))
-        self.assertEqual(3, measured["mobile_metrics"]["runs_per_language"])
+        self.assertTrue(all(value == "" for language in ("en", "fi") for value in measured["mobile_metrics"][language].values()))
+        self.assertEqual("", measured["mobile_metrics"]["runs_per_language"])
+        self.assertNotIn("Lighthouse", (ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Lighthouse", (ROOT / "site/fi/index.html").read_text(encoding="utf-8"))
 
     def test_media_validation_requires_existing_file_and_bilingual_alt(self):
         with tempfile.TemporaryDirectory() as temporary:
