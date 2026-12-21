@@ -159,10 +159,10 @@ class BuildTests(unittest.TestCase):
 
     def test_certifications_render_as_verified_bilingual_profile_links(self):
         cases = (
-            ("en", "AI Foundations, OpenAI Academy, issued Dec 2026, valid until 16 June 2027",
-             "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued Dec 2026",
+            ("en", "AI Foundations, OpenAI Academy, issued December 2026, valid until 16 June 2027",
+             "AI Fluency: Framework and foundations, Claude Academy (course completion badge), issued December 2026",
              "Verify credential:"),
-            ("fi", "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+            ("fi", "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16. kesäkuuta 2027 asti",
              "AI Fluency: Framework and foundations, Claude Academy (kurssin suoritusmerkki), myönnetty joulukuussa 2026",
              "Tarkista todistus:"),
         )
@@ -461,7 +461,7 @@ class BuildTests(unittest.TestCase):
         fi_html=sitebuilder.home_sections("fi",{},fi,timeline,fi["ui"])
         self.assertIn('href="#junction-2026" aria-label="See proof for Python (university, high school)"',en_html)
         self.assertIn('href="#trace" aria-label="Katso näyttö taidosta Datasettien valmistelu"',fi_html)
-        self.assertIn('href="#forward-forever" aria-label="See proof for Power BI"',en_html)
+        self.assertIn('href="#forward-forever" aria-label="See proof for Power Platform"',en_html)
         self.assertIn('id="junction-2026"',en_html)
 
     def test_trace_title_and_subtitle_render_without_changing_contribution(self):
@@ -560,8 +560,8 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'<section class="print-section" id="print-profile"><h2>{ai_titles[lang]}</h2><p>{html.escape(print_ai, quote=True)}</p></section>', printed)
                 self.assertNotEqual(ai_text, print_ai)
                 self.assertNotIn("contribution-details", printed)
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", home)
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", printed)
+                self.assertIn("Hype Areena, Espoo", home)
+                self.assertIn("Hype Areena, Espoo", printed)
                 self.assertLess(printed.index('id="print-projects"'), printed.index('id="print-experience"'))
                 self.assertLess(printed.index('id="print-experience"'), printed.index('id="print-education"'))
                 printed_text = html.unescape(printed)
@@ -579,7 +579,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("/scrape", junction)
                 self.assertIn("Endpoints used" if lang == "en" else "Käytetyt rajapinnat", junction)
         llms = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
-        self.assertIn("Hype Areena, Kivenlahti, Espoo", llms)
+        self.assertIn("Hype Areena, Espoo", llms)
         self.assertIn("48-hour hackathon.", llms)
         self.assertIn("48 tunnin hackathon.", llms)
         self.assertNotIn("More than 2,000 participants", llms)
@@ -595,7 +595,7 @@ class BuildTests(unittest.TestCase):
             rendered = page.read_text(encoding="utf-8")
             self.assertNotIn("Hybridiarena", rendered)
             if "Junction 2026" in rendered:
-                self.assertIn("Hype Areena, Kivenlahti, Espoo", rendered)
+                self.assertIn("Hype Areena, Espoo", rendered)
         self.assertEqual([], check.visible_underscore_key_check())
         self.assertEqual([], check.english_spelling_check())
         self.assertEqual([], check.external_resource_check())
@@ -618,6 +618,25 @@ class BuildTests(unittest.TestCase):
                     self.assertEqual([], errors)
                 else:
                     self.assertTrue(any(expected_issue in error for error in errors))
+
+    def test_points_use_periods_and_updated_skill_terms_render_without_power_bi(self):
+        timeline = json.loads((ROOT / "content/timeline.json").read_text(encoding="utf-8"))
+        for entry in timeline:
+            for lang, points in entry.get("points", {}).items():
+                for point in points:
+                    self.assertTrue(point.endswith("."), f"{entry.get('id', entry.get('employer'))} {lang}: {point}")
+        en = json.loads((ROOT / "content/en.json").read_text(encoding="utf-8"))
+        fi = json.loads((ROOT / "content/fi.json").read_text(encoding="utf-8"))
+        self.assertEqual("Tools and practices", en["skills"][1]["group"])
+        self.assertEqual("Työkalut ja käytännöt", fi["skills"][1]["group"])
+        self.assertEqual("AI coding agents (Codex, Copilot)", en["skills"][1]["items"][4]["label"])
+        self.assertEqual("Tekoälykoodausagentit (Codex, Copilot)", fi["skills"][1]["items"][4]["label"])
+        self.assertEqual("LLM and vision-language model APIs", en["skills"][2]["items"][0]["label"])
+        self.assertEqual("LLM- ja näkö-kielimallien rajapinnat", fi["skills"][2]["items"][0]["label"])
+        for lang, home, printed in (("en", ROOT / "site/index.html", ROOT / "site/cv-print/index.html"), ("fi", ROOT / "site/fi/index.html", ROOT / "site/fi/cv-print/index.html")):
+            self.assertNotIn("Power BI", home.read_text(encoding="utf-8"))
+            self.assertNotIn("Power BI", printed.read_text(encoding="utf-8"))
+            self.assertNotIn("Power BI", (ROOT / "site/llms.txt").read_text(encoding="utf-8"))
 
     def test_print_bullets_and_project_descriptions_end_with_full_stops(self):
         for path in (ROOT / "site/cv-print/index.html", ROOT / "site/fi/cv-print/index.html"):
@@ -697,11 +716,11 @@ class BuildTests(unittest.TestCase):
         en=json.loads((ROOT/"content/en.json").read_text(encoding="utf-8"))
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
         shared=json.loads((ROOT/"content/shared.json").read_text(encoding="utf-8"))
-        project={"type":"project","date":"2026-11","title":{"en":"This CV site","fi":"Tämä CV-sivusto"},"role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":{"url":"https://example.com/live","label":{"en":"Live site","fi":"Sivusto verkossa"}},"code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
+        project={"type":"project","date":"2026-11","title":{"en":"This CV site","fi":"Tämä CV-sivusto"},"role":{"en":"","fi":""},"description":{"en":"Description","fi":"Kuvaus"},"tags":[],"links":{"demo":{"url":"https://example.com/live","label":{"en":"live site","fi":"sivusto verkossa"}},"code":"","writeup":""},"media":[],"learned":{"en":"","fi":""}}
         errors=[]
         build.validate_timeline([project],errors)
         self.assertEqual([],errors)
-        for lang,text,label in (("en",en,"Live site"),("fi",fi,"Sivusto verkossa")):
+        for lang,text,label in (("en",en,"live site"),("fi",fi,"sivusto verkossa")):
             with self.subTest(lang=lang):
                 home=sitebuilder.home_sections(lang,shared,text,[project],text["ui"])
                 printed=sitebuilder.print_body(lang,shared,text,[project])
@@ -709,7 +728,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(f'href="https://example.com/live" rel="noopener noreferrer">{label}</a>',printed)
         pages=sitebuilder.page_dirs(en,fi,False)
         llms=sitebuilder.make_llms(shared,en,fi,[project],pages,shared["domain"])
-        self.assertIn("[Live site](https://example.com/live)",llms)
+        self.assertIn("[live site](https://example.com/live)",llms)
 
     def test_add_links_supports_optional_bilingual_labels(self):
         with patch("builtins.input",side_effect=["https://example.com/live","Live site","Sivusto verkossa","","","",""]):
@@ -724,7 +743,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('rel="noopener noreferrer">my commits</a>',output)
         fi=json.loads((ROOT/"content/fi.json").read_text(encoding="utf-8"))
         fi_output=sitebuilder.home_sections("fi",{},fi,[project],fi["ui"])
-        self.assertIn('rel="noopener noreferrer">Koodi</a>',fi_output)
+        self.assertIn('rel="noopener noreferrer">koodi</a>',fi_output)
         self.assertIn('rel="noopener noreferrer">omat commitit</a>',fi_output)
 
     def test_domain_validation_rejects_uppercase_path_and_trailing_slash(self):

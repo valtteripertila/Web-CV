@@ -18,12 +18,12 @@
     {
       "degree": "Tietojenkäsittelytieteen kandidaattiopintojen 1. vuoden opiskelija",
       "school": "Aalto-yliopisto",
-      "years": "2026–nykyinen"
+      "years": "2026 – nykyhetki"
     }
   ],
   "certifications": [
     {
-      "label": "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16.6.2027 asti",
+      "label": "AI Foundations, OpenAI Academy, myönnetty joulukuussa 2026, voimassa 16. kesäkuuta 2027 asti",
       "proof": "https://oaiacademy.credential.net/07bc0ed6-a2c5-4c9b-9562-85ea7e4e315a"
     },
     {
@@ -70,15 +70,11 @@
           "proof": "#junction-2026"
         },
         {
-          "label": "Tekoälyavustajat (Codex, Copilot)",
+          "label": "Tekoälykoodausagentit (Codex, Copilot)",
           "proof": "#junction-2026"
         },
         {
           "label": "Power Platform",
-          "proof": "#forward-forever"
-        },
-        {
-          "label": "Power BI",
           "proof": "#forward-forever"
         }
       ]
@@ -87,7 +83,7 @@
       "group": "Data ja tekoäly",
       "items": [
         {
-          "label": "LLM- ja näkökielimalli-rajapinnat",
+          "label": "LLM- ja näkö-kielimallien rajapinnat",
           "proof": "#junction-2026"
         },
         {
@@ -114,8 +110,8 @@
     "themeToDark": "Tumma teema; vaihda tummaan tilaan",
     "themeLabelLight": "Vaalea teema",
     "themeLabelDark": "Tumma teema",
-    "demo": "Demo (simuloitu data)",
-    "writeup": "Projektikuvaus",
+    "demo": "demo (simuloitu data)",
+    "writeup": "projektikuvaus",
     "navNow": "Nyt",
     "navHome": "Etusivu",
     "languageNav": "Kieli",
@@ -174,7 +170,7 @@
     "filterRoles": "roolit",
     "hackathon": "hackathon",
     "role": "rooli",
-    "repo": "Koodi",
+    "repo": "koodi",
     "myCommits": "omat commitit",
     "otherCommits": "commitit toisella nimellä",
     "teamSize": "{count} henkilöä",

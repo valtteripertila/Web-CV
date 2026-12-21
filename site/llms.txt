@@ -3,20 +3,20 @@
 Computer Science student building with Python, web and AI
 At Junction 2026 my team won Oxylabs' Best agentic use case and placed 3rd in Hostinger's Decode the Noise challenge with Shill or Chill. At the AaltoAI hackathon we won IBM's Best Use of IBM Bob with tRACE.
 Programming languages: Python (university, high school), Scala (university), TypeScript / JavaScript, HTML / CSS
-Tools and practice: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding assistants (Codex, Copilot), Power Platform, Power BI
-Data and AI: LLM and vision-model APIs, Dataset preparation
+Tools and practices: Git and GitHub, GitHub Actions, Cloudflare Workers, Automated testing, AI coding agents (Codex, Copilot), Power Platform
+Data and AI: LLM and vision-language model APIs, Dataset preparation
 Computer Science student at Aalto, building with Python and AI. Junction and IBM Bob winner. Available 26 Apr – 5 Sep 2027, open to part time during and after.
 I use AI tools in my work and disclose their use. In the Junction project, I wrote code with GitHub Copilot and Codex in roughly equal measure. This website is built with Codex. I use Claude for planning and other non-coding tasks. I review all AI-generated output myself, and a second AI agent cross-checks it.
 Based in Espoo. Looking for a summer 2027 job or internship in software development.
 Availability: Available 26 Apr – 5 Sep 2027 · open to part time during and after
-Junction 2026: Hype Areena, Kivenlahti, Espoo. 48-hour hackathon.
+Junction 2026: Hype Areena, Espoo. 48-hour hackathon.
 My role:
 - Directed AI coding agents (Copilot, Codex) to build the mobile experience and did most of the mobile integration, including a direct input route for the judges, touch targets and layout fixes.
 - Built the media evidence pipeline with a Nemotron vision-language model client and a background worker, plus tests.
 - Built the evidence dashboard and fixed the matching of a Bluesky post to a monitored cluster.
 Authored 20 of the team's 205 commits on 13–14 November 2026.
 Includes commits under a second author name.
-AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour build sprint.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48-hour hackathon.
 My role:
 - Chose training datasets to fit the team's use case: reviewed public datasets and analyzed the most promising ones.
 - Cleaned the data by removing outliers and unusable records, then added the mouse-movement and keystroke datasets to the team repository.
@@ -38,20 +38,20 @@ September–October 2021 – Ravintola Madison, kitchen assistant (work-experien
 Tietojenkäsittelytieteen opiskelija, joka rakentaa Pythonilla, webillä ja tekoälyllä
 Junction 2026 -tapahtumassa tiimini voitti Oxylabsin Best agentic use case -haasteen ja sijoittui kolmanneksi Hostingerin Decode the Noise -haasteessa Shill or Chill -projektilla. AaltoAI-hackathonissa voitimme IBM:n Best Use of IBM Bob -palkinnon tRACE-projektilla.
 Ohjelmointikielet: Python (yliopisto, lukio), Scala (yliopisto), TypeScript / JavaScript, HTML / CSS
-Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälyavustajat (Codex, Copilot), Power Platform, Power BI
-Data ja tekoäly: LLM- ja näkökielimalli-rajapinnat, Datasettien valmistelu
+Työkalut ja käytännöt: Git ja GitHub, GitHub Actions, Cloudflare Workers, Automaattinen testaus, Tekoälykoodausagentit (Codex, Copilot), Power Platform
+Data ja tekoäly: LLM- ja näkö-kielimallien rajapinnat, Datasettien valmistelu
 Tietojenkäsittelytieteen opiskelija Aallossa, Python ja tekoäly. Junction- ja IBM Bob -voittaja. Vapaana 26.4.–5.9.2027, osa-aikatyö käy silloin ja sen jälkeen.
 Käytän työssäni tekoälytyökaluja ja kerron niiden käytöstä avoimesti. Junction-projektissa käytin koodin kirjoittamiseen GitHub Copilotia ja Codexia suunnilleen yhtä paljon. Tämä verkkosivusto on toteutettu Codexilla. Claudea käytän suunnitteluun ja muihin ei-koodaustehtäviin. Tarkistan kaiken tekoälyn tuottaman työn itse, ja toinen tekoälyagentti ristiintarkistaa sen.
 Sijainti: Espoo, Suomi. Haussa: Kesän 2027 työ- tai harjoittelupaikka ohjelmistokehityksessä.
 Saatavuus: Vapaana 26.4.–5.9.2027 · osa-aikatyö käy jakson aikana ja sen jälkeen
-Junction 2026: Hype Areena, Kivenlahti, Espoo. 48 tunnin hackathon.
+Junction 2026: Hype Areena, Espoo. 48 tunnin hackathon.
 Roolini:
 - Ohjasin tekoälykoodausagentteja (Copilot, Codex) rakentamaan mobiilikokemuksen ja tein suurimman osan mobiili-integraatiosta, mukaan lukien tuomareiden suoran syöttöreitin, kosketuskohteet ja asettelukorjaukset.
 - Rakensin mediatodisteiden käsittelyputken Nemotron-näkö-kielimalliasiakkaalla ja taustatyöprosessilla sekä kirjoitin testit.
 - Rakensin todistenäkymän ja korjasin Bluesky-julkaisun yhdistämisen valvottuun klusteriin.
 Tein 20 tiimin 205 commitista 13.–14.11.2026.
 Sisältää commitit, jotka näkyvät toisella tekijänimellä.
-AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin rakennussprintti.
+AaltoAI Hackathon: Data Sovereignty & Responsible AI: Aalto Design Factory, Espoo. 48 tunnin hackathon.
 Roolini:
 - Valitsin koulutusaineistot tiimin käyttötarkoitukseen sopiviksi: kävin läpi julkisia aineistoja ja analysoin lupaavimmat.
 - Puhdistin datan poistamalla poikkeavat arvot ja käyttökelvottomat tietueet ja lisäsin sitten hiiren liike- ja näppäilyaineistot tiimin repositorioon.
@@ -75,5 +75,5 @@ Syyskuu–lokakuu 2021 – Ravintola Madison, keittiöapulainen (TET-harjoittelu
 
 ## Projects
 - Junction 2026 — https://github.com/JustinasLa/gemini-4-braincells, https://github.com/search?q=repo%3AJustinasLa%2Fgemini-4-braincells+merge%3Afalse+author-name%3AValtteri+author-date%3A2026-11-13..2026-11-15&type=commits
-- This CV site — [Live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
+- This CV site — [live site](https://cv.valtteri-pertila.workers.dev/), https://github.com/valtteripertila/Web-CV
 - AaltoAI Hackathon: Data Sovereignty & Responsible AI — https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026, https://github.com/SiroogaTheProgrammer/IBM_hackathon_2026/commits?author=valtteripertila

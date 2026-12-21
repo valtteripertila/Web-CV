@@ -9,8 +9,8 @@
       "fi": "48 tunnin hackathon."
     },
     "where": {
-      "en": "Hype Areena, Kivenlahti, Espoo",
-      "fi": "Hype Areena, Kivenlahti, Espoo"
+      "en": "Hype Areena, Espoo",
+      "fi": "Hype Areena, Espoo"
     },
     "theme": {
       "en": "European Tech Renaissance",
@@ -242,8 +242,8 @@
       "demo": {
         "url": "https://cv.valtteri-pertila.workers.dev/",
         "label": {
-          "en": "Live site",
-          "fi": "Sivusto verkossa"
+          "en": "live site",
+          "fi": "sivusto verkossa"
         }
       },
       "code": "https://github.com/valtteripertila/Web-CV",
@@ -262,8 +262,8 @@
     "date_end": "2026-09-20",
     "event": "AaltoAI Hackathon: Data Sovereignty & Responsible AI",
     "what": {
-      "en": "48-hour build sprint.",
-      "fi": "48 tunnin rakennussprintti."
+      "en": "48-hour hackathon.",
+      "fi": "48 tunnin hackathon."
     },
     "where": {
       "en": "Aalto Design Factory, Espoo",
@@ -393,12 +393,12 @@
     },
     "points": {
       "en": [
-        "Prepared side dishes",
-        "Kept the kitchen clean"
+        "Prepared side dishes.",
+        "Kept the kitchen clean."
       ],
       "fi": [
-        "Lisukkeiden valmistaminen",
-        "Keittiön puhtaanapito"
+        "Lisukkeiden valmistaminen.",
+        "Keittiön puhtaanapito."
       ]
     },
     "id": "espoo-catering-2023",
@@ -420,10 +420,10 @@
     },
     "points": {
       "en": [
-        "Led a group of primary-school-age children"
+        "Led a group of primary-school-age children."
       ],
       "fi": [
-        "Alakouluikäisten lasten ryhmän ohjaaminen"
+        "Alakouluikäisten lasten ryhmän ohjaaminen."
       ]
     },
     "id": "art-zenter-academy-summer-2022",
@@ -445,10 +445,10 @@
     },
     "points": {
       "en": [
-        "Assisted at a confirmation camp"
+        "Assisted at a confirmation camp."
       ],
       "fi": [
-        "Leiriavustajana rippileirillä"
+        "Leiriavustajana rippileirillä."
       ]
     },
     "id": "espoo-cathedral-parish-2022",
@@ -470,14 +470,14 @@
     },
     "points": {
       "en": [
-        "Worked the cash register",
-        "Served customers",
-        "Kept the restaurant clean"
+        "Worked the cash register.",
+        "Served customers.",
+        "Kept the restaurant clean."
       ],
       "fi": [
-        "Kassalla toimiminen",
-        "Asiakaspalvelu",
-        "Ravintolan puhtaanapito"
+        "Kassalla toimiminen.",
+        "Asiakaspalvelu.",
+        "Ravintolan puhtaanapito."
       ]
     },
     "id": "ravintola-madison-2021",
