@@ -4,7 +4,7 @@
 
 The editable source is the bilingual JSON in `content/`. `build.py` reads and validates those files, then calls the stable `tools.sitebuilder.generate()` entry point. The facade delegates home, print CV, and `llms.txt` rendering to `tools/render/`; shared escaping, URL, date, and document helpers live in `common.py`. The generator writes deterministic HTML, metadata, and text files to `site/`. Images and other local assets are maintained under `site/` and are referenced by content records.
 
-Run `python3 build.py` after editing source content and commit the regenerated output with it. Cloudflare Workers serves the committed `site/` directory directly; the repository documents no deployment build step.
+Run `python3 build.py` after editing source content and commit the regenerated output with it. Cloudflare Workers is connected to this GitHub repository and deploys on every push to `main`. There is no build command; deployment runs `npx wrangler deploy` and serves static assets from `./site`. Commit the generated `site/` files with each content change; the freshness check in `tools/check.py` enforces that the generated files are current.
 
 ## Checks and freshness
 

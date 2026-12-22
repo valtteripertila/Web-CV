@@ -2,7 +2,7 @@
 
 A bilingual, static CV site generated from structured English and Finnish content.
 
-[Live site](https://cv.valtteri-pertila.workers.dev) · [CI workflow](https://github.com/valtteripertila/Web-CV/actions/workflows/ci.yml)
+[Live site](https://cv.valtteri-pertila.workers.dev) · [![CI](https://github.com/valtteripertila/Web-CV/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/valtteripertila/Web-CV/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -69,15 +69,11 @@ not part of the standard build.
 
 ## Deployment
 
-The Cloudflare Worker is named `cv` and serves static assets from `./site`.
-Deploy manually with:
-
-```sh
-npx wrangler deploy
-```
-
-The repository does not establish whether an external Cloudflare integration deploys
-automatically on pushes.
+The Cloudflare Worker is named `cv`. Cloudflare Workers is connected to this GitHub
+repository and deploys on every push to `main`. There is no build command; the deploy
+command is `npx wrangler deploy`, and static assets are served from `./site`. Because
+deployment has no build step, commit the generated `site/` files with each content change.
+The freshness check in `tools/check.py` enforces that the generated files are current.
 
 ## AI-assisted development
 
@@ -87,13 +83,16 @@ GitHub Copilot and Codex, as AI coding agents, wrote code in roughly equal measu
 This website is built with Codex. I review all AI-generated output myself. The site
 publishes this disclosure in both languages.
 
-## Selected project history
+## My role and what I learned
 
-- I generated the CV site from structured content. <!-- from-user-history -->
-- I organized projects by hackathon and personal project type. <!-- from-user-history -->
-- I moved work experience into bilingual entries. <!-- from-user-history -->
-- I added a dark-default theme toggle and responsive layouts. <!-- from-user-history -->
-- I added CSS-only screenshot lightboxes and documented the bilingual workflow. <!-- from-user-history -->
+I was the final source of truth for what went on the site, and I approved or rejected each change.
+I made most design decisions, including the layout, dark theme with a light toggle, bilingual
+structure, and timeline, and wrote the AI agents' guidelines, including the rule to use only
+real, sourced facts. I reviewed the code, checked the live site on desktop and phone, and sent
+corrections. I supplied and verified the events, roles, certificates, and screenshots. I learned
+to host a site with Cloudflare Workers, deploy from GitHub, and serve static assets, and to
+coordinate several AI agents on one codebase with clear scopes, tests and checks as the shared
+source of truth, review, and cross-checking.
 
 ## License and personal content
 
